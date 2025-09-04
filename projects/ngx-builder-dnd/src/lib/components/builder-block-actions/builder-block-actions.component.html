@@ -1,0 +1,54 @@
+<!-- Move Button -->
+<ng-container *ngTemplateOutlet="actionButton; context: { $implicit: moveButton, buttonClass: 'lp-builder-block-actions--move' }"></ng-container>
+
+<ng-template #moveButton>
+  <button ngx-builder-block-action-button class="lp-builder-block-actions--button" aria-label="Drag the block" [iconName]="'drag_indicator'" [title]="'Drag'"></button>
+</ng-template>
+
+<!-- Settings Button -->
+<ng-container *ngTemplateOutlet="actionButton; context: { $implicit: settingsButton, buttonClass: 'lp-builder-block-actions--settings' }"></ng-container>
+
+<ng-template #settingsButton>
+  <div
+    class="lp-builder-block-actions--settings--wrapper"
+    (click)="showSettingsMenu = true"
+    [title]="'Action Settings'"
+    (mouseenter)="showSettingsMenu = true"
+    (mouseleave)="showSettingsMenu = false">
+    <button
+      ngx-builder-block-action-button
+      #buttonSettings
+      class="lp-builder-block-actions--button"
+      *ngIf="!showSettingsMenu"
+      aria-label="Block menu settings"
+      [iconName]="'more_horiz'"></button>
+
+    <div *ngIf="showSettingsMenu" class="lp-builder-block-actions--settings--menu">
+      <button
+        ngx-builder-block-action-button
+        *ngFor="let btn of actionButtons"
+        class="lp-builder-block-actions--button"
+        [attr.aria-label]="btn.ariaLabel"
+        [iconName]="btn.icon"
+        (click)="$event.stopPropagation()"
+        (click)="btn.action()"
+        (mousedown)="cancelDragging($event)"
+        [title]="btn.tooltip"></button>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Action Button -->
+<ng-template #actionButton let-content let-buttonClass="buttonClass">
+  <div
+    class="lp-builder-block-actions--wrapper"
+    [class.lp-builder-block-actions__inline]="inlineActionsInput"
+    [ngClass]="buttonClass"
+    [class.lp-builder-block-actions__hidden]="!show"
+    [@fadeInOut]="show ? 'show' : 'hide'">
+    <div class="lp-builder-block-actions--sticky">
+      <div class="lp-builder-block-actions--shadow"></div>
+      <ng-container *ngTemplateOutlet="content"></ng-container>
+    </div>
+  </div>
+</ng-template>

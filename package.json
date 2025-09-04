@@ -4,6 +4,9 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "build:icons-old": "svg-sprite -s --symbol-dest projects/ngx-builder-dnd/assets/icons/sprite projects/ngx-builder-dnd/assets/icons/raw/*.svg",
+    "build:icons": "svg-sprite --symbol --symbol-dest projects/ngx-builder-dnd/assets/icons/sprite --symbol-sprite sprite.svg projects/ngx-builder-dnd/assets/icons/raw/*.svg",
+    "prebuild": "npm run build:icons",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
@@ -19,6 +22,9 @@
     "@angular/platform-browser": "^15.2.0",
     "@angular/platform-browser-dynamic": "^15.2.0",
     "@angular/router": "^15.2.0",
+    "@atlaskit/pragmatic-drag-and-drop": "^1.7.4",
+    "@atlaskit/pragmatic-drag-and-drop-flourish": "^2.0.4",
+    "@atlaskit/pragmatic-drag-and-drop-hitbox": "^1.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.12.0"
@@ -35,6 +41,7 @@
     "@types/jasmine": "~4.3.0",
     "@typescript-eslint/eslint-plugin": "5.48.2",
     "@typescript-eslint/parser": "5.48.2",
+    "autoprefixer": "^10.4.21",
     "eslint": "^8.33.0",
     "eslint-config-prettier": "^8.10.2",
     "eslint-plugin-prettier": "^5.5.4",
@@ -45,7 +52,10 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.0.0",
     "ng-packagr": "^15.2.2",
+    "postcss": "^8.5.6",
     "prettier": "^3.6.2",
+    "svg-sprite": "^2.0.4",
+    "tailwindcss": "^3.4.17",
     "typescript": "~4.9.4"
   }
 }

@@ -1,0 +1,6 @@
+<div class="lp-draggable-items">
+  <ngx-draggable-item
+    *ngFor="let item of draggableItemList; trackBy: draggableItemTrackBy"
+    [draggableItem]="item"
+    [customDraggableTemplate]="DraggableItemRefTemplate"></ngx-draggable-item>
+</div>

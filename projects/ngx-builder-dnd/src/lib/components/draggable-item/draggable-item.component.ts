@@ -1,0 +1,88 @@
+import { ChangeDetectionStrategy, Component, ComponentRef, ElementRef, Input, OnChanges, OnDestroy, SimpleChanges, TemplateRef, ViewChild, ViewContainerRef } from '@angular/core';
+import { draggable, dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+import { BehaviorSubject } from 'rxjs';
+import { DragState, getDraggableData, TDraggableData } from '../../models/draggable-item.model';
+import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
+import { attachInstruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
+import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
+import { DragItemPreviewComponent } from '../drag-item-preview/drag-item-preview.component';
+import { DropOperations } from '../../models/drop-operations.model';
+
+@Component({
+  selector: 'ngx-draggable-item',
+  templateUrl: './draggable-item.component.html',
+  styleUrls: ['./draggable-item.component.sass'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class DraggableItemComponent<Type, Id> implements OnChanges, OnDestroy {
+  @Input() draggableItem!: TDraggableData<Type, Id>;
+  @Input() customDraggableTemplate: TemplateRef<TDraggableData<Type, Id>>;
+
+  @ViewChild('draggableItemRef', { static: true }) draggableItemRef!: ElementRef;
+
+  state = new BehaviorSubject<DragState>('idle');
+
+  private cleanup: (() => void) | null = null;
+  readonly dragClass = 'dragging';
+  readonly operations: DropOperations = {
+    'reorder-before': 'available',
+    'reorder-after': 'available',
+  };
+
+  get draggingClass(): string {
+    return this.state.value === 'is-dragging' ? this.dragClass : '';
+  }
+
+  constructor(private viewContainerRef: ViewContainerRef) {}
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['draggableItem']?.currentValue) {
+      this.onItemStateChanges();
+    }
+  }
+
+  onItemStateChanges(): void {
+    const element = this.draggableItemRef.nativeElement;
+
+    if (!element) return;
+
+    this.cleanup = combine(
+      draggable({
+        element,
+        getInitialData: () => getDraggableData(this.draggableItem),
+        onDragStart: () => this.state.next('is-dragging'),
+        onDrop: () => this.state.next('idle'),
+        onGenerateDragPreview: ({ nativeSetDragImage }) => {
+          setCustomNativeDragPreview({
+            nativeSetDragImage,
+            render: ({ container }) => {
+              const cmpRef: ComponentRef<DragItemPreviewComponent> = this.viewContainerRef.createComponent(DragItemPreviewComponent);
+
+              cmpRef.setInput('icon', this.draggableItem.icon);
+              container.appendChild(cmpRef.location.nativeElement);
+            },
+          });
+        },
+      }),
+      dropTargetForElements({
+        element,
+        getData: ({ input, element }) => {
+          const data = { id: this.draggableItem.type };
+
+          return attachInstruction(data, {
+            input,
+            element,
+            operations: this.operations,
+          });
+        },
+        canDrop() {
+          return false;
+        },
+      }),
+    );
+  }
+
+  ngOnDestroy(): void {
+    this.cleanup?.();
+  }
+}

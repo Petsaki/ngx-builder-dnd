@@ -1,1 +1,52 @@
-<lib-ngx-builder-dnd></lib-ngx-builder-dnd>
+<div class="max-w-7xl w-full mx-4 my-6">
+  <div class="flex flex-col gap-8 bg-slate-300 rounded-md sm:flex-row">
+    <div class="flex-1 flex items-center flex-col p-2">
+      <h1 class="text-3xl pb-4 font-bold text-center">Draggable Items</h1>
+      <div class="flex flex-col gap-4">
+        <div class="flex justify-start items-center gap-3">
+          <h2 class="font-bold w-24">Structures:</h2>
+          <div>
+            <ngx-draggable-items [draggableItemList]="structures">
+              <ng-template [ngxDraggableTemplate]="structures" let-item>
+                <div>{{ item.tooltip }}</div>
+              </ng-template>
+            </ngx-draggable-items>
+          </div>
+        </div>
+
+        <div class="flex justify-start items-center gap-3">
+          <h2 class="font-bold w-24">Blocks:</h2>
+          <div>
+            <ngx-draggable-items [draggableItemList]="structures">
+              <ng-template [ngxDraggableTemplate]="structures" let-item>
+                <div>{{ item.tooltip }}</div>
+              </ng-template>
+            </ngx-draggable-items>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex-1 flex items-center flex-col p-4">
+      <h1 class="text-3xl pb-4 font-bold text-center">Builder</h1>
+      <div>
+        <ngx-builder-drop-zone class="w-80 min-h-40 h-full block" [list]="list" [createItem]="createBlocks">
+          <ng-template [ngxBuilderBlockTemplate]="list | async" let-block>
+            <app-block [block]="block"></app-block>
+            <!-- For Testing - I have to check how it plays without component -->
+            <!-- <div
+              class="w-full min-h-11 relative"
+              inlineActionsInput
+              [ngxDraggableDropBlock]="block"
+              [allowedBlocks]="allowedBlocks"
+              ngxBuilderBlockHover
+              ngxBuilderBlockDropIndicator
+              ngxBuilderBlockActions>
+              eimai ena block ID: {{ block.id }}
+            </div> -->
+          </ng-template>
+        </ngx-builder-drop-zone>
+      </div>
+    </div>
+  </div>
+  <p>{{ list | async | json }}</p>
+</div>

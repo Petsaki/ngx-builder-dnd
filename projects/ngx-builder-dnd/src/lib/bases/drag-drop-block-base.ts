@@ -1,0 +1,64 @@
+import { blockKey, BlockTreeItem } from '../models/builder-blocks.model';
+import { draggable } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
+import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
+import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
+import { ComponentRef, ViewContainerRef } from '@angular/core';
+import { DragItemPreviewComponent } from '../components/drag-item-preview/drag-item-preview.component';
+import { BaseDropBlock } from './base-drop-block';
+import { DropOperations } from '../models/drop-operations.model';
+
+export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> extends BaseDropBlock<T> {
+  abstract containerRef: ViewContainerRef;
+  abstract override allowedBlocks: Array<string | number>;
+
+  protected setupDraggable(): ReturnType<typeof draggable> {
+    return draggable({
+      element: this.element,
+      getInitialData: () => ({
+        id: this.block.id,
+        [blockKey]: this.block[blockKey],
+      }),
+      onGenerateDragPreview: ({ nativeSetDragImage }) => {
+        setCustomNativeDragPreview({
+          nativeSetDragImage,
+          render: ({ container }) => {
+            const cmpRef: ComponentRef<DragItemPreviewComponent> = this.containerRef.createComponent(DragItemPreviewComponent);
+
+            cmpRef.setInput('icon', this.block.previewIcon);
+            container.appendChild(cmpRef.location.nativeElement);
+          },
+        });
+      },
+      onDragStart: () => {
+        this._dropTarget$.next('is-dragging');
+        this._isDragging$.next(true);
+      },
+      onDrop: () => {
+        this._dropTarget$.next('idle');
+        this._isDragging$.next(false);
+      },
+    });
+  }
+
+  protected override getDropEdges(): Edge[] {
+    return ['top', 'bottom'];
+  }
+
+  protected override getDropOperations(): DropOperations {
+    return {
+      'reorder-before': 'available',
+      'reorder-after': 'available',
+    };
+  }
+
+  protected shouldHandleDrag(): boolean {
+    return true;
+  }
+
+  protected combineDragDrop(): ReturnType<typeof combine> {
+    this.init();
+
+    return combine(this.setupDraggable(), this.setupDropTarget());
+  }
+}

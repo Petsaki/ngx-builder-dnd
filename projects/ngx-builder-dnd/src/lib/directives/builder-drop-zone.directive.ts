@@ -1,0 +1,161 @@
+import { AfterViewInit, Directive, ElementRef, HostListener, Input, OnDestroy, OnInit } from '@angular/core';
+import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
+import { dropTargetForElements, monitorForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+import { BaseEventPayload, ElementDragPayload, ElementDragType } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
+import { extractInstruction, type Instruction, attachInstruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
+import { TreeItem } from '../models/tree-state.model';
+import { BehaviorSubject } from 'rxjs';
+import { DropOperations } from '../models/drop-operations.model';
+import { DragState, isDraggableData } from '../models/draggable-item.model';
+import { BuilderBlocksSandbox } from '../sandboxes/builder-blocks.sandbox';
+import { BuilderBlockHoverService } from '../services/builder-block-hover.service';
+import { parentDropZone } from '../utils/builder-blocks.util';
+import { isBlockData } from '../models/builder-blocks.model';
+import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
+
+@Directive({
+  selector: '[ngxBuilderDropZone]',
+})
+export class BuilderDropZoneDirective<T extends TreeItem<any>> implements OnInit, AfterViewInit, OnDestroy {
+  @Input() list = new BehaviorSubject<T[]>([]);
+  @Input() createItem: (source: ElementDragPayload) => T;
+  @Input() operations: DropOperations = {
+    'reorder-after': 'available',
+  };
+
+  @HostListener('mouseover', ['$event'])
+  onMouseOver(event: MouseEvent): void {
+    const hoveredBlock = this.findBuilderBlock(event.target as HTMLElement);
+
+    this.hoverService.setHoveredBlock(hoveredBlock);
+  }
+
+  @HostListener('mouseleave')
+  onMouseLeave(): void {
+    this.hoverService.setHoveredBlock(null);
+  }
+
+  dropTarget$ = new BehaviorSubject<DragState>('idle');
+  closestEdge$ = new BehaviorSubject<Edge | null>('top');
+
+  private cleanup: (() => void) | null = null;
+
+  constructor(
+    private hostRef: ElementRef<HTMLElement>,
+    private hoverService: BuilderBlockHoverService,
+    public builderBlocksSandbox: BuilderBlocksSandbox,
+  ) {}
+
+  ngOnInit(): void {
+    if (!this.list) {
+      throw new Error(`[ngxBuilderDropZone] Missing required Input: 'list'`);
+    }
+
+    if (!this.createItem) {
+      throw new Error(`[ngxBuilderDropZone] Missing required Input: 'createItem'`);
+    }
+
+    this.builderBlocksSandbox.setList(this.list.value);
+  }
+
+  ngAfterViewInit(): void {
+    const element = this.hostRef.nativeElement;
+
+    this.cleanup = combine(
+      monitorForElements({
+        canMonitor: ({ source }) => this.isValidDragData(source.data),
+        onDrop: this.onDropItem.bind(this),
+      }),
+      dropTargetForElements({
+        element,
+        canDrop: ({ source }) => this.isValidDragData(source.data),
+        getIsSticky: () => false,
+        getData: ({ input }) =>
+          attachInstruction(
+            { id: parentDropZone },
+            {
+              input,
+              element,
+              operations: this.operations,
+            },
+          ),
+        onDragStart: () => {},
+        onDragEnter: ({ location }) => {
+          this.dropTarget$.next(location.current.dropTargets.length === 1 ? 'is-dragging-over' : null);
+        },
+        onDrag: ({ location }) => {
+          if (location.current.dropTargets.length === 1 && this.dropTarget$.value !== 'is-dragging-over') {
+            this.dropTarget$.next('is-dragging-over');
+          } else if (location.current.dropTargets.length > 1 && this.dropTarget$.value !== null) {
+            this.dropTarget$.next(null);
+          }
+        },
+        onDropTargetChange: () => {},
+        onDragLeave: () => this.dropTarget$.next('idle'),
+        onDrop: () => this.dropTarget$.next('idle'),
+      }),
+    );
+  }
+
+  private onDropItem(args: BaseEventPayload<ElementDragType>): void {
+    const { location, source } = args;
+
+    // Didn't drop on anything
+    if (!location.current.dropTargets.length) {
+      return;
+    }
+
+    // Dropped a new item from the settings bar
+    if (isDraggableData(source.data)) {
+      const newBlock = this.createItem(source);
+
+      const target = location.current.dropTargets[0];
+      const targetId = target.data['id'] as string;
+
+      const instruction: Instruction | null = extractInstruction(target.data);
+
+      if (instruction !== null) {
+        this.builderBlocksSandbox.dispatch({
+          type: 'add',
+          instruction,
+          item: newBlock,
+          itemId: newBlock.id,
+          targetId,
+        });
+      }
+
+      return;
+    }
+
+    // Moved an existing block
+    if (isBlockData(source.data)) {
+      const itemId = source.data.id as string;
+
+      const target = location.current.dropTargets[0];
+      const targetId = target.data['id'] as string;
+
+      const instruction: Instruction | null = extractInstruction(target.data);
+
+      if (instruction !== null) {
+        this.builderBlocksSandbox.dispatch({
+          type: 'instruction',
+          instruction,
+          itemId,
+          targetId,
+        });
+      }
+    }
+  }
+
+  private findBuilderBlock(target: HTMLElement): HTMLElement | null {
+    return target.closest(`#${this.hoverService.BUILDER_BLOCK_ID}`);
+  }
+
+  private isValidDragData(data: Record<string, unknown>): boolean {
+    return isDraggableData(data) || isBlockData(data);
+  }
+
+  ngOnDestroy(): void {
+    this.cleanup?.();
+  }
+}

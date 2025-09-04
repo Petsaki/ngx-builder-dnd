@@ -1,0 +1,48 @@
+.edge-line
+  background-color: black
+  position: absolute
+  z-index: 10
+  pointer-events: none
+  box-sizing: border-box
+
+  &::before
+    content: 'Drop here'
+    position: absolute
+    width: fit-content
+    border-radius: 12px
+    background-color: black
+    color: white
+    transform: translate(-50%, -50%)
+    text-align: center
+    left: 50%
+
+// Orientation styles
+.orientation-horizontal
+  height: var(--line-thickness)
+  left: 0
+  right: 0
+
+  &::before
+    padding: 2px 4px
+
+.orientation-vertical
+  width: var(--line-thickness)
+  top: 0
+  bottom: 0
+
+  &::before
+    top: 50%
+    padding: 10px 2px
+
+// Edge-specific alignment
+.edge-top
+  top: var(--line-offset)
+
+.edge-right
+  right: var(--line-offset)
+
+.edge-bottom
+  bottom: var(--line-offset)
+
+.edge-left
+  left: var(--line-offset)

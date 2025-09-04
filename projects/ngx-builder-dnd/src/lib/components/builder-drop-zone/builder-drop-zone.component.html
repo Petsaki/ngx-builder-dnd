@@ -1,0 +1,29 @@
+<div
+  class="lp-builder-drop-zone"
+  ngxBuilderDropZone
+  [list]="list"
+  [createItem]="createItem"
+  ngxBuilderBlockDropIndicator
+  [customContainer]="dropIndicatorContainerRef"
+  [customDropIndicatorClass]="'lp-builder-drop-zone__drop-indicator'">
+  <!-- List content -->
+  <ng-container *ngIf="(builderBlocksSandbox.tree$ | async)?.data?.length; else emptyBlock">
+    <div class="lp-builder-drop-zone--block-wrapper" [id]="block_wrapper_id" *ngFor="let block of (builderBlocksSandbox.tree$ | async)?.data; trackBy: blockTrackBy">
+      <ng-container *ngTemplateOutlet="builderBlockTemplate; context: { $implicit: block }"></ng-container>
+    </div>
+  </ng-container>
+
+  <!-- Drop Indicator Container -->
+  <ng-container #dropIndicatorContainer></ng-container>
+
+  <!-- Empty State -->
+  <ng-template #defaultEmpty>
+    <span class="lp-builder-drop-zone__empty">Drop a Block Here!</span>
+  </ng-template>
+
+  <ng-template #emptyBlock>
+    <ng-container *ngTemplateOutlet="emptyTemplate || defaultEmpty"></ng-container>
+  </ng-template>
+</div>
+
+{{ list | async | json }}
