@@ -51,7 +51,7 @@ import { NGX_BUILDER_BLOCK_WRAPPER_ID } from '../../utils/builder-blocks.constan
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BuilderDropZoneComponent<T extends TreeItem<any>> {
-  @Input() list = new BehaviorSubject<T[]>([]);
+  @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
   @Input() contentTemplate!: TemplateRef<BuilderBlockTemplateContext<T>>;
   @Input() emptyTemplate: TemplateRef<any>;

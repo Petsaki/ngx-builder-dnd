@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { blockKey, BlockTreeItem } from '../../projects/ngx-builder-dnd/src/lib/models/builder-blocks.model';
-import { BehaviorSubject } from 'rxjs';
+import { blockKey } from '../../projects/ngx-builder-dnd/src/lib/models/builder-blocks.model';
 import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
 import { isDraggableData, TDraggableData } from '../../projects/ngx-builder-dnd/src/lib/models/draggable-item.model';
 
@@ -15,7 +14,7 @@ export class AppComponent {
 
   blockId = 0;
 
-  list = new BehaviorSubject<any[]>([]);
+  list: any[] = [];
   allowedBlocks: EmailDropItem[] = [EmailDropItem.Structure];
 
   createBlocks = (source: ElementDragPayload): any => {

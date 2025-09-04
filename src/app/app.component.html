@@ -30,7 +30,7 @@
       <h1 class="text-3xl pb-4 font-bold text-center">Builder</h1>
       <div>
         <ngx-builder-drop-zone class="w-80 min-h-40 h-full block" [list]="list" [createItem]="createBlocks">
-          <ng-template [ngxBuilderBlockTemplate]="list | async" let-block>
+          <ng-template [ngxBuilderBlockTemplate]="list" let-block>
             <app-block [block]="block"></app-block>
             <!-- For Testing - I have to check how it plays without component -->
             <!-- <div
@@ -48,5 +48,5 @@
       </div>
     </div>
   </div>
-  <p>{{ list | async | json }}</p>
+  <pre><code>{{list | json}}</code></pre>
 </div>

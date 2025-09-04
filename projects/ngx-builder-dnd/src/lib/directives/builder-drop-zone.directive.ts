@@ -17,7 +17,7 @@ import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
   selector: '[ngxBuilderDropZone]',
 })
 export class BuilderDropZoneDirective<T extends TreeItem<any>> implements OnInit, AfterViewInit, OnDestroy {
-  @Input() list = new BehaviorSubject<T[]>([]);
+  @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
   @Input() operations: DropOperations = {
     'reorder-after': 'available',
@@ -55,7 +55,7 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> implements OnInit
       throw new Error(`[ngxBuilderDropZone] Missing required Input: 'createItem'`);
     }
 
-    this.builderBlocksSandbox.setList(this.list.value);
+    this.builderBlocksSandbox.setList(this.list);
   }
 
   ngAfterViewInit(): void {

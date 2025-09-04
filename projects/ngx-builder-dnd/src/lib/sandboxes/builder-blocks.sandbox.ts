@@ -44,8 +44,13 @@ export class BuilderBlocksSandbox {
   constructor() {}
 
   updateTreeState(currentState: TreeState, treeAction: TreeAction): void {
+    const newData = this.applyTreeAction(currentState.data, treeAction);
+
+    currentState.data.length = 0;
+    currentState.data.push(...newData);
+
     this._tree$.next({
-      data: this.applyTreeAction(currentState.data, treeAction),
+      data: currentState.data,
       lastAction: treeAction,
     });
   }
