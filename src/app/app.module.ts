@@ -6,9 +6,11 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { DndModule } from '../../projects/ngx-builder-dnd/src/public-api';
 import { BlockComponent } from './components/block/block.component';
+import { StructureComponent } from './components/structure/structure.component';
+import { SubStructureComponent } from './components/sub-structure/sub-structure.component';
 
 @NgModule({
-  declarations: [AppComponent, BlockComponent],
+  declarations: [AppComponent, BlockComponent, StructureComponent, SubStructureComponent],
   imports: [BrowserModule, BrowserAnimationsModule, AppRoutingModule, DndModule],
   providers: [],
   bootstrap: [AppComponent],

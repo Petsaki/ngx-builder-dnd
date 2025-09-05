@@ -1,0 +1,15 @@
+<div class="relative" [id]="'ngx-builder-block-wrapper'">
+  <div
+    class="bg-slate-100"
+    [ngxDropTargetBlock]="subStructure"
+    [allowedBlocks]="allowedBlocksForSubStructure"
+    ngxBuilderBlockHover
+    ngxBuilderBlockActions
+    [allowMove]="false"
+    ngxBuilderBlockDropIndicator>
+    {{ subStructure.name + ' with ID: ' + subStructure.id }}
+    <ng-container *ngFor="let block of subStructure.children; trackBy: blockTrackBy">
+      <app-block [block]="block"></app-block>
+    </ng-container>
+  </div>
+</div>

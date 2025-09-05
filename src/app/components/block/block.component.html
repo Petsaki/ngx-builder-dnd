@@ -1,10 +1,5 @@
-<div
-  class="w-full min-h-11 relative"
-  inlineActionsInput
-  [ngxDraggableDropBlock]="block"
-  [allowedBlocks]="allowedBlocks"
-  ngxBuilderBlockHover
-  ngxBuilderBlockDropIndicator
-  ngxBuilderBlockActions>
-  eimai ena block ID: {{ block.id }}
+<div class="relative bg-slate-200" [id]="'ngx-builder-block-wrapper'">
+  <div class="w-full min-h-11 relative" [ngxDraggableDropBlock]="block" [allowedBlocks]="allowedBlocks" ngxBuilderBlockHover ngxBuilderBlockDropIndicator ngxBuilderBlockActions>
+    <div>eimai ena block ID: {{ block.id }}</div>
+  </div>
 </div>

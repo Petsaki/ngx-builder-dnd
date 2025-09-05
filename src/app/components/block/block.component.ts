@@ -9,7 +9,7 @@ import { EmailDropItem } from '../../app.component';
 })
 export class BlockComponent {
   @Input() block!: any;
-  allowedBlocks: EmailDropItem[] = [EmailDropItem.Structure];
+  allowedBlocks: EmailDropItem[] = [EmailDropItem.Content];
 
   constructor() {}
 }

@@ -17,8 +17,8 @@
         <div class="flex justify-start items-center gap-3">
           <h2 class="font-bold w-24">Blocks:</h2>
           <div>
-            <ngx-draggable-items [draggableItemList]="structures">
-              <ng-template [ngxDraggableTemplate]="structures" let-item>
+            <ngx-draggable-items [draggableItemList]="blocks">
+              <ng-template [ngxDraggableTemplate]="blocks" let-item>
                 <div>{{ item.tooltip }}</div>
               </ng-template>
             </ngx-draggable-items>
@@ -29,9 +29,9 @@
     <div class="flex-1 flex items-center flex-col p-4">
       <h1 class="text-3xl pb-4 font-bold text-center">Builder</h1>
       <div>
-        <ngx-builder-drop-zone class="w-80 min-h-40 h-full block" [list]="list" [createItem]="createBlocks">
+        <ngx-builder-drop-zone class="w-80 min-h-40 h-full block" [list]="list" [createItem]="createBlocks" [allowedBlocks]="allowedBlocks">
           <ng-template [ngxBuilderBlockTemplate]="list" let-block>
-            <app-block [block]="block"></app-block>
+            <app-structure [structure]="block"></app-structure>
             <!-- For Testing - I have to check how it plays without component -->
             <!-- <div
               class="w-full min-h-11 relative"
@@ -48,5 +48,14 @@
       </div>
     </div>
   </div>
-  <pre><code>{{list | json}}</code></pre>
+  <div class="flex justify-between gap-4 mt-4 mx-3">
+    <div class="flex-1">
+      <h3 class="font-bold">List:</h3>
+      <pre class="pl-6"><code>{{list | json}}</code></pre>
+    </div>
+    <div class="flex-1">
+      <h3 class="font-bold">Selected Item:</h3>
+      <pre class="pl-6"><code>{{ builderBlockSelectionService.selectedItem$ | async | json }}</code></pre>
+    </div>
+  </div>
 </div>

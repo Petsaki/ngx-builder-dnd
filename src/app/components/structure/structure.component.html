@@ -1,0 +1,13 @@
+<div
+  class="lp-email-structure-block"
+  [ngxDraggableDropBlock]="structure"
+  [allowedBlocks]="allowedBlocksForStructure"
+  ngxBuilderBlockHover
+  ngxBuilderBlockDropIndicator
+  ngxBuilderBlockActions
+  [inlineActionsInput]="true">
+  {{ structure.name + ' with ID: ' + structure.id }}
+  <ng-container *ngFor="let subStructure of structure.children; trackBy: blockTrackBy">
+    <app-sub-structure [subStructure]="subStructure"></app-sub-structure>
+  </ng-container>
+</div>
