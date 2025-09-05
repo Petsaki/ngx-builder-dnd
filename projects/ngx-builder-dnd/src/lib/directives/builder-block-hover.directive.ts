@@ -4,6 +4,7 @@ import { BuilderBlockSelectionService } from '../services/builder-block-selectio
 import { DraggableDropBlockDirective } from './draggable-drop-block.directive';
 import { BlockTreeItem } from '../models/builder-blocks.model';
 import { BuilderBlockHoverService } from '../services/builder-block-hover.service';
+import { DropTargetBlockDirective } from './drop-target-block.directive';
 
 @Directive({
   selector: '[ngxBuilderBlockHover]',
@@ -17,6 +18,7 @@ export class BuilderBlockHoverDirective implements OnInit, OnDestroy {
   private readonly _destroy$ = new Subject<void>();
 
   private isSelected = false;
+  private dropDirective: DraggableDropBlockDirective<BlockTreeItem<any, any>> | DropTargetBlockDirective<BlockTreeItem<any, any>>;
 
   get isHovered$(): Observable<boolean> {
     return this._isHovered$;
@@ -28,13 +30,16 @@ export class BuilderBlockHoverDirective implements OnInit, OnDestroy {
     private builderBlockSelectionService: BuilderBlockSelectionService,
     private hoverService: BuilderBlockHoverService,
     @Optional() @Host() private builderBlock?: DraggableDropBlockDirective<BlockTreeItem<any, any>>,
+    @Optional() @Host() private dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem<any, any>>,
   ) {
     this.element = el.nativeElement;
   }
 
   ngOnInit(): void {
-    if (!this.builderBlock) {
-      throw Error('No provider found for DraggableDropBlockDirective.');
+    this.dropDirective = this.builderBlock ?? this.dropTargetBlockDirective;
+
+    if (!this.dropDirective) {
+      throw Error('BuilderBlockHoverDirective: No compatible directive found. (DraggableDropBlockDirective or dropTargetBlockDirective)');
     }
 
     this.el.nativeElement.setAttribute('id', this.hoverService.BUILDER_BLOCK_ID);
@@ -55,7 +60,7 @@ export class BuilderBlockHoverDirective implements OnInit, OnDestroy {
 
   subscribeToBlockSelection(): void {
     this.builderBlockSelectionService.selectedItem$.pipe(takeUntil(this._destroy$)).subscribe((selectedItem) => {
-      if (selectedItem?.itemId === this.builderBlock.block.id) {
+      if (selectedItem?.itemId === this.dropDirective.block.id) {
         this.isSelected = true;
         this.renderer.addClass(this.element, this.hoverClass);
         this.renderer.addClass(this.element, this.activeClass);

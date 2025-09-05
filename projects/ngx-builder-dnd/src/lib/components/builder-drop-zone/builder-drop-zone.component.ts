@@ -53,6 +53,7 @@ import { NGX_BUILDER_BLOCK_WRAPPER_ID } from '../../utils/builder-blocks.constan
 export class BuilderDropZoneComponent<T extends TreeItem<any>> {
   @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
+  @Input() allowedBlocks: Array<string | number> = [];
   @Input() contentTemplate!: TemplateRef<BuilderBlockTemplateContext<T>>;
   @Input() emptyTemplate: TemplateRef<any>;
 

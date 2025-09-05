@@ -19,6 +19,7 @@ import { Subject, takeUntil } from 'rxjs';
 import { BuilderBlockSelectionService } from '../services/builder-block-selection.service';
 import { DraggableDropBlockDirective } from './draggable-drop-block.directive';
 import { BlockTreeItem } from '../models/builder-blocks.model';
+import { DropTargetBlockDirective } from './drop-target-block.directive';
 
 @Directive({
   selector: '[ngxBuilderBlockActions]',
@@ -35,11 +36,16 @@ export class BuilderBlockActionsDirective implements OnInit, OnDestroy {
     this._inlineActionsInput = '' + value !== 'false';
   }
 
+  @Input() allowMove = true;
+  @Input() allowSettings = true;
+
   @Output() edit = new EventEmitter<void>();
   @Output() clone = new EventEmitter<void>();
   @Output() delete = new EventEmitter<void>();
 
   private componentRef?: ComponentRef<BuilderBlockActionsComponent>;
+
+  private dropDirective: DraggableDropBlockDirective<BlockTreeItem<any, any>> | DropTargetBlockDirective<BlockTreeItem<any, any>>;
 
   private readonly _destroy$ = new Subject<void>();
 
@@ -50,17 +56,20 @@ export class BuilderBlockActionsDirective implements OnInit, OnDestroy {
     private builderBlockSelectionService: BuilderBlockSelectionService,
     @Optional() @Host() private hostHover: BuilderBlockHoverDirective,
     @Optional() @Host() private builderBlock: DraggableDropBlockDirective<BlockTreeItem<any, any>>,
+    @Optional() @Host() private dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem<any, any>>,
   ) {}
 
   @HostListener('dblclick', ['$event'])
   onDbClick(event: MouseEvent): void {
     event.stopPropagation();
-    this.builderBlockSelectionService.selectItem(this.builderBlock.block.id, this.el.nativeElement);
+    this.builderBlockSelectionService.selectItem(this.dropDirective.block.id, this.el.nativeElement);
   }
 
   ngOnInit(): void {
-    if (!this.builderBlock) {
-      throw Error('No provider found for DraggableDropBlockDirective.');
+    this.dropDirective = this.builderBlock ?? this.dropTargetBlockDirective;
+
+    if (!this.dropDirective) {
+      throw Error('BuilderBlockActionsDirective: No compatible directive found. (DraggableDropBlockDirective or dropTargetBlockDirective)');
     }
 
     if (!this.hostHover) {
@@ -78,7 +87,7 @@ export class BuilderBlockActionsDirective implements OnInit, OnDestroy {
 
   addActionListeners(): void {
     this.componentRef.instance.edit.pipe(takeUntil(this._destroy$)).subscribe(() => {
-      this.builderBlockSelectionService.selectItem(this.builderBlock.block.id, this.el.nativeElement);
+      this.builderBlockSelectionService.selectItem(this.dropDirective.block.id, this.el.nativeElement);
       this.hideComponent();
       this.edit.emit();
     });
@@ -106,6 +115,8 @@ export class BuilderBlockActionsDirective implements OnInit, OnDestroy {
     }
 
     this.componentRef.setInput('show', true);
+    this.componentRef.setInput('allowMove', this.allowMove);
+    this.componentRef.setInput('allowSettings', this.allowSettings);
     this.componentRef.setInput('inlineActionsInput', this.inlineActionsInput);
   }
 

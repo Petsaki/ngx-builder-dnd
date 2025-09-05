@@ -2,7 +2,13 @@
 <ng-container *ngTemplateOutlet="actionButton; context: { $implicit: moveButton, buttonClass: 'lp-builder-block-actions--move' }"></ng-container>
 
 <ng-template #moveButton>
-  <button ngx-builder-block-action-button class="lp-builder-block-actions--button" aria-label="Drag the block" [iconName]="'drag_indicator'" [title]="'Drag'"></button>
+  <button
+    *ngIf="allowMove"
+    ngx-builder-block-action-button
+    class="lp-builder-block-actions--button"
+    aria-label="Drag the block"
+    [iconName]="'drag_indicator'"
+    [title]="'Drag'"></button>
 </ng-template>
 
 <!-- Settings Button -->
@@ -41,6 +47,7 @@
 <!-- Action Button -->
 <ng-template #actionButton let-content let-buttonClass="buttonClass">
   <div
+    *ngIf="allowSettings"
     class="lp-builder-block-actions--wrapper"
     [class.lp-builder-block-actions__inline]="inlineActionsInput"
     [ngClass]="buttonClass"

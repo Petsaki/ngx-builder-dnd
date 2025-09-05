@@ -12,6 +12,8 @@ import { BlockAction } from '../../models/block_action_model';
 export class BuilderBlockActionsComponent {
   @Input() show = false;
   @Input() inlineActionsInput = false;
+  @Input() allowMove = true;
+  @Input() allowSettings = true;
 
   @Output() edit = new EventEmitter<void>();
   @Output() clone = new EventEmitter<void>();

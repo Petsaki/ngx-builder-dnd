@@ -10,7 +10,7 @@ import { DragState, isDraggableData } from '../models/draggable-item.model';
 import { BuilderBlocksSandbox } from '../sandboxes/builder-blocks.sandbox';
 import { BuilderBlockHoverService } from '../services/builder-block-hover.service';
 import { parentDropZone } from '../utils/builder-blocks.util';
-import { isBlockData } from '../models/builder-blocks.model';
+import { blockKey, isBlockData } from '../models/builder-blocks.model';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 
 @Directive({
@@ -19,6 +19,7 @@ import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 export class BuilderDropZoneDirective<T extends TreeItem<any>> implements OnInit, AfterViewInit, OnDestroy {
   @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
+  @Input() allowedBlocks!: Array<string | number>;
   @Input() operations: DropOperations = {
     'reorder-after': 'available',
   };
@@ -68,7 +69,7 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> implements OnInit
       }),
       dropTargetForElements({
         element,
-        canDrop: ({ source }) => this.isValidDragData(source.data),
+        canDrop: ({ source }) => this.canDrop(source.data),
         getIsSticky: () => false,
         getData: ({ input }) =>
           attachInstruction(
@@ -153,6 +154,20 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> implements OnInit
 
   private isValidDragData(data: Record<string, unknown>): boolean {
     return isDraggableData(data) || isBlockData(data);
+  }
+
+  private canDrop(data: Record<string, unknown>): boolean {
+    let isAllowedItem = false;
+
+    if (isDraggableData(data)) {
+      isAllowedItem = this.allowedBlocks.length ? this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type) : true;
+    }
+
+    if (isBlockData(data)) {
+      isAllowedItem = this.allowedBlocks.length ? this.allowedBlocks.some((allowedBlock) => allowedBlock === data[blockKey]) : true;
+    }
+
+    return isAllowedItem;
   }
 
   ngOnDestroy(): void {
