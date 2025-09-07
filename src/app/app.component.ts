@@ -4,6 +4,7 @@ import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types
 import { isDraggableData, TDraggableData } from '../../projects/ngx-builder-dnd/src/lib/models/draggable-item.model';
 import { structureConfigMap } from './models/structure.model';
 import { BuilderBlockSelectionService } from '../../projects/ngx-builder-dnd/src/lib/services/builder-block-selection.service';
+import { BuilderService } from './services/builder.service';
 
 @Component({
   selector: 'app-root',
@@ -17,10 +18,12 @@ export class AppComponent {
 
   blockId = 0;
 
-  list: any[] = [];
   allowedBlocks: EmailDropItem[] = [EmailDropItem.Structure];
 
-  constructor(public builderBlockSelectionService: BuilderBlockSelectionService) {}
+  constructor(
+    public builderBlockSelectionService: BuilderBlockSelectionService,
+    public builderService: BuilderService,
+  ) {}
 
   createBlocks = (source: ElementDragPayload): any => {
     if (isDraggableData<TDraggableData<EmailDropItem, any>>(source.data)) {

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
 import { EmailDropItem } from '../../app.component';
+import { BuilderService } from '../../services/builder.service';
 
 @Component({
   selector: 'app-structure',
@@ -14,11 +15,15 @@ export class StructureComponent implements OnInit {
 
   allowedBlocksForStructure: EmailDropItem[] = [EmailDropItem.Structure];
 
-  constructor() {}
+  constructor(private _builderService: BuilderService) {}
 
   ngOnInit() {}
 
   blockTrackBy(index: number, item: any): string {
     return item.id;
+  }
+
+  removeStructure(): void {
+    this._builderService.removeBlock(this.structure.id);
   }
 }

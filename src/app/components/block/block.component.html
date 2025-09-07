@@ -1,5 +1,15 @@
-<div class="relative bg-slate-200" [id]="'ngx-builder-block-wrapper'">
-  <div class="w-full min-h-11 relative" [ngxDraggableDropBlock]="block" [allowedBlocks]="allowedBlocks" ngxBuilderBlockHover ngxBuilderBlockDropIndicator ngxBuilderBlockActions>
-    <div>eimai ena block ID: {{ block.id }}</div>
+<div class="relative" [id]="'ngx-builder-block-wrapper'">
+  <div
+    class="w-full min-h-11 relative"
+    [ngxDraggableDropBlock]="block"
+    [allowedBlocks]="allowedBlocks"
+    ngxBuilderBlockHover
+    ngxBuilderBlockDropIndicator
+    ngxBuilderBlockActions
+    (delete)="removeBlock()">
+    <div class="pb-3">
+      <span class="font-bold">{{ block.name }}</span>
+      {{ ' with ID: ' + block.id }}
+    </div>
   </div>
 </div>

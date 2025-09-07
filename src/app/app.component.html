@@ -1,10 +1,10 @@
-<div class="max-w-7xl w-full mx-4 my-6">
-  <div class="flex flex-col gap-8 bg-slate-300 rounded-md sm:flex-row">
-    <div class="flex-1 flex items-center flex-col p-2">
-      <h1 class="text-3xl pb-4 font-bold text-center">Draggable Items</h1>
+<div class="max-w-7xl w-full mx-4 my-6 px-1">
+  <div class="flex flex-col gap-8 sm:flex-row">
+    <div class="flex-1 flex items-start flex-col p-2 sm:sticky sm:h-fit sm:top-6 bg-slate-300 rounded-md">
+      <h1 class="text-xl pb-4 font-bold sm:text-3xl">Draggable Items</h1>
       <div class="flex flex-col gap-4">
-        <div class="flex justify-start items-center gap-3">
-          <h2 class="font-bold w-24">Structures:</h2>
+        <div class="flex flex-col justify-start items-start gap-3">
+          <h2 class="font-bold w-24 min-w-24">Structures:</h2>
           <div>
             <ngx-draggable-items [draggableItemList]="structures">
               <ng-template [ngxDraggableTemplate]="structures" let-item>
@@ -14,8 +14,8 @@
           </div>
         </div>
 
-        <div class="flex justify-start items-center gap-3">
-          <h2 class="font-bold w-24">Blocks:</h2>
+        <div class="flex flex-col justify-start items-start gap-3">
+          <h2 class="font-bold w-24 min-w-24">Blocks:</h2>
           <div>
             <ngx-draggable-items [draggableItemList]="blocks">
               <ng-template [ngxDraggableTemplate]="blocks" let-item>
@@ -26,11 +26,11 @@
         </div>
       </div>
     </div>
-    <div class="flex-1 flex items-center flex-col p-4">
-      <h1 class="text-3xl pb-4 font-bold text-center">Builder</h1>
-      <div>
-        <ngx-builder-drop-zone class="w-80 min-h-40 h-full block" [list]="list" [createItem]="createBlocks" [allowedBlocks]="allowedBlocks">
-          <ng-template [ngxBuilderBlockTemplate]="list" let-block>
+    <div class="flex-[3] flex items-center flex-col p-4 bg-slate-300 rounded-md">
+      <h1 class="text-xl pb-4 font-bold text-center md:text-3xl">Builder</h1>
+      <div class="w-11/12 min-h-40">
+        <ngx-builder-drop-zone class="w-full min-h-40 h-full flex flex-col" [list]="builderService.list" [createItem]="createBlocks" [allowedBlocks]="allowedBlocks">
+          <ng-template [ngxBuilderBlockTemplate]="builderService.list" let-block>
             <app-structure [structure]="block"></app-structure>
             <!-- For Testing - I have to check how it plays without component -->
             <!-- <div
@@ -48,14 +48,14 @@
       </div>
     </div>
   </div>
-  <div class="flex justify-between gap-4 mt-4 mx-3">
-    <div class="flex-1">
-      <h3 class="font-bold">List:</h3>
-      <pre class="pl-6"><code>{{list | json}}</code></pre>
-    </div>
-    <div class="flex-1">
+  <div class="flex justify-between gap-8 mt-4 mx-3 flex-col sm:flex-row">
+    <div class="flex-1 overflow-x-auto">
       <h3 class="font-bold">Selected Item:</h3>
       <pre class="pl-6"><code>{{ builderBlockSelectionService.selectedItem$ | async | json }}</code></pre>
+    </div>
+    <div class="flex-[3] overflow-x-auto">
+      <h3 class="font-bold">List:</h3>
+      <pre class="pl-6"><code>{{builderService.list | json}}</code></pre>
     </div>
   </div>
 </div>

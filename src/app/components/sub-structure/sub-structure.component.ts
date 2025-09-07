@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
 import { EmailDropItem } from '../../app.component';
+import { BuilderService } from '../../services/builder.service';
 
 @Component({
   selector: 'app-sub-structure',
@@ -7,15 +8,28 @@ import { EmailDropItem } from '../../app.component';
   styleUrls: ['./sub-structure.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SubStructureComponent implements OnInit {
+export class SubStructureComponent implements OnInit, AfterViewInit {
   @Input() subStructure!: any;
   allowedBlocksForSubStructure: EmailDropItem[] = [EmailDropItem.Content];
 
-  constructor() {}
+  @ViewChild('dropIndicatorContainer', { read: ViewContainerRef }) dropIndicatorContainerRef: ViewContainerRef;
+
+  constructor(
+    private _cdr: ChangeDetectorRef,
+    private _builderService: BuilderService,
+  ) {}
 
   ngOnInit() {}
 
+  ngAfterViewInit(): void {
+    this._cdr.detectChanges();
+  }
+
   blockTrackBy(index: number, item: any): string {
     return item.id;
+  }
+
+  removeSubStructure(): void {
+    this._builderService.removeBlock(this.subStructure.id);
   }
 }
