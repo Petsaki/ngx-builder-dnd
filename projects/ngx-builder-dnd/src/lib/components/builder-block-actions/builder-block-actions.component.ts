@@ -55,7 +55,6 @@ export class BuilderBlockActionsComponent {
   }
 
   editBlock(): void {
-    this.hideSettings();
     this.edit.emit();
   }
 

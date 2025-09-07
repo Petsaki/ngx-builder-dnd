@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { find, getPathToItem, hasChildren, insertAfter, insertBefore, insertChild, remove } from '../utils/builder-blocks.util';
+import { find, hasChildren, insertAfter, insertBefore, insertChild, remove } from '../utils/builder-blocks.util';
 import { TreeAction, TreeItem, TreeState } from '../models/tree-state.model';
 import type { Instruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 
@@ -25,21 +25,6 @@ export class BuilderBlocksSandbox {
   setList(list: TreeItem[]): void {
     this._tree$.next({ data: list, lastAction: null });
   }
-
-  getPathToItem = (targetId: string): string[] => {
-    if (this.previousPathItemId === targetId) return this.previousPath;
-
-    const newPath =
-      getPathToItem({
-        current: this.tree.data,
-        targetId,
-      }) ?? [];
-
-    this.previousPathItemId = targetId;
-    this.previousPath = newPath;
-
-    return newPath;
-  };
 
   constructor() {}
 
