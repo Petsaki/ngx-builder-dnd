@@ -5,7 +5,8 @@
   ngxBuilderBlockHover
   ngxBuilderBlockDropIndicator
   ngxBuilderBlockActions
-  (delete)="removeStructure()">
+  (delete)="removeStructure()"
+  (clone)="cloneStructure()">
   <div class="pb-3">
     <span class="font-bold">{{ structure.name }}</span>
     {{ ' with ID: ' + structure.id }}

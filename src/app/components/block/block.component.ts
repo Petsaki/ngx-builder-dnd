@@ -17,4 +17,8 @@ export class BlockComponent {
   removeBlock(): void {
     this._builderService.removeBlock(this.block.id);
   }
+
+  cloneBlock(): void {
+    this._builderService.cloneBlock(this.block.id);
+  }
 }

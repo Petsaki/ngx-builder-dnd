@@ -32,4 +32,10 @@ export class SubStructureComponent implements OnInit, AfterViewInit {
   removeSubStructure(): void {
     this._builderService.removeBlock(this.subStructure.id);
   }
+
+  cloneSubStructure(): void {
+    if (this._builderService.subStructureMaxChildrenValidation(this.subStructure.id)) return;
+
+    this._builderService.cloneBlock(this.subStructure.id);
+  }
 }

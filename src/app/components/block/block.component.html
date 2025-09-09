@@ -6,7 +6,8 @@
     ngxBuilderBlockHover
     ngxBuilderBlockDropIndicator
     ngxBuilderBlockActions
-    (delete)="removeBlock()">
+    (delete)="removeBlock()"
+    (clone)="cloneBlock()">
     <div class="pb-3">
       <span class="font-bold">{{ block.name }}</span>
       {{ ' with ID: ' + block.id }}

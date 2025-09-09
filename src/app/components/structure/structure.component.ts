@@ -26,4 +26,8 @@ export class StructureComponent implements OnInit {
   removeStructure(): void {
     this._builderService.removeBlock(this.structure.id);
   }
+
+  cloneStructure(): void {
+    this._builderService.cloneBlock(this.structure.id);
+  }
 }

@@ -29,7 +29,7 @@
     <div class="flex-[3] flex items-center flex-col p-4 bg-slate-300 rounded-md">
       <h1 class="text-xl pb-4 font-bold text-center md:text-3xl">Builder</h1>
       <div class="w-11/12 min-h-40">
-        <ngx-builder-drop-zone class="w-full min-h-40 h-full flex flex-col" [list]="builderService.list" [createItem]="createBlocks" [allowedBlocks]="allowedBlocks">
+        <ngx-builder-drop-zone class="w-full min-h-40 h-full flex flex-col" [list]="builderService.list" [createItem]="builderService.createBlocks" [allowedBlocks]="allowedBlocks">
           <ng-template [ngxBuilderBlockTemplate]="builderService.list" let-block>
             <app-structure [structure]="block"></app-structure>
             <!-- For Testing - I have to check how it plays without component -->
