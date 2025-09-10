@@ -1,4 +1,5 @@
 import {
+  AfterViewInit,
   ComponentRef,
   Directive,
   ElementRef,
@@ -24,7 +25,7 @@ import { DropTargetBlockDirective } from './drop-target-block.directive';
 @Directive({
   selector: '[ngxBuilderBlockActions]',
 })
-export class BuilderBlockActionsDirective implements OnInit, OnDestroy {
+export class BuilderBlockActionsDirective implements OnInit, AfterViewInit, OnDestroy {
   private _inlineActionsInput = true;
 
   @Input('inlineActionsInput')
@@ -34,6 +35,17 @@ export class BuilderBlockActionsDirective implements OnInit, OnDestroy {
 
   set inlineActionsInput(value: boolean | string) {
     this._inlineActionsInput = '' + value !== 'false';
+  }
+
+  private _restrictDragToHandle = false;
+
+  @Input('restrictDragToHandle')
+  get restrictDragToHandle(): boolean {
+    return this._restrictDragToHandle;
+  }
+
+  set restrictDragToHandle(value: boolean | string) {
+    this._restrictDragToHandle = '' + value !== 'false';
   }
 
   @Input() allowMove = true;
@@ -76,6 +88,10 @@ export class BuilderBlockActionsDirective implements OnInit, OnDestroy {
       throw Error('No provider found for BuilderBlockHoverDirective.');
     }
 
+    if (this.builderBlock && this._restrictDragToHandle) {
+      this.showComponent();
+    }
+
     this.hostHover.isHovered$.pipe(takeUntil(this._destroy$)).subscribe((isHovered) => {
       if (isHovered) {
         this.showComponent();
@@ -83,6 +99,12 @@ export class BuilderBlockActionsDirective implements OnInit, OnDestroy {
         this.hideComponent();
       }
     });
+  }
+
+  ngAfterViewInit(): void {
+    if (this.builderBlock && this._restrictDragToHandle) {
+      this.builderBlock.handle = this.componentRef.instance.dragButtonRef.nativeElement;
+    }
   }
 
   addActionListeners(): void {

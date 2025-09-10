@@ -13,9 +13,9 @@ export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> exten
   abstract customDragHandleElement: HTMLElement;
   abstract override allowedBlocks: Array<string | number>;
 
-  protected setupDraggable(): ReturnType<typeof draggable> {
+  protected setupDraggable(handle?: HTMLElement): ReturnType<typeof draggable> {
     return draggable({
-      element: this.customDragHandleElement ?? this.element,
+      element: handle ?? this.customDragHandleElement ?? this.element,
       getInitialData: () => getBlockData(this.block),
       onGenerateDragPreview: ({ nativeSetDragImage }) => {
         setCustomNativeDragPreview({
@@ -54,9 +54,9 @@ export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> exten
     return true;
   }
 
-  protected combineDragDrop(): ReturnType<typeof combine> {
+  protected combineDragDrop(handle?: HTMLElement): ReturnType<typeof combine> {
     this.init();
 
-    return combine(this.setupDraggable(), this.setupDropTarget());
+    return combine(this.setupDraggable(handle), this.setupDropTarget());
   }
 }

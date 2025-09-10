@@ -16,6 +16,7 @@ export class DraggableDropBlockDirective<T extends BlockTreeItem<any, any>> exte
   private readonly draggingClass = 'lp-builder-drop-zone__is-dragging';
   element: HTMLElement;
   containerRef: ViewContainerRef;
+  handle: HTMLElement;
 
   private cleanup: (() => void) | null = null;
 
@@ -51,7 +52,7 @@ export class DraggableDropBlockDirective<T extends BlockTreeItem<any, any>> exte
   }
 
   ngAfterViewInit(): void {
-    this.cleanup = this.combineDragDrop();
+    this.cleanup = this.combineDragDrop(this.handle);
   }
 
   ngOnDestroy(): void {

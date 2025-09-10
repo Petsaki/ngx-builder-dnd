@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { BlockActionsAnimation } from '../../animations/builder-block-actions.animation';
 import { BlockAction } from '../../models/block_action_model';
+import { BuilderBlockActionButtonComponent } from '../builder-block-action-button/builder-block-action-button.component';
 
 @Component({
   selector: 'ngx-builder-block-actions',
@@ -18,6 +19,8 @@ export class BuilderBlockActionsComponent {
   @Output() edit = new EventEmitter<void>();
   @Output() clone = new EventEmitter<void>();
   @Output() delete = new EventEmitter<void>();
+
+  @ViewChild('dragButton', { static: false, read: ElementRef }) dragButtonRef: ElementRef<HTMLButtonElement>;
 
   readonly tooltipClass = 'lp-builder-block-actions__tooltip';
   readonly tooltipShowDelay = 500;
