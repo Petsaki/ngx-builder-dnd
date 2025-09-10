@@ -1,12 +1,11 @@
 import { Injectable } from '@angular/core';
-import { find, getPathToItem, insertAfter, remove } from '../../../projects/ngx-builder-dnd/src/lib/utils/builder-blocks.util';
+import { find, getPathToItem, hasChildren, insertAfter, remove } from '../../../projects/ngx-builder-dnd/src/lib/utils/builder-blocks.util';
 import { BuilderBlockSelectionService } from '../../../projects/ngx-builder-dnd/src/lib/services/builder-block-selection.service';
 import { take } from 'rxjs';
 import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
 import { isDraggableData, TDraggableData } from '../../../projects/ngx-builder-dnd/src/lib/models/draggable-item.model';
 import { EmailDropItem } from '../app.component';
 import { structureConfigMap } from '../models/structure.model';
-import { blockKey } from '../../../projects/ngx-builder-dnd/src/lib/models/builder-blocks.model';
 
 @Injectable()
 export class BuilderService {
@@ -47,7 +46,7 @@ export class BuilderService {
 
             return {
               id: subStructureId,
-              [blockKey]: EmailDropItem.SubStructure,
+              type: EmailDropItem.SubStructure,
               name: 'sub-structure',
               previewIcon: '',
               children: [],
@@ -59,7 +58,7 @@ export class BuilderService {
             children: subStructures,
             name: 'structure',
             previewIcon: 'delete',
-            [blockKey]: EmailDropItem.Structure,
+            type: EmailDropItem.Structure,
           };
 
         case EmailDropItem.Content:
@@ -72,7 +71,7 @@ export class BuilderService {
             children: [],
             name: 'block',
             previewIcon: 'delete',
-            [blockKey]: EmailDropItem.Content,
+            type: EmailDropItem.Content,
           };
         default:
           break;
@@ -97,11 +96,9 @@ export class BuilderService {
   }
 
   cloneBlock(id: any): void {
-    const selectedItemExists = { ...find(this.list, id) };
-    const newId = this.blockId;
+    const selectedItemExists = structuredClone(find(this.list, id));
 
-    this.blockId = this.blockId + 1;
-    selectedItemExists.id = newId.toString();
+    this.assignIds(selectedItemExists);
 
     const newList = insertAfter(this.list, id, selectedItemExists);
 
@@ -112,8 +109,20 @@ export class BuilderService {
   subStructureMaxChildrenValidation(subStructureId: any): boolean {
     const parentId = getPathToItem({ current: this.list, targetId: subStructureId }).pop();
 
-    const parentStructure = { ...find(this.list, parentId) };
+    const parentStructure = structuredClone(find(this.list, parentId));
 
     return parentStructure.children.length >= 5;
+  }
+
+  private assignIds(item: any): void {
+    const newId = this.blockId++;
+
+    item.id = newId;
+
+    if (hasChildren(item)) {
+      for (const child of item.children) {
+        this.assignIds(child);
+      }
+    }
   }
 }
