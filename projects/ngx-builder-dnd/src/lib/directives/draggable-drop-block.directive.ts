@@ -9,6 +9,7 @@ import { DragDropBlockBase } from '../bases/drag-drop-block-base';
 export class DraggableDropBlockDirective<T extends BlockTreeItem<any, any>> extends DragDropBlockBase<T> implements OnInit, AfterViewInit, OnDestroy {
   @Input('ngxDraggableDropBlock') block!: T;
   @Input() allowedBlocks!: Array<string | number>;
+  @Input() customDragHandleElement: HTMLElement;
 
   private subs = new Subscription();
 

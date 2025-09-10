@@ -10,11 +10,12 @@ import { DropOperations } from '../models/drop-operations.model';
 
 export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> extends BaseDropBlock<T> {
   abstract containerRef: ViewContainerRef;
+  abstract customDragHandleElement: HTMLElement;
   abstract override allowedBlocks: Array<string | number>;
 
   protected setupDraggable(): ReturnType<typeof draggable> {
     return draggable({
-      element: this.element,
+      element: this.customDragHandleElement ?? this.element,
       getInitialData: () => ({
         id: this.block.id,
         [blockKey]: this.block[blockKey],
