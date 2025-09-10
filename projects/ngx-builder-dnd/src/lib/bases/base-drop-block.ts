@@ -1,5 +1,5 @@
 import { BehaviorSubject, Observable } from 'rxjs';
-import { blockKey, BlockTreeItem, isBlockData } from '../models/builder-blocks.model';
+import { BlockTreeItem, isBlockData } from '../models/builder-blocks.model';
 import { dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { attachInstruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 import { attachClosestEdge, Edge, extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
@@ -55,7 +55,7 @@ export abstract class BaseDropBlock<T extends BlockTreeItem<any, any>> {
     }
 
     if (isBlockData<any, any>(data)) {
-      isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data[blockKey]);
+      isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
     }
 
     return isAllowedItem;
@@ -67,7 +67,7 @@ export abstract class BaseDropBlock<T extends BlockTreeItem<any, any>> {
 
       getData: ({ input, element }) => {
         const edge = attachClosestEdge(
-          { id: this.block[blockKey] },
+          { id: this.block.type },
           {
             element: this.element,
             input,

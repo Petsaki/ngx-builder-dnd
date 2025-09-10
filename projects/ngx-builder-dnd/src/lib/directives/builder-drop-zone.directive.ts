@@ -10,7 +10,7 @@ import { DragState, isDraggableData } from '../models/draggable-item.model';
 import { BuilderBlocksSandbox } from '../sandboxes/builder-blocks.sandbox';
 import { BuilderBlockHoverService } from '../services/builder-block-hover.service';
 import { parentDropZone } from '../utils/builder-blocks.util';
-import { blockKey, isBlockData } from '../models/builder-blocks.model';
+import { isBlockData } from '../models/builder-blocks.model';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 
 @Directive({
@@ -164,7 +164,7 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> implements OnInit
     }
 
     if (isBlockData(data)) {
-      isAllowedItem = this.allowedBlocks.length ? this.allowedBlocks.some((allowedBlock) => allowedBlock === data[blockKey]) : true;
+      isAllowedItem = this.allowedBlocks.length ? this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type) : true;
     }
 
     return isAllowedItem;

@@ -1,4 +1,4 @@
-import { blockKey, BlockTreeItem } from '../models/builder-blocks.model';
+import { BlockTreeItem, getBlockData } from '../models/builder-blocks.model';
 import { draggable } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
@@ -16,10 +16,7 @@ export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> exten
   protected setupDraggable(): ReturnType<typeof draggable> {
     return draggable({
       element: this.customDragHandleElement ?? this.element,
-      getInitialData: () => ({
-        id: this.block.id,
-        [blockKey]: this.block[blockKey],
-      }),
+      getInitialData: () => getBlockData(this.block),
       onGenerateDragPreview: ({ nativeSetDragImage }) => {
         setCustomNativeDragPreview({
           nativeSetDragImage,
