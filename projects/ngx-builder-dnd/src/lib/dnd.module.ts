@@ -2,11 +2,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-// Material
-// import { MatIconModule } from '@angular/material/icon';
-// import { MatTooltipModule } from '@angular/material/tooltip';
-// import { MatButtonModule } from '@angular/material/button';
-
 // Services
 import { BuilderBlockSelectionService } from './services/builder-block-selection.service';
 import { BuilderBlockHoverService } from './services/builder-block-hover.service';

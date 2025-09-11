@@ -1,4 +1,4 @@
-import { ComponentRef, Directive, ElementRef, EnvironmentInjector, Host, Input, OnDestroy, OnInit, Optional, ViewContainerRef } from '@angular/core';
+import { ComponentRef, Directive, ElementRef, EnvironmentInjector, Self, Input, OnDestroy, OnInit, Optional, ViewContainerRef } from '@angular/core';
 import { combineLatest, Subscription } from 'rxjs';
 import { DropIndicatorComponent } from '../components/drop-indicator/drop-indicator.component';
 import { DraggableDropBlockDirective } from './draggable-drop-block.directive';
@@ -7,7 +7,6 @@ import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { DropTargetBlockDirective } from './drop-target-block.directive';
 import { BuilderDropZoneDirective } from './builder-drop-zone.directive';
 import { TreeItem } from '../models/tree-state.model';
-import { NGX_BUILDER_BLOCK_WRAPPER_ID } from '../utils/builder-blocks.constants';
 
 @Directive({
   selector: '[ngxBuilderBlockDropIndicator]',
@@ -19,13 +18,15 @@ export class BuilderBlockDropIndicatorDirective implements OnInit, OnDestroy {
   private indicatorRef?: ComponentRef<DropIndicatorComponent>;
   private subs = new Subscription();
 
+  private readonly dropIndicatorClass = 'ngx-builder-item--drop-indicator';
+
   constructor(
     private elementRef: ElementRef<HTMLElement>,
     private viewContainerRef: ViewContainerRef,
     private injector: EnvironmentInjector,
-    @Optional() @Host() private blockDirective?: DraggableDropBlockDirective<BlockTreeItem<any, any>>,
-    @Optional() @Host() private dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem<any, any>>,
-    @Optional() @Host() private builderDropZoneDirective?: BuilderDropZoneDirective<TreeItem<any>>,
+    @Optional() @Self() private blockDirective?: DraggableDropBlockDirective<BlockTreeItem<any, any>>,
+    @Optional() @Self() private dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem<any, any>>,
+    @Optional() @Self() private builderDropZoneDirective?: BuilderDropZoneDirective<TreeItem<any>>,
   ) {}
 
   ngOnInit(): void {
@@ -34,6 +35,8 @@ export class BuilderBlockDropIndicatorDirective implements OnInit, OnDestroy {
     if (!dropDirective) {
       throw Error('BuilderBlockDropIndicatorDirective: No compatible directive found. (BuilderDropZoneDirective or blockDirective or dropTargetBlockDirective)');
     }
+
+    this.elementRef.nativeElement.classList.add(this.dropIndicatorClass);
 
     // this.showDropIndicator('top');
 
@@ -66,13 +69,7 @@ export class BuilderBlockDropIndicatorDirective implements OnInit, OnDestroy {
     this.indicatorRef.setInput('edge', edge);
     this.indicatorRef.setInput('gap', '0px');
 
-    if (!this.customContainer) {
-      const host = this.elementRef.nativeElement;
-
-      const blockWrapperElement = host.closest(`#${NGX_BUILDER_BLOCK_WRAPPER_ID}`);
-
-      blockWrapperElement.appendChild(this.indicatorRef.location.nativeElement);
-    }
+    if (this.viewContainerRef === container) this.elementRef.nativeElement.appendChild(this.indicatorRef.location.nativeElement);
   }
 
   private removeDropIndicator(): void {

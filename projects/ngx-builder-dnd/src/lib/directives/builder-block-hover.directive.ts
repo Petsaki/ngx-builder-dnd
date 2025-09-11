@@ -1,4 +1,4 @@
-import { Directive, ElementRef, Host, OnDestroy, OnInit, Optional, Renderer2 } from '@angular/core';
+import { Directive, ElementRef, Self, OnDestroy, OnInit, Optional, Renderer2 } from '@angular/core';
 import { BehaviorSubject, Observable, Subject, takeUntil } from 'rxjs';
 import { BuilderBlockSelectionService } from '../services/builder-block-selection.service';
 import { DraggableDropBlockDirective } from './draggable-drop-block.directive';
@@ -29,8 +29,8 @@ export class BuilderBlockHoverDirective implements OnInit, OnDestroy {
     private renderer: Renderer2,
     private builderBlockSelectionService: BuilderBlockSelectionService,
     private hoverService: BuilderBlockHoverService,
-    @Optional() @Host() private builderBlock?: DraggableDropBlockDirective<BlockTreeItem<any, any>>,
-    @Optional() @Host() private dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem<any, any>>,
+    @Optional() @Self() private builderBlock?: DraggableDropBlockDirective<BlockTreeItem<any, any>>,
+    @Optional() @Self() private dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem<any, any>>,
   ) {
     this.element = el.nativeElement;
   }

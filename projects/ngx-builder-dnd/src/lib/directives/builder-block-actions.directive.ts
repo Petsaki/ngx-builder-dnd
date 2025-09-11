@@ -5,13 +5,13 @@ import {
   ElementRef,
   EnvironmentInjector,
   EventEmitter,
-  Host,
   HostListener,
   Input,
   OnDestroy,
   OnInit,
   Optional,
   Output,
+  Self,
   ViewContainerRef,
 } from '@angular/core';
 import { BuilderBlockHoverDirective } from './builder-block-hover.directive';
@@ -66,9 +66,9 @@ export class BuilderBlockActionsDirective implements OnInit, AfterViewInit, OnDe
     private el: ElementRef<HTMLElement>,
     private injector: EnvironmentInjector,
     private builderBlockSelectionService: BuilderBlockSelectionService,
-    @Optional() @Host() private hostHover: BuilderBlockHoverDirective,
-    @Optional() @Host() private builderBlock: DraggableDropBlockDirective<BlockTreeItem<any, any>>,
-    @Optional() @Host() private dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem<any, any>>,
+    @Optional() @Self() private hostHover: BuilderBlockHoverDirective,
+    @Optional() @Self() private builderBlock: DraggableDropBlockDirective<BlockTreeItem<any, any>>,
+    @Optional() @Self() private dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem<any, any>>,
   ) {}
 
   @HostListener('dblclick', ['$event'])

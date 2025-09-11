@@ -9,9 +9,9 @@
   [customDropIndicatorClass]="'lp-builder-drop-zone__drop-indicator'">
   <!-- List content -->
   <ng-container *ngIf="(builderBlocksSandbox.tree$ | async)?.data?.length; else emptyBlock">
-    <div class="lp-builder-drop-zone--block-wrapper" [id]="block_wrapper_id" *ngFor="let block of (builderBlocksSandbox.tree$ | async)?.data; trackBy: blockTrackBy">
+    <ng-container *ngFor="let block of (builderBlocksSandbox.tree$ | async)?.data; trackBy: blockTrackBy">
       <ng-container *ngTemplateOutlet="builderBlockTemplate; context: { $implicit: block }"></ng-container>
-    </div>
+    </ng-container>
   </ng-container>
 
   <!-- Drop Indicator Container -->

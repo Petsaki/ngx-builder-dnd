@@ -1,10 +1,8 @@
 import { ChangeDetectionStrategy, Component, ContentChild, Input, TemplateRef, ViewChild, ViewContainerRef } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
 import { TreeItem } from '../../models/tree-state.model';
 import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
 import { BuilderBlocksSandbox } from '../../sandboxes/builder-blocks.sandbox';
 import { BuilderBlockTemplateContext, BuilderBlockTemplateDirective } from '../../directives/builder-block-template.directive';
-import { NGX_BUILDER_BLOCK_WRAPPER_ID } from '../../utils/builder-blocks.constants';
 
 /**
  * BuilderDropZoneComponent
@@ -60,8 +58,6 @@ export class BuilderDropZoneComponent<T extends TreeItem<any>> {
   @ContentChild(BuilderBlockTemplateDirective, { read: TemplateRef }) builderBlockTemplate?: TemplateRef<BuilderBlockTemplateContext<T>>;
 
   @ViewChild('dropIndicatorContainer', { read: ViewContainerRef, static: true }) dropIndicatorContainerRef: ViewContainerRef;
-
-  block_wrapper_id = NGX_BUILDER_BLOCK_WRAPPER_ID;
 
   constructor(public builderBlocksSandbox: BuilderBlocksSandbox) {}
 
