@@ -11,6 +11,7 @@ import { BuilderService } from '../../services/builder.service';
 export class SubStructureComponent implements OnInit, AfterViewInit {
   @Input() subStructure!: any;
   allowedBlocksForSubStructure: EmailDropItem[] = [EmailDropItem.Content];
+  allowedBlocks: EmailDropItem[] = [EmailDropItem.Content];
 
   @ViewChild('dropIndicatorContainer', { read: ViewContainerRef }) dropIndicatorContainerRef: ViewContainerRef;
 

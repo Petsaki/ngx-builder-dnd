@@ -1,31 +1,37 @@
-<div class="relative" [id]="'ngx-builder-block-wrapper'">
-  <div
-    [ngxDropTargetBlock]="subStructure"
-    [allowedBlocks]="allowedBlocksForSubStructure"
-    [customContainer]="dropIndicatorContainerRef"
-    ngxBuilderBlockHover
-    ngxBuilderBlockActions
-    [allowMove]="false"
-    (delete)="removeSubStructure()"
-    (clone)="cloneSubStructure()"
-    ngxBuilderBlockDropIndicator>
-    <div class="pb-3">
-      <span class="font-bold">{{ subStructure.name }}</span>
-      {{ ' with ID: ' + subStructure.id }}
-    </div>
-    <!-- List content -->
-    <div class="app-sub-structure--block-wrapper flex flex-col" *ngIf="subStructure.children?.length; else defaultEmpty">
-      <ng-container *ngFor="let block of subStructure.children; trackBy: blockTrackBy">
-        <app-block class="block" [block]="block"></app-block>
-      </ng-container>
-    </div>
-
-    <!-- Empty State -->
-    <ng-template #defaultEmpty>
-      <div class="relative w-full h-14 flex justify-center items-center outline-2 outline-dashed -outline-offset-2 outline-gray-400">
-        <ng-container #dropIndicatorContainer></ng-container>
-        Drop a Block Here!
-      </div>
-    </ng-template>
+<div
+  [ngxDropTargetBlock]="subStructure"
+  [allowedBlocks]="allowedBlocksForSubStructure"
+  [customContainer]="dropIndicatorContainerRef"
+  ngxBuilderBlockHover
+  ngxBuilderBlockActions
+  [allowMove]="false"
+  (delete)="removeSubStructure()"
+  (clone)="cloneSubStructure()"
+  ngxBuilderBlockDropIndicator>
+  <div class="pb-3">
+    <span class="font-bold">{{ subStructure.name }}</span>
+    {{ ' with ID: ' + subStructure.id }}
   </div>
+  <!-- List content -->
+  <div class="app-sub-structure--block-wrapper flex flex-col" *ngIf="subStructure.children?.length; else defaultEmpty">
+    <ng-container *ngFor="let block of subStructure.children; trackBy: blockTrackBy">
+      <!-- <app-block class="block" [block]="block"></app-block> -->
+      <div [ngxDraggableDropBlock]="block" [allowedBlocks]="allowedBlocks" ngxBuilderBlockHover ngxBuilderBlockDropIndicator ngxBuilderBlockActions>
+        <div class="w-full min-h-11 relative">
+          <div class="pb-3">
+            <span class="font-bold">{{ block.name }}</span>
+            {{ ' with ID: ' + block.id }}
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- Empty State -->
+  <ng-template #defaultEmpty>
+    <div class="relative w-full h-14 flex justify-center items-center outline-2 outline-dashed -outline-offset-2 outline-gray-400">
+      <ng-container #dropIndicatorContainer></ng-container>
+      Drop a Block Here!
+    </div>
+  </ng-template>
 </div>
