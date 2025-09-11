@@ -32,7 +32,8 @@ $corner-radius: 2px
   ::ng-deep
     .lp-builder-drop-zone
       &__is-dragging
-        opacity: 0.4
+        > *:not(ngx-drop-indicator)
+          opacity: 0.4
         .lp-builder-drop-zone--block
           pointer-events: none
 
