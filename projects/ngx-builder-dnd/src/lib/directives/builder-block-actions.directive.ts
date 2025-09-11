@@ -48,8 +48,8 @@ export class BuilderBlockActionsDirective implements OnInit, AfterViewInit, OnDe
     this._restrictDragToHandle = '' + value !== 'false';
   }
 
-  @Input() allowMove = true;
-  @Input() allowSettings = true;
+  @Input() showDragHandle = true;
+  @Input() showSettingsButton = true;
 
   @Output() edit = new EventEmitter<void>();
   @Output() clone = new EventEmitter<void>();
@@ -137,8 +137,8 @@ export class BuilderBlockActionsDirective implements OnInit, AfterViewInit, OnDe
     }
 
     this.componentRef.setInput('show', true);
-    this.componentRef.setInput('allowMove', this.allowMove);
-    this.componentRef.setInput('allowSettings', this.allowSettings);
+    this.componentRef.setInput('showDragHandle', this.dropTargetBlockDirective ? false : this.showDragHandle);
+    this.componentRef.setInput('showSettingsButton', this.showSettingsButton);
     this.componentRef.setInput('inlineActionsInput', this.inlineActionsInput);
   }
 

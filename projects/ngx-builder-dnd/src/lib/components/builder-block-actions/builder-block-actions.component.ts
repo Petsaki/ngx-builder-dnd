@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { BlockActionsAnimation } from '../../animations/builder-block-actions.animation';
 import { BlockAction } from '../../models/block_action_model';
-import { BuilderBlockActionButtonComponent } from '../builder-block-action-button/builder-block-action-button.component';
 
 @Component({
   selector: 'ngx-builder-block-actions',
@@ -13,8 +12,8 @@ import { BuilderBlockActionButtonComponent } from '../builder-block-action-butto
 export class BuilderBlockActionsComponent {
   @Input() show = false;
   @Input() inlineActionsInput = false;
-  @Input() allowMove = true;
-  @Input() allowSettings = true;
+  @Input() showDragHandle = true;
+  @Input() showSettingsButton = true;
 
   @Output() edit = new EventEmitter<void>();
   @Output() clone = new EventEmitter<void>();

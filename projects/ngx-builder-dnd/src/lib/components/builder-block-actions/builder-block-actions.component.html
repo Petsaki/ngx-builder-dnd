@@ -4,7 +4,7 @@
 <ng-template #moveButton>
   <button
     #dragButton
-    *ngIf="allowMove"
+    *ngIf="showDragHandle"
     ngx-builder-block-action-button
     class="lp-builder-block-actions--button"
     aria-label="Drag the block"
@@ -48,7 +48,7 @@
 <!-- Action Button -->
 <ng-template #actionButton let-content let-buttonClass="buttonClass">
   <div
-    *ngIf="allowSettings"
+    *ngIf="showSettingsButton"
     class="lp-builder-block-actions--wrapper"
     [class.lp-builder-block-actions__inline]="inlineActionsInput"
     [ngClass]="buttonClass"
