@@ -2,10 +2,12 @@
   display: flex
   justify-content: center
   width: 100%
-  ::ng-deep
-    .lp-builder-drop-zone
-      .lp-builder-drop-zone--block-wrapper
-        &:nth-child(odd)
-          @apply bg-slate-400
-        &:nth-child(even)
-          @apply bg-slate-300
+  height: 100dvh
+  overflow-y: auto
+  @apply bg-green-50
+
+  .structure
+    &:nth-child(odd)
+      @apply bg-green-300
+    &:nth-child(even)
+      @apply bg-green-400

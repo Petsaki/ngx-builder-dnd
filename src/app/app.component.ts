@@ -51,10 +51,4 @@ export const draggableItemsBlocks: TDraggableData<EmailDropItem.Content, Content
     tooltip: 'button',
     icon: 'border_clear',
   },
-  {
-    id: 'image',
-    type: EmailDropItem.Content,
-    tooltip: 'image',
-    icon: 'border_clear',
-  },
 ];

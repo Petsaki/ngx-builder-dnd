@@ -9,22 +9,6 @@ import { structureConfigMap } from '../models/structure.model';
 
 @Injectable()
 export class BuilderService {
-  // list: any[] = [
-  //   {
-  //     id: 10000,
-  //     children: [
-  //       {
-  //         id: 20000,
-  //         name: 'sub-structure',
-  //         previewIcon: '',
-  //         children: [],
-  //       },
-  //     ],
-  //     name: 'structure',
-  //     previewIcon: 'delete',
-  //   },
-  // ];
-
   blockId = 0;
 
   list: any[] = [];
