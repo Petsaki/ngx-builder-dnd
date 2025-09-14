@@ -16,6 +16,7 @@ import { DropTargetBlockDirective } from './directives/drop-target-block.directi
 import { DraggableTemplateDirective } from './directives/draggable-template.directive';
 import { BuilderDropZoneDirective } from './directives/builder-drop-zone.directive';
 import { BuilderBlockTemplateDirective } from './directives/builder-block-template.directive';
+import { ClickOutsideDirective } from './directives/click-outside.directive';
 
 // Components
 import { BuilderBlockActionsComponent } from './components/builder-block-actions/builder-block-actions.component';
@@ -44,6 +45,7 @@ import { BuilderBlockActionButtonComponent } from './components/builder-block-ac
     DraggableTemplateDirective,
     BuilderDropZoneDirective,
     BuilderBlockTemplateDirective,
+    ClickOutsideDirective,
   ],
   exports: [
     BuilderBlockActionsComponent,

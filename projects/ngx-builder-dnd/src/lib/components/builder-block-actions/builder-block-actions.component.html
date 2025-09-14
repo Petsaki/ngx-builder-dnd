@@ -18,10 +18,12 @@
 <ng-template #settingsButton>
   <div
     class="lp-builder-block-actions--settings--wrapper"
-    (click)="showSettingsMenu = true"
+    (click)="toggleSettingsMenu()"
     [title]="'Action Settings'"
-    (mouseenter)="showSettingsMenu = true"
-    (mouseleave)="showSettingsMenu = false">
+    (mouseenter)="onMouseEnter()"
+    (mouseleave)="onMouseLeave()"
+    ngxClickOutside
+    (clickOutside)="showSettingsMenu = false">
     <button
       ngx-builder-block-action-button
       #buttonSettings

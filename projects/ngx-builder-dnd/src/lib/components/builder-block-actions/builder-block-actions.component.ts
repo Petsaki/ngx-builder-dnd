@@ -29,6 +29,7 @@ export class BuilderBlockActionsComponent {
   readonly deleteTooltip = 'Delete';
 
   showSettingsMenu = false;
+  isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   actionButtons: BlockAction[] = [
     {
       icon: 'edit',
@@ -51,6 +52,24 @@ export class BuilderBlockActionsComponent {
   ];
 
   constructor() {}
+
+  toggleSettingsMenu(): void {
+    if (!this.isTouchDevice) return;
+
+    this.showSettingsMenu = !this.showSettingsMenu;
+  }
+
+  onMouseEnter(): void {
+    if (!this.isTouchDevice) {
+      this.showSettingsMenu = true;
+    }
+  }
+
+  onMouseLeave(): void {
+    if (!this.isTouchDevice) {
+      this.showSettingsMenu = false;
+    }
+  }
 
   hideSettings(): void {
     this.showSettingsMenu = false;
