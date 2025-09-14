@@ -6,7 +6,8 @@
   ngxBuilderBlockActions
   (delete)="removeSubStructure()"
   (clone)="cloneSubStructure()"
-  ngxBuilderBlockDropIndicator>
+  ngxBuilderBlockDropIndicator
+  class="h-full">
   <div class="pb-3">
     <span class="font-bold">{{ subStructure.name }}</span>
     {{ ' with ID: ' + subStructure.id }}
@@ -14,15 +15,15 @@
   <!-- List content -->
   <div class="app-sub-structure--block-wrapper flex flex-col" *ngIf="subStructure.children?.length; else defaultEmpty">
     <ng-container *ngFor="let block of subStructure.children; trackBy: blockTrackBy">
-      <!-- <app-block class="block" [block]="block"></app-block> -->
-      <div class="block" [ngxDraggableDropBlock]="block" [allowedBlocks]="allowedBlocks" ngxBuilderBlockHover ngxBuilderBlockDropIndicator ngxBuilderBlockActions>
+      <app-block class="block" [block]="block"></app-block>
+      <!-- <div class="block" [ngxDraggableDropBlock]="block" [allowedBlocks]="allowedBlocks" ngxBuilderBlockHover ngxBuilderBlockDropIndicator ngxBuilderBlockActions>
         <div class="w-full min-h-11 relative">
           <div class="pb-3">
             <span class="font-bold">{{ block.name }}</span>
             {{ ' with ID: ' + block.id }}
           </div>
         </div>
-      </div>
+      </div> -->
     </ng-container>
   </div>
 
