@@ -1,7 +1,8 @@
-import { AfterViewInit, Directive, ElementRef, Input, OnDestroy, OnInit, Renderer2, ViewContainerRef } from '@angular/core';
+import { AfterViewInit, Directive, ElementRef, Input, OnDestroy, OnInit, Renderer2, Type, ViewContainerRef } from '@angular/core';
 import { BlockTreeItem } from '../models/builder-blocks.model';
 import { Subscription } from 'rxjs';
 import { DragDropBlockBase } from '../bases/drag-drop-block-base';
+import { PreviewComponent } from '../models/preview_component.model';
 
 @Directive({
   selector: '[ngxDraggableDropBlock]',
@@ -10,6 +11,18 @@ export class DraggableDropBlockDirective<T extends BlockTreeItem<any, any>> exte
   @Input('ngxDraggableDropBlock') block!: T;
   @Input() allowedBlocks!: Array<string | number>;
   @Input() customDragHandleElement: HTMLElement;
+  @Input() customPreviewComponent?: Type<PreviewComponent<T>>;
+
+  private _useBrowserPreview = false;
+
+  @Input('useBrowserPreview')
+  get useBrowserPreview(): boolean {
+    return this._useBrowserPreview;
+  }
+
+  set useBrowserPreview(value: boolean | string) {
+    this._useBrowserPreview = '' + value !== 'false';
+  }
 
   private subs = new Subscription();
 

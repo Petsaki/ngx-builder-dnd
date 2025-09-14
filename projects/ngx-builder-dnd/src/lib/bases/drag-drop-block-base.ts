@@ -3,31 +3,43 @@ import { draggable } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
-import { ComponentRef, ViewContainerRef } from '@angular/core';
+import { ComponentRef, Type, ViewContainerRef } from '@angular/core';
 import { DragItemPreviewComponent } from '../components/drag-item-preview/drag-item-preview.component';
 import { BaseDropBlock } from './base-drop-block';
 import { DropOperations } from '../models/drop-operations.model';
+import { PreviewComponent } from '../models/preview_component.model';
 
 export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> extends BaseDropBlock<T> {
   abstract containerRef: ViewContainerRef;
   abstract customDragHandleElement: HTMLElement;
   abstract override allowedBlocks: Array<string | number>;
+  abstract useBrowserPreview: boolean;
+  abstract customPreviewComponent?: Type<PreviewComponent<T>>;
 
   protected setupDraggable(handle?: HTMLElement): ReturnType<typeof draggable> {
     return draggable({
       element: handle ?? this.customDragHandleElement ?? this.element,
       getInitialData: () => getBlockData(this.block),
-      onGenerateDragPreview: ({ nativeSetDragImage }) => {
-        setCustomNativeDragPreview({
-          nativeSetDragImage,
-          render: ({ container }) => {
-            const cmpRef: ComponentRef<DragItemPreviewComponent> = this.containerRef.createComponent(DragItemPreviewComponent);
+      ...(!this.useBrowserPreview && {
+        onGenerateDragPreview: ({ nativeSetDragImage }) => {
+          setCustomNativeDragPreview({
+            nativeSetDragImage,
+            render: ({ container }) => {
+              if (this.customPreviewComponent) {
+                const cmpRef = this.containerRef.createComponent(this.customPreviewComponent);
 
-            cmpRef.setInput('icon', this.block.previewIcon);
-            container.appendChild(cmpRef.location.nativeElement);
-          },
-        });
-      },
+                cmpRef.setInput('data', this.block);
+                container.appendChild(cmpRef.location.nativeElement);
+              } else {
+                const cmpRef: ComponentRef<DragItemPreviewComponent> = this.containerRef.createComponent(DragItemPreviewComponent);
+
+                cmpRef.setInput('icon', this.block.previewIcon);
+                container.appendChild(cmpRef.location.nativeElement);
+              }
+            },
+          });
+        },
+      }),
       onDragStart: () => {
         this._dropTarget$.next('is-dragging');
         this._isDragging$.next(true);

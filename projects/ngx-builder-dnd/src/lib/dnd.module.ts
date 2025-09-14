@@ -13,6 +13,7 @@ import { BuilderBlockDropIndicatorDirective } from './directives/builder-block-d
 import { BuilderBlockHoverDirective } from './directives/builder-block-hover.directive';
 import { DraggableDropBlockDirective } from './directives/draggable-drop-block.directive';
 import { DropTargetBlockDirective } from './directives/drop-target-block.directive';
+import { DraggableTemplateDirective } from './directives/draggable-template.directive';
 import { BuilderDropZoneDirective } from './directives/builder-drop-zone.directive';
 import { BuilderBlockTemplateDirective } from './directives/builder-block-template.directive';
 
@@ -21,7 +22,6 @@ import { BuilderBlockActionsComponent } from './components/builder-block-actions
 import { DragItemPreviewComponent } from './components/drag-item-preview/drag-item-preview.component';
 import { DropIndicatorComponent } from './components/drop-indicator/drop-indicator.component';
 import { DraggableItemComponent } from './components/draggable-item/draggable-item.component';
-import { DraggableTemplateDirective } from './directives/draggable-template.directive';
 import { BuilderDropZoneComponent } from './components/builder-drop-zone/builder-drop-zone.component';
 import { DraggableItemsComponent } from './components/draggable-items/draggable-items.component';
 import { BuilderBlockActionButtonComponent } from './components/builder-block-action-button/builder-block-action-button.component';

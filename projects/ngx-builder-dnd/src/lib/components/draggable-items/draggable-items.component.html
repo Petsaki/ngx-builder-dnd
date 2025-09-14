@@ -2,5 +2,7 @@
   <ngx-draggable-item
     *ngFor="let item of draggableItemList; trackBy: draggableItemTrackBy"
     [draggableItem]="item"
-    [customDraggableTemplate]="DraggableItemRefTemplate"></ngx-draggable-item>
+    [useBrowserPreview]="useBrowserPreview"
+    [customDraggableTemplate]="DraggableItemRefTemplate"
+    [customPreviewComponent]="customPreviewComponent"></ngx-draggable-item>
 </div>

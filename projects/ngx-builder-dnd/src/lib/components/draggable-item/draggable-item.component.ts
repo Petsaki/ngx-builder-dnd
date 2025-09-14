@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ComponentRef, ElementRef, Input, OnChanges, OnDestroy, SimpleChanges, TemplateRef, ViewChild, ViewContainerRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Input, OnChanges, OnDestroy, SimpleChanges, TemplateRef, Type, ViewChild, ViewContainerRef } from '@angular/core';
 import { draggable, dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { BehaviorSubject } from 'rxjs';
 import { DragState, getDraggableData, TDraggableData } from '../../models/draggable-item.model';
@@ -7,6 +7,7 @@ import { attachInstruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list
 import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
 import { DragItemPreviewComponent } from '../drag-item-preview/drag-item-preview.component';
 import { DropOperations } from '../../models/drop-operations.model';
+import { PreviewComponent } from '../../models/preview_component.model';
 
 @Component({
   selector: 'ngx-draggable-item',
@@ -14,9 +15,21 @@ import { DropOperations } from '../../models/drop-operations.model';
   styleUrls: ['./draggable-item.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DraggableItemComponent<Type, Id> implements OnChanges, OnDestroy {
-  @Input() draggableItem!: TDraggableData<Type, Id>;
-  @Input() customDraggableTemplate: TemplateRef<TDraggableData<Type, Id>>;
+export class DraggableItemComponent<TType, Id> implements OnChanges, OnDestroy {
+  @Input() draggableItem!: TDraggableData<TType, Id>;
+  @Input() customDraggableTemplate: TemplateRef<{ $implicit: TDraggableData<TType, Id> }>;
+  @Input() customPreviewComponent?: Type<PreviewComponent<TDraggableData<TType, Id>>>;
+
+  private _useBrowserPreview = false;
+
+  @Input('useBrowserPreview')
+  get useBrowserPreview(): boolean {
+    return this._useBrowserPreview;
+  }
+
+  set useBrowserPreview(value: boolean | string) {
+    this._useBrowserPreview = '' + value !== 'false';
+  }
 
   @ViewChild('draggableItemRef', { static: true }) draggableItemRef!: ElementRef;
 
@@ -52,17 +65,26 @@ export class DraggableItemComponent<Type, Id> implements OnChanges, OnDestroy {
         getInitialData: () => getDraggableData(this.draggableItem),
         onDragStart: () => this.state.next('is-dragging'),
         onDrop: () => this.state.next('idle'),
-        onGenerateDragPreview: ({ nativeSetDragImage }) => {
-          setCustomNativeDragPreview({
-            nativeSetDragImage,
-            render: ({ container }) => {
-              const cmpRef: ComponentRef<DragItemPreviewComponent> = this.viewContainerRef.createComponent(DragItemPreviewComponent);
+        ...(!this.useBrowserPreview && {
+          onGenerateDragPreview: ({ nativeSetDragImage }) => {
+            setCustomNativeDragPreview({
+              nativeSetDragImage,
+              render: ({ container }) => {
+                if (this.customPreviewComponent) {
+                  const cmpRef = this.viewContainerRef.createComponent(this.customPreviewComponent);
 
-              cmpRef.setInput('icon', this.draggableItem.icon);
-              container.appendChild(cmpRef.location.nativeElement);
-            },
-          });
-        },
+                  cmpRef.setInput('data', this.draggableItem);
+                  container.appendChild(cmpRef.location.nativeElement);
+                } else {
+                  const cmpRef = this.viewContainerRef.createComponent(DragItemPreviewComponent);
+
+                  cmpRef.setInput('icon', this.draggableItem.icon);
+                  container.appendChild(cmpRef.location.nativeElement);
+                }
+              },
+            });
+          },
+        }),
       }),
       dropTargetForElements({
         element,
