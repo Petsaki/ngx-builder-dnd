@@ -16,6 +16,8 @@ export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> exten
   abstract useBrowserPreview: boolean;
   abstract customPreviewComponent?: Type<PreviewComponent<T>>;
 
+  private previewComponentRef?: ComponentRef<any>;
+
   protected setupDraggable(handle?: HTMLElement): ReturnType<typeof draggable> {
     return draggable({
       element: handle ?? this.customDragHandleElement ?? this.element,
@@ -25,16 +27,23 @@ export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> exten
           setCustomNativeDragPreview({
             nativeSetDragImage,
             render: ({ container }) => {
+              if (this.previewComponentRef) {
+                this.previewComponentRef.destroy();
+                this.previewComponentRef = undefined;
+              }
+
               if (this.customPreviewComponent) {
                 const cmpRef = this.containerRef.createComponent(this.customPreviewComponent);
 
                 cmpRef.setInput('data', this.block);
                 container.appendChild(cmpRef.location.nativeElement);
+                this.previewComponentRef = cmpRef;
               } else {
                 const cmpRef: ComponentRef<DragItemPreviewComponent> = this.containerRef.createComponent(DragItemPreviewComponent);
 
                 cmpRef.setInput('icon', this.block.previewIcon);
                 container.appendChild(cmpRef.location.nativeElement);
+                this.previewComponentRef = cmpRef;
               }
             },
           });
@@ -47,6 +56,7 @@ export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> exten
       onDrop: () => {
         this._dropTarget$.next('idle');
         this._isDragging$.next(false);
+        this.cleanupPreview();
       },
     });
   }
@@ -70,5 +80,12 @@ export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> exten
     this.init();
 
     return combine(this.setupDraggable(handle), this.setupDropTarget());
+  }
+
+  private cleanupPreview(): void {
+    if (this.previewComponentRef) {
+      this.previewComponentRef.destroy();
+      this.previewComponentRef = undefined;
+    }
   }
 }

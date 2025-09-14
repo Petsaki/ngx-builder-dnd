@@ -1,4 +1,17 @@
-import { ChangeDetectionStrategy, Component, ElementRef, Input, OnChanges, OnDestroy, SimpleChanges, TemplateRef, Type, ViewChild, ViewContainerRef } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ComponentRef,
+  ElementRef,
+  Input,
+  OnChanges,
+  OnDestroy,
+  SimpleChanges,
+  TemplateRef,
+  Type,
+  ViewChild,
+  ViewContainerRef,
+} from '@angular/core';
 import { draggable, dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { BehaviorSubject } from 'rxjs';
 import { DragState, getDraggableData, TDraggableData } from '../../models/draggable-item.model';
@@ -35,6 +48,7 @@ export class DraggableItemComponent<TType, Id> implements OnChanges, OnDestroy {
 
   state = new BehaviorSubject<DragState>('idle');
 
+  private previewComponentRef?: ComponentRef<any>;
   private cleanup: (() => void) | null = null;
   readonly dragClass = 'dragging';
   readonly operations: DropOperations = {
@@ -64,22 +78,32 @@ export class DraggableItemComponent<TType, Id> implements OnChanges, OnDestroy {
         element,
         getInitialData: () => getDraggableData(this.draggableItem),
         onDragStart: () => this.state.next('is-dragging'),
-        onDrop: () => this.state.next('idle'),
+        onDrop: () => {
+          this.state.next('idle');
+          this.cleanupPreview();
+        },
         ...(!this.useBrowserPreview && {
           onGenerateDragPreview: ({ nativeSetDragImage }) => {
             setCustomNativeDragPreview({
               nativeSetDragImage,
               render: ({ container }) => {
+                if (this.previewComponentRef) {
+                  this.previewComponentRef.destroy();
+                  this.previewComponentRef = undefined;
+                }
+
                 if (this.customPreviewComponent) {
                   const cmpRef = this.viewContainerRef.createComponent(this.customPreviewComponent);
 
                   cmpRef.setInput('data', this.draggableItem);
                   container.appendChild(cmpRef.location.nativeElement);
+                  this.previewComponentRef = cmpRef;
                 } else {
                   const cmpRef = this.viewContainerRef.createComponent(DragItemPreviewComponent);
 
                   cmpRef.setInput('icon', this.draggableItem.icon);
                   container.appendChild(cmpRef.location.nativeElement);
+                  this.previewComponentRef = cmpRef;
                 }
               },
             });
@@ -102,6 +126,13 @@ export class DraggableItemComponent<TType, Id> implements OnChanges, OnDestroy {
         },
       }),
     );
+  }
+
+  private cleanupPreview(): void {
+    if (this.previewComponentRef) {
+      this.previewComponentRef.destroy();
+      this.previewComponentRef = undefined;
+    }
   }
 
   ngOnDestroy(): void {
