@@ -1,4 +1,4 @@
-import { ComponentRef, Directive, ElementRef, EnvironmentInjector, Self, Input, OnDestroy, OnInit, Optional, ViewContainerRef } from '@angular/core';
+import { ComponentRef, Directive, ElementRef, EnvironmentInjector, Self, Input, OnDestroy, OnInit, Optional, ViewContainerRef, OnChanges, SimpleChanges } from '@angular/core';
 import { combineLatest, Subscription } from 'rxjs';
 import { DropIndicatorComponent } from '../components/drop-indicator/drop-indicator.component';
 import { DraggableDropBlockDirective } from './draggable-drop-block.directive';
@@ -11,10 +11,11 @@ import { TreeItem } from '../models/tree-state.model';
 @Directive({
   selector: '[ngxBuilderBlockDropIndicator]',
 })
-export class BuilderBlockDropIndicatorDirective implements OnInit, OnDestroy {
+export class BuilderBlockDropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
   @Input() customContainer?: ViewContainerRef;
   @Input() customDropIndicatorClass?: string;
 
+  private dropDirective: DraggableDropBlockDirective<BlockTreeItem<any, any>> | DropTargetBlockDirective<BlockTreeItem<any, any>> | BuilderDropZoneDirective<TreeItem<any>>;
   private indicatorRef?: ComponentRef<DropIndicatorComponent>;
   private subs = new Subscription();
 
@@ -30,25 +31,35 @@ export class BuilderBlockDropIndicatorDirective implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    const dropDirective = this.blockDirective ?? this.dropTargetBlockDirective ?? this.builderDropZoneDirective;
+    this.dropDirective = this.blockDirective ?? this.dropTargetBlockDirective ?? this.builderDropZoneDirective;
 
-    if (!dropDirective) {
+    if (!this.dropDirective) {
       throw Error('BuilderBlockDropIndicatorDirective: No compatible directive found. (BuilderDropZoneDirective or blockDirective or dropTargetBlockDirective)');
     }
 
     this.elementRef.nativeElement.classList.add(this.dropIndicatorClass);
 
+    this.subs.add(this.observeDropState());
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['customContainer'] && changes['customContainer']?.currentValue) {
+      this.removeDropIndicator();
+      this.observeDropState();
+    }
+  }
+
+  private observeDropState(): void {
+    if (!this.dropDirective) return;
     // this.showDropIndicator('top');
 
-    this.subs.add(
-      combineLatest([dropDirective.dropTarget$, dropDirective.closestEdge$]).subscribe(([state, edge]) => {
-        if (state === 'is-dragging-over' && edge) {
-          this.showDropIndicator(edge);
-        } else {
-          this.removeDropIndicator();
-        }
-      }),
-    );
+    combineLatest([this.dropDirective.dropTarget$, this.dropDirective.closestEdge$]).subscribe(([state, edge]) => {
+      if (state === 'is-dragging-over' && edge) {
+        this.showDropIndicator(edge);
+      } else {
+        this.removeDropIndicator();
+      }
+    });
   }
 
   private showDropIndicator(edge: Edge): void {
