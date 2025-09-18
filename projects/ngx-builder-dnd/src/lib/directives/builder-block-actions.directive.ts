@@ -5,27 +5,28 @@ import {
   ElementRef,
   EnvironmentInjector,
   EventEmitter,
-  HostListener,
   Input,
   OnDestroy,
   OnInit,
   Optional,
   Output,
+  Renderer2,
   Self,
   ViewContainerRef,
 } from '@angular/core';
 import { BuilderBlockHoverDirective } from './builder-block-hover.directive';
 import { BuilderBlockActionsComponent } from '../components/builder-block-actions/builder-block-actions.component';
-import { Subject, takeUntil } from 'rxjs';
+import { takeUntil } from 'rxjs';
 import { BuilderBlockSelectionService } from '../services/builder-block-selection.service';
 import { DraggableDropBlockDirective } from './draggable-drop-block.directive';
 import { BlockTreeItem } from '../models/builder-blocks.model';
 import { DropTargetBlockDirective } from './drop-target-block.directive';
+import { BaseBlockActionsDirective } from './base-block-actions.directive';
 
 @Directive({
   selector: '[ngxBuilderBlockActions]',
 })
-export class BuilderBlockActionsDirective implements OnInit, AfterViewInit, OnDestroy {
+export class BuilderBlockActionsDirective extends BaseBlockActionsDirective implements OnInit, AfterViewInit, OnDestroy {
   private _inlineActionsInput = true;
 
   @Input('inlineActionsInput')
@@ -57,48 +58,23 @@ export class BuilderBlockActionsDirective implements OnInit, AfterViewInit, OnDe
 
   private componentRef?: ComponentRef<BuilderBlockActionsComponent>;
 
-  private dropDirective: DraggableDropBlockDirective<BlockTreeItem<any, any>> | DropTargetBlockDirective<BlockTreeItem<any, any>>;
-
-  private readonly _destroy$ = new Subject<void>();
-
   constructor(
     private viewContainerRef: ViewContainerRef,
-    private el: ElementRef<HTMLElement>,
     private injector: EnvironmentInjector,
-    private builderBlockSelectionService: BuilderBlockSelectionService,
-    @Optional() @Self() private hostHover: BuilderBlockHoverDirective,
-    @Optional() @Self() private builderBlock: DraggableDropBlockDirective<BlockTreeItem<any, any>>,
-    @Optional() @Self() private dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem<any, any>>,
-  ) {}
-
-  @HostListener('dblclick', ['$event'])
-  onDbClick(event: MouseEvent): void {
-    event.stopPropagation();
-    this.builderBlockSelectionService.selectItem(this.dropDirective.block.id, this.el.nativeElement);
+    protected override el: ElementRef<HTMLElement>,
+    protected override renderer: Renderer2,
+    protected override builderBlockSelectionService: BuilderBlockSelectionService,
+    @Optional() @Self() protected override hostHover: BuilderBlockHoverDirective,
+    @Optional() @Self() protected override builderBlock: DraggableDropBlockDirective<BlockTreeItem<any, any>>,
+    @Optional() @Self() protected override dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem<any, any>>,
+  ) {
+    super(el, renderer, builderBlockSelectionService, hostHover, builderBlock, dropTargetBlockDirective);
   }
 
-  ngOnInit(): void {
-    this.dropDirective = this.builderBlock ?? this.dropTargetBlockDirective;
-
-    if (!this.dropDirective) {
-      throw Error('BuilderBlockActionsDirective: No compatible directive found. (DraggableDropBlockDirective or dropTargetBlockDirective)');
-    }
-
-    if (!this.hostHover) {
-      throw Error('No provider found for BuilderBlockHoverDirective.');
-    }
-
+  override onInit(): void {
     if (this.builderBlock && this._restrictDragToHandle) {
       this.showComponent();
     }
-
-    this.hostHover.isHovered$.pipe(takeUntil(this._destroy$)).subscribe((isHovered) => {
-      if (isHovered) {
-        this.showComponent();
-      } else {
-        this.hideComponent();
-      }
-    });
   }
 
   ngAfterViewInit(): void {
@@ -125,7 +101,7 @@ export class BuilderBlockActionsDirective implements OnInit, AfterViewInit, OnDe
     });
   }
 
-  private showComponent(): void {
+  protected override showComponent(): void {
     if (!this.componentRef) {
       this.componentRef = this.viewContainerRef.createComponent(BuilderBlockActionsComponent, {
         environmentInjector: this.injector,
@@ -142,15 +118,13 @@ export class BuilderBlockActionsDirective implements OnInit, AfterViewInit, OnDe
     this.componentRef.setInput('inlineActionsInput', this.inlineActionsInput);
   }
 
-  private hideComponent(): void {
+  protected override hideComponent(): void {
     if (this.componentRef) {
       this.componentRef.setInput('show', false);
     }
   }
 
-  ngOnDestroy(): void {
+  override onDestroy(): void {
     this.componentRef?.destroy();
-    this._destroy$.next();
-    this._destroy$.complete();
   }
 }

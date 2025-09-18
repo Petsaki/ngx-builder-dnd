@@ -20,3 +20,4 @@ export * from './lib/directives/builder-drop-zone.directive';
 export * from './lib/directives/draggable-drop-block.directive';
 export * from './lib/directives/draggable-template.directive';
 export * from './lib/directives/drop-target-block.directive';
+export * from './lib/directives/base-block-actions.directive';
