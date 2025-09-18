@@ -73,7 +73,7 @@ export class BuilderBlockActionsDirective extends BaseBlockActionsDirective impl
 
   override onInit(): void {
     if (this.builderBlock && this._restrictDragToHandle) {
-      this.showComponent();
+      this.initBlockActionsComponent();
     }
   }
 
@@ -101,7 +101,7 @@ export class BuilderBlockActionsDirective extends BaseBlockActionsDirective impl
     });
   }
 
-  protected override showComponent(): void {
+  initBlockActionsComponent(): void {
     if (!this.componentRef) {
       this.componentRef = this.viewContainerRef.createComponent(BuilderBlockActionsComponent, {
         environmentInjector: this.injector,
@@ -112,10 +112,15 @@ export class BuilderBlockActionsDirective extends BaseBlockActionsDirective impl
       this.el.nativeElement.appendChild(this.componentRef.location.nativeElement);
     }
 
+    this.componentRef.setInput('inlineActionsInput', this.inlineActionsInput);
+  }
+
+  protected override showComponent(): void {
+    this.initBlockActionsComponent();
+
     this.componentRef.setInput('show', true);
     this.componentRef.setInput('showDragHandle', this.dropTargetBlockDirective ? false : this.showDragHandle);
     this.componentRef.setInput('showSettingsButton', this.showSettingsButton);
-    this.componentRef.setInput('inlineActionsInput', this.inlineActionsInput);
   }
 
   protected override hideComponent(): void {
