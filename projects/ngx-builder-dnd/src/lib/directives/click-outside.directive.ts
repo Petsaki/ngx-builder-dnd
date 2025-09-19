@@ -1,15 +1,14 @@
-import { Directive, ElementRef, EventEmitter, OnDestroy, Output } from '@angular/core';
+import { Directive, ElementRef, OnDestroy } from '@angular/core';
 
 @Directive({
   selector: '[ngxClickOutside]',
 })
 export class ClickOutsideDirective implements OnDestroy {
-  @Output() clickOutside = new EventEmitter<void>();
   private listener = (event: MouseEvent): void => this.onClick(event);
 
-  private isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  protected isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
-  constructor(private el: ElementRef) {
+  constructor(protected el: ElementRef) {
     if (this.isTouchDevice) {
       this.listener = (event: MouseEvent) => this.onClick(event);
       document.addEventListener('click', this.listener, true);
@@ -18,13 +17,23 @@ export class ClickOutsideDirective implements OnDestroy {
 
   private onClick(event: MouseEvent): void {
     if (!this.el.nativeElement.contains(event.target)) {
-      this.clickOutside.emit();
+      this.emitClickOutside();
+    } else {
+      this.emitClickInside();
     }
   }
+
+  protected emitClickOutside(): void {}
+
+  protected emitClickInside(): void {}
+
+  protected onDestroy(): void {}
 
   ngOnDestroy(): void {
     if (this.listener) {
       document.removeEventListener('click', this.listener, true);
     }
+
+    this.onDestroy();
   }
 }

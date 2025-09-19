@@ -1,4 +1,4 @@
-import { AfterViewInit, Directive, ElementRef, HostListener, Input, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Directive, ElementRef, HostListener, Input, OnInit } from '@angular/core';
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { dropTargetForElements, monitorForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { BaseEventPayload, ElementDragPayload, ElementDragType } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
@@ -12,11 +12,12 @@ import { BuilderBlockHoverService } from '../services/builder-block-hover.servic
 import { parentDropZone } from '../utils/builder-blocks.util';
 import { isBlockData } from '../models/builder-blocks.model';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
+import { ClickOutsideDirective } from './click-outside.directive';
 
 @Directive({
   selector: '[ngxBuilderDropZone]',
 })
-export class BuilderDropZoneDirective<T extends TreeItem<any>> implements OnInit, AfterViewInit, OnDestroy {
+export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOutsideDirective implements OnInit, AfterViewInit {
   @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
   @Input() allowedBlocks!: Array<string | number>;
@@ -26,6 +27,7 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> implements OnInit
 
   @HostListener('mouseover', ['$event'])
   onMouseOver(event: MouseEvent): void {
+    if (this.isTouchDevice) return;
     const hoveredBlock = this.findBuilderBlock(event.target as HTMLElement);
 
     this.hoverService.setHoveredBlock(hoveredBlock);
@@ -43,9 +45,12 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> implements OnInit
 
   constructor(
     private hostRef: ElementRef<HTMLElement>,
+    protected override el: ElementRef,
     private hoverService: BuilderBlockHoverService,
     public builderBlocksSandbox: BuilderBlocksSandbox,
-  ) {}
+  ) {
+    super(el);
+  }
 
   ngOnInit(): void {
     if (!this.list) {
@@ -96,6 +101,16 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> implements OnInit
         onDrop: () => this.dropTarget$.next('idle'),
       }),
     );
+  }
+
+  override emitClickOutside(): void {
+    this.hoverService.setHoveredBlock(null);
+  }
+
+  override emitClickInside(): void {
+    const hoveredBlock = this.findBuilderBlock(event.target as HTMLElement);
+
+    this.hoverService.setHoveredBlock(hoveredBlock);
   }
 
   private onDropItem(args: BaseEventPayload<ElementDragType>): void {
@@ -170,7 +185,7 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> implements OnInit
     return isAllowedItem;
   }
 
-  ngOnDestroy(): void {
+  override onDestroy(): void {
     this.cleanup?.();
   }
 }

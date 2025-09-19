@@ -16,14 +16,7 @@
 <ng-container *ngTemplateOutlet="actionButton; context: { $implicit: settingsButton, buttonClass: 'lp-builder-block-actions--settings' }"></ng-container>
 
 <ng-template #settingsButton>
-  <div
-    class="lp-builder-block-actions--settings--wrapper"
-    (click)="toggleSettingsMenu()"
-    [title]="'Action Settings'"
-    (mouseenter)="onMouseEnter()"
-    (mouseleave)="onMouseLeave()"
-    ngxClickOutside
-    (clickOutside)="showSettingsMenu = false">
+  <div class="lp-builder-block-actions--settings--wrapper" (click)="toggleSettingsMenu()" [title]="'Action Settings'" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
     <button
       ngx-builder-block-action-button
       #buttonSettings

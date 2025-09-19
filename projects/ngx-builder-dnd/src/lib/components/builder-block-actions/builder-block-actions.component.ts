@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { BlockActionsAnimation } from '../../animations/builder-block-actions.animation';
 import { BlockAction } from '../../models/block_action_model';
 
@@ -9,7 +9,7 @@ import { BlockAction } from '../../models/block_action_model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [BlockActionsAnimation],
 })
-export class BuilderBlockActionsComponent {
+export class BuilderBlockActionsComponent implements OnChanges {
   @Input() show = false;
   @Input() inlineActionsInput = false;
   @Input() showDragHandle = true;
@@ -53,10 +53,16 @@ export class BuilderBlockActionsComponent {
 
   constructor() {}
 
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['show'] && !changes['show']?.currentValue) {
+      this.hideSettings();
+    }
+  }
+
   toggleSettingsMenu(): void {
     if (!this.isTouchDevice) return;
 
-    this.showSettingsMenu = !this.showSettingsMenu;
+    this.showSettingsMenu = true;
   }
 
   onMouseEnter(): void {
@@ -67,7 +73,7 @@ export class BuilderBlockActionsComponent {
 
   onMouseLeave(): void {
     if (!this.isTouchDevice) {
-      this.showSettingsMenu = false;
+      this.hideSettings();
     }
   }
 
