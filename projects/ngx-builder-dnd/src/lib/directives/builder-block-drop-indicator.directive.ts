@@ -13,6 +13,7 @@ import { TreeItem } from '../models/tree-state.model';
 })
 export class BuilderBlockDropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
   @Input() customContainer?: ViewContainerRef;
+  @Input() customElementContainer?: HTMLElement;
   @Input() customDropIndicatorClass?: string;
 
   private dropDirective: DraggableDropBlockDirective<BlockTreeItem<any, any>> | DropTargetBlockDirective<BlockTreeItem<any, any>> | BuilderDropZoneDirective<TreeItem<any>>;
@@ -69,18 +70,26 @@ export class BuilderBlockDropIndicatorDirective implements OnInit, OnChanges, On
       return;
     }
 
-    const container = this.customContainer ?? this.viewContainerRef;
+    if (this.customElementContainer) {
+      this.indicatorRef = this.viewContainerRef.createComponent(DropIndicatorComponent, {
+        environmentInjector: this.injector,
+      });
 
-    this.indicatorRef = container.createComponent(DropIndicatorComponent, {
-      environmentInjector: this.injector,
-    });
+      this.customElementContainer.appendChild(this.indicatorRef.location.nativeElement);
+    } else {
+      const container = this.customContainer ?? this.viewContainerRef;
+
+      this.indicatorRef = container.createComponent(DropIndicatorComponent, {
+        environmentInjector: this.injector,
+      });
+
+      if (this.viewContainerRef === container) this.elementRef.nativeElement.appendChild(this.indicatorRef.location.nativeElement);
+    }
 
     if (this.customDropIndicatorClass) this.indicatorRef.location.nativeElement.classList.add(this.customDropIndicatorClass);
 
     this.indicatorRef.setInput('edge', edge);
     this.indicatorRef.setInput('gap', '0px');
-
-    if (this.viewContainerRef === container) this.elementRef.nativeElement.appendChild(this.indicatorRef.location.nativeElement);
   }
 
   private removeDropIndicator(): void {

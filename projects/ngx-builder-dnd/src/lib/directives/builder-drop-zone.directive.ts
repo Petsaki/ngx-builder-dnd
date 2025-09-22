@@ -11,7 +11,7 @@ import { BuilderBlocksSandbox } from '../sandboxes/builder-blocks.sandbox';
 import { BuilderBlockHoverService } from '../services/builder-block-hover.service';
 import { parentDropZone } from '../utils/builder-blocks.util';
 import { isBlockData } from '../models/builder-blocks.model';
-import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
+import { Edge, attachClosestEdge, extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { ClickOutsideDirective } from './click-outside.directive';
 
 @Directive({
@@ -21,6 +21,7 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOuts
   @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
   @Input() allowedBlocks!: Array<string | number>;
+  @Input() dropIndicatorHostRef: HTMLElement;
   @Input() operations: DropOperations = {
     'reorder-after': 'available',
   };
@@ -39,7 +40,7 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOuts
   }
 
   dropTarget$ = new BehaviorSubject<DragState>('idle');
-  closestEdge$ = new BehaviorSubject<Edge | null>('top');
+  closestEdge$ = new BehaviorSubject<Edge | null>(null);
 
   private cleanup: (() => void) | null = null;
 
@@ -76,20 +77,35 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOuts
         element,
         canDrop: ({ source }) => this.canDrop(source.data),
         getIsSticky: () => false,
-        getData: ({ input }) =>
-          attachInstruction(
+        getData: ({ input, element }) => {
+          const edge = attachClosestEdge(
+            { id: parentDropZone },
+            {
+              input,
+              element: this.dropIndicatorHostRef ?? element,
+              allowedEdges: ['top', 'bottom'],
+            },
+          );
+
+          const instruction = attachInstruction(
             { id: parentDropZone },
             {
               input,
               element,
               operations: this.operations,
             },
-          ),
+          );
+
+          return { ...edge, ...instruction };
+        },
         onDragStart: () => {},
-        onDragEnter: ({ location }) => {
+        onDragEnter: ({ location, self }) => {
+          this.closestEdge$.next(location.current.dropTargets.length === 1 ? extractClosestEdge(self.data) : null);
           this.dropTarget$.next(location.current.dropTargets.length === 1 ? 'is-dragging-over' : null);
         },
-        onDrag: ({ location }) => {
+        onDrag: ({ location, self }) => {
+          this.closestEdge$.next(location.current.dropTargets.length === 1 ? extractClosestEdge(self.data) : null);
+
           if (location.current.dropTargets.length === 1 && this.dropTarget$.value !== 'is-dragging-over') {
             this.dropTarget$.next('is-dragging-over');
           } else if (location.current.dropTargets.length > 1 && this.dropTarget$.value !== null) {
@@ -97,8 +113,14 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOuts
           }
         },
         onDropTargetChange: () => {},
-        onDragLeave: () => this.dropTarget$.next('idle'),
-        onDrop: () => this.dropTarget$.next('idle'),
+        onDragLeave: () => {
+          this.closestEdge$.next(null);
+          this.dropTarget$.next('idle');
+        },
+        onDrop: () => {
+          this.closestEdge$.next(null);
+          this.dropTarget$.next('idle');
+        },
       }),
     );
   }
