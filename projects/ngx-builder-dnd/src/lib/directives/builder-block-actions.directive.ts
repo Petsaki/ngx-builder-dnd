@@ -22,11 +22,12 @@ import { DraggableDropBlockDirective } from './draggable-drop-block.directive';
 import { BlockTreeItem } from '../models/builder-blocks.model';
 import { DropTargetBlockDirective } from './drop-target-block.directive';
 import { BaseBlockActionsDirective } from './base-block-actions.directive';
+import { BlockAction, defaultActions, DefaultActionType } from '../models/block_action_model';
 
 @Directive({
   selector: '[ngxBuilderBlockActions]',
 })
-export class BuilderBlockActionsDirective extends BaseBlockActionsDirective implements OnInit, AfterViewInit, OnDestroy {
+export class BuilderBlockActionsDirective<TActionId extends string = DefaultActionType> extends BaseBlockActionsDirective implements OnInit, AfterViewInit, OnDestroy {
   private _inlineActionsInput = true;
 
   @Input('inlineActionsInput')
@@ -51,12 +52,14 @@ export class BuilderBlockActionsDirective extends BaseBlockActionsDirective impl
 
   @Input() showDragHandle = true;
   @Input() showSettingsButton = true;
+  @Input() actionButtons: BlockAction<TActionId>[];
 
   @Output() edit = new EventEmitter<void>();
   @Output() clone = new EventEmitter<void>();
   @Output() delete = new EventEmitter<void>();
+  @Output() actionTriggered = new EventEmitter<TActionId>();
 
-  private componentRef?: ComponentRef<BuilderBlockActionsComponent>;
+  private componentRef?: ComponentRef<BuilderBlockActionsComponent<TActionId>>;
 
   constructor(
     private viewContainerRef: ViewContainerRef,
@@ -83,35 +86,24 @@ export class BuilderBlockActionsDirective extends BaseBlockActionsDirective impl
     }
   }
 
-  addActionListeners(): void {
-    this.componentRef.instance.edit.pipe(takeUntil(this._destroy$)).subscribe(() => {
-      this.builderBlockSelectionService.selectItem(this.dropDirective.block.id, this.el.nativeElement);
-      this.hideComponent();
-      this.edit.emit();
-    });
-
-    this.componentRef.instance.clone.pipe(takeUntil(this._destroy$)).subscribe(() => {
-      this.hideComponent();
-      this.clone.emit();
-    });
-
-    this.componentRef.instance.delete.pipe(takeUntil(this._destroy$)).subscribe(() => {
-      this.hideComponent();
-      this.delete.emit();
+  addActionListener(): void {
+    this.componentRef.instance.actionTriggered.pipe(takeUntil(this._destroy$)).subscribe((actionType) => {
+      this.actionTriggered.emit(actionType);
     });
   }
 
   initBlockActionsComponent(): void {
     if (!this.componentRef) {
-      this.componentRef = this.viewContainerRef.createComponent(BuilderBlockActionsComponent, {
+      this.componentRef = this.viewContainerRef.createComponent(BuilderBlockActionsComponent<TActionId>, {
         environmentInjector: this.injector,
       });
 
-      this.addActionListeners();
+      this.addActionListener();
 
       this.el.nativeElement.appendChild(this.componentRef.location.nativeElement);
     }
 
+    this.componentRef.setInput('actionButtons', this.actionButtons ?? defaultActions);
     this.componentRef.setInput('inlineActionsInput', this.inlineActionsInput);
   }
 

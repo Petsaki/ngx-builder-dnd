@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
 import { EmailDropItem } from '../../app.component';
 import { BuilderService } from '../../services/builder.service';
+import { DefaultActionType } from '../../../../projects/ngx-builder-dnd/src/lib/models/block_action_model';
 
 @Component({
   selector: 'app-structure',
@@ -21,6 +22,19 @@ export class StructureComponent implements OnInit {
 
   blockTrackBy(index: number, item: any): string {
     return item.id;
+  }
+
+  onAction(actionType: DefaultActionType): void {
+    switch (actionType) {
+      case 'edit':
+        break;
+      case 'clone':
+        this.cloneStructure();
+        break;
+      case 'delete':
+        this.removeStructure();
+        break;
+    }
   }
 
   removeStructure(): void {

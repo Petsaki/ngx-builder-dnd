@@ -4,8 +4,7 @@
   [customContainer]="dropIndicatorContainerRef"
   ngxBuilderBlockHover
   ngxBuilderBlockActions
-  (delete)="removeSubStructure()"
-  (clone)="cloneSubStructure()"
+  (actionTriggered)="onAction($event)"
   ngxBuilderBlockDropIndicator
   class="h-full">
   <div class="pb-3">

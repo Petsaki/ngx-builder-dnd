@@ -9,47 +9,21 @@ import { BlockAction } from '../../models/block_action_model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [BlockActionsAnimation],
 })
-export class BuilderBlockActionsComponent implements OnChanges {
+export class BuilderBlockActionsComponent<TActionId> implements OnChanges {
   @Input() show = false;
   @Input() inlineActionsInput = false;
   @Input() showDragHandle = true;
   @Input() showSettingsButton = true;
+  @Input() actionButtons: BlockAction<TActionId>[];
 
-  @Output() edit = new EventEmitter<void>();
-  @Output() clone = new EventEmitter<void>();
-  @Output() delete = new EventEmitter<void>();
+  @Output() actionTriggered = new EventEmitter<TActionId>();
 
   @ViewChild('dragButton', { static: false, read: ElementRef }) dragButtonRef: ElementRef<HTMLButtonElement>;
 
-  readonly tooltipClass = 'lp-builder-block-actions__tooltip';
-  readonly tooltipShowDelay = 500;
   readonly moveTooltip = 'Move';
-  readonly editTooltip = 'Edit';
-  readonly cloneTooltip = 'Clone';
-  readonly deleteTooltip = 'Delete';
 
   showSettingsMenu = false;
   isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-  actionButtons: BlockAction[] = [
-    {
-      icon: 'edit',
-      tooltip: this.editTooltip,
-      ariaLabel: 'Edit Block',
-      action: () => this.editBlock(),
-    },
-    {
-      icon: 'content_copy',
-      tooltip: this.cloneTooltip,
-      ariaLabel: 'Clone Block',
-      action: () => this.cloneBlock(),
-    },
-    {
-      icon: 'delete',
-      tooltip: this.deleteTooltip,
-      ariaLabel: 'Delete Block',
-      action: () => this.deleteBlock(),
-    },
-  ];
 
   constructor() {}
 
@@ -81,18 +55,12 @@ export class BuilderBlockActionsComponent implements OnChanges {
     this.showSettingsMenu = false;
   }
 
-  editBlock(): void {
-    this.edit.emit();
-  }
+  onAction(e: MouseEvent, actionType: TActionId, index: number): void {
+    e.stopPropagation();
 
-  cloneBlock(): void {
-    this.hideSettings();
-    this.clone.emit();
-  }
+    if (index) this.hideSettings();
 
-  deleteBlock(): void {
-    this.hideSettings();
-    this.delete.emit();
+    this.actionTriggered.emit(actionType);
   }
 
   cancelDragging(e: MouseEvent): void {

@@ -6,8 +6,7 @@
   ngxBuilderBlockDropIndicator
   ngxBuilderBlockActions
   restrictDragToHandle
-  (delete)="removeStructure()"
-  (clone)="cloneStructure()">
+  (actionTriggered)="onAction($event)">
   <div class="pb-3">
     <span class="font-bold">{{ structure.name }}</span>
     {{ ' with ID: ' + structure.id }}
