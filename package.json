@@ -10,7 +10,9 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "docs:build": "compodoc -p tsconfig.doc.json",
+    "docs:serve": "compodoc -s"
   },
   "private": true,
   "dependencies": {
@@ -38,6 +40,7 @@
     "@angular-eslint/template-parser": "15.2.1",
     "@angular/cli": "~15.2.11",
     "@angular/compiler-cli": "^15.2.0",
+    "@compodoc/compodoc": "^1.1.30",
     "@types/jasmine": "~4.3.0",
     "@typescript-eslint/eslint-plugin": "5.48.2",
     "@typescript-eslint/parser": "5.48.2",

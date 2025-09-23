@@ -1,0 +1,1229 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ngx-builder-dnd documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">ngx-builder-dnd documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >BuilderBlocksSandbox</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts</code>
+        </p>
+
+
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#_tree$" >_tree$</a>
+                            </li>
+                            <li>
+                                <a href="#getMoveTargets" >getMoveTargets</a>
+                            </li>
+                            <li>
+                                <a href="#previousPath" >previousPath</a>
+                            </li>
+                            <li>
+                                <a href="#previousPathItemId" >previousPathItemId</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#applyInstruction" >applyInstruction</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#applyTreeAction" >applyTreeAction</a>
+                            </li>
+                            <li>
+                                <a href="#dispatch" >dispatch</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#findSiblingItems" >findSiblingItems</a>
+                            </li>
+                            <li>
+                                <a href="#getChildrenOfItem" >getChildrenOfItem</a>
+                            </li>
+                            <li>
+                                <a href="#setList" >setList</a>
+                            </li>
+                            <li>
+                                <a href="#updateTreeState" >updateTreeState</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#tree$" >tree$</a>
+                                </li>
+                                <li>
+                                    <a href="#tree" >tree</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts:27</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="applyInstruction"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>applyInstruction</b></span>
+                        <a href="#applyInstruction"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>applyInstruction(tree: <a href="../interfaces/TreeItem.html" target="_self">TreeItem[]</a>, instruction: Instruction, targetId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, item: <a href="../interfaces/TreeItem.html" target="_self">TreeItem</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="104"
+                                    class="link-to-prism">projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts:104</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>tree</td>
+                                            <td>
+                                                            <code><a href="../interfaces/TreeItem.html" target="_self" >TreeItem[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>instruction</td>
+                                            <td>
+                                                        <code>Instruction</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>targetId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>item</td>
+                                            <td>
+                                                            <code><a href="../interfaces/TreeItem.html" target="_self" >TreeItem</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/TreeItem.html" target="_self" >TreeItem[]</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="applyTreeAction"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>applyTreeAction</b></span>
+                        <a href="#applyTreeAction"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>applyTreeAction(treeItems: <a href="../interfaces/TreeItem.html" target="_self">TreeItem[]</a>, treeAction: <a href="../undefineds/TreeAction.html" target="_self">TreeAction</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="45"
+                                    class="link-to-prism">projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts:45</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>treeItems</td>
+                                            <td>
+                                                            <code><a href="../interfaces/TreeItem.html" target="_self" >TreeItem[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>treeAction</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#TreeAction" target="_self" >TreeAction</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/TreeItem.html" target="_self" >TreeItem[]</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dispatch"></a>
+                    <span class="name">
+                        <span ><b>dispatch</b></span>
+                        <a href="#dispatch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>dispatch(action: <a href="../undefineds/TreeAction.html" target="_self">TreeAction</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="128"
+                                    class="link-to-prism">projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts:128</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>action</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#TreeAction" target="_self" >TreeAction</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findSiblingItems"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>findSiblingItems</b></span>
+                        <a href="#findSiblingItems"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findSiblingItems(treeItems: <a href="../interfaces/TreeItem.html" target="_self">TreeItem[]</a>, parentId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="119"
+                                    class="link-to-prism">projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts:119</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>treeItems</td>
+                                            <td>
+                                                            <code><a href="../interfaces/TreeItem.html" target="_self" >TreeItem[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>parentId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/TreeItem.html" target="_self" >TreeItem[]</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getChildrenOfItem"></a>
+                    <span class="name">
+                        <span ><b>getChildrenOfItem</b></span>
+                        <a href="#getChildrenOfItem"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getChildrenOfItem(itemId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="148"
+                                    class="link-to-prism">projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts:148</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>itemId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/TreeItem.html" target="_self" >TreeItem[]</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setList"></a>
+                    <span class="name">
+                        <span ><b>setList</b></span>
+                        <a href="#setList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setList(list: <a href="../interfaces/TreeItem.html" target="_self">TreeItem[]</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="25"
+                                    class="link-to-prism">projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>list</td>
+                                            <td>
+                                                            <code><a href="../interfaces/TreeItem.html" target="_self" >TreeItem[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateTreeState"></a>
+                    <span class="name">
+                        <span ><b>updateTreeState</b></span>
+                        <a href="#updateTreeState"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateTreeState(currentState: <a href="../undefineds/TreeState.html" target="_self">TreeState</a>, treeAction: <a href="../undefineds/TreeAction.html" target="_self">TreeAction</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="31"
+                                    class="link-to-prism">projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>currentState</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#TreeState" target="_self" >TreeState</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>treeAction</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#TreeAction" target="_self" >TreeAction</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_tree$"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>_tree$</b></span>
+                        <a href="#_tree$"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new BehaviorSubject&lt;TreeState&gt;({
+    data: [],
+    lastAction: null,
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts:9</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getMoveTargets"></a>
+                    <span class="name">
+                        <span ><b>getMoveTargets</b></span>
+                        <a href="#getMoveTargets"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>() &#x3D;&gt; {...}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="132" class="link-to-prism">projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts:132</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="previousPath"></a>
+                    <span class="name">
+                        <span ><b>previousPath</b></span>
+                        <a href="#previousPath"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>undefined</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts:23</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="previousPathItemId"></a>
+                    <span class="name">
+                        <span ><b>previousPathItemId</b></span>
+                        <a href="#previousPathItemId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>undefined</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts:22</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="tree$"></a>
+                        <span class="name"><b>tree$</b><a href="#tree$"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>tree$()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts:14</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="tree"></a>
+                        <span class="name"><b>tree</b><a href="#tree"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>tree()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">projects/ngx-builder-dnd/src/lib/sandboxes/builder-blocks.sandbox.ts:18</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
+import { BehaviorSubject, Observable } from &#x27;rxjs&#x27;;
+import { find, hasChildren, insertAfter, insertBefore, insertChild, remove } from &#x27;../utils/builder-blocks.util&#x27;;
+import { TreeAction, TreeItem, TreeState } from &#x27;../models/tree-state.model&#x27;;
+import type { Instruction } from &#x27;@atlaskit/pragmatic-drag-and-drop-hitbox/list-item&#x27;;
+
+@Injectable()
+export class BuilderBlocksSandbox {
+  private _tree$ &#x3D; new BehaviorSubject&lt;TreeState&gt;({
+    data: [],
+    lastAction: null,
+  });
+
+  get tree$(): Observable&lt;TreeState&gt; {
+    return this._tree$.asObservable();
+  }
+
+  get tree(): TreeState {
+    return this._tree$.getValue();
+  }
+
+  previousPathItemId: string &#x3D; undefined;
+  previousPath: string[] &#x3D; undefined;
+
+  setList(list: TreeItem[]): void {
+    this._tree$.next({ data: list, lastAction: null });
+  }
+
+  constructor() {}
+
+  updateTreeState(currentState: TreeState, treeAction: TreeAction): void {
+    const newData &#x3D; this.applyTreeAction(currentState.data, treeAction);
+
+    if (newData !&#x3D;&#x3D; currentState.data) {
+      currentState.data.length &#x3D; 0;
+      currentState.data.push(...newData);
+    }
+
+    this._tree$.next({
+      data: currentState.data,
+      lastAction: treeAction,
+    });
+  }
+
+  private applyTreeAction(treeItems: TreeItem[], treeAction: TreeAction): TreeItem[] {
+    if (treeAction.type &#x3D;&#x3D;&#x3D; &#x27;add&#x27;) {
+      const newItem &#x3D; treeAction.item;
+      const { instruction } &#x3D; treeAction;
+
+      if (!newItem) {
+        console.warn(&#x27;Add action missing item&#x27;);
+
+        return treeItems;
+      }
+
+      if (!treeItems.length) {
+        return [newItem];
+      }
+
+      return this.applyInstruction(treeItems, instruction, treeAction.targetId, newItem);
+    }
+
+    const targetItem &#x3D; find(treeItems, treeAction.itemId);
+
+    if (!targetItem) return treeItems;
+
+    if (treeAction.type &#x3D;&#x3D;&#x3D; &#x27;instruction&#x27;) {
+      const { instruction } &#x3D; treeAction;
+
+      if (treeAction.itemId &#x3D;&#x3D;&#x3D; treeAction.targetId || instruction.blocked) return treeItems;
+
+      const updatedTree &#x3D; remove(treeItems, treeAction.itemId);
+
+      return this.applyInstruction(updatedTree, instruction, treeAction.targetId, targetItem);
+    }
+
+    const toggleItemState &#x3D; (node: TreeItem): TreeItem &#x3D;&gt; {
+      if (!hasChildren(node)) return node;
+      if (node.id &#x3D;&#x3D;&#x3D; treeAction.itemId) return { ...node };
+
+      return { ...node, children: node.children.map(toggleItemState) };
+    };
+
+    if (treeAction.type &#x3D;&#x3D;&#x3D; &#x27;toggle&#x27;) return treeItems.map(toggleItemState);
+
+    if (treeAction.type &#x3D;&#x3D;&#x3D; &#x27;modal-move&#x27;) {
+      let updatedTree &#x3D; remove(treeItems, targetItem.id);
+      const siblingItems &#x3D; this.findSiblingItems(updatedTree, treeAction.targetId);
+
+      if (siblingItems.length &#x3D;&#x3D;&#x3D; 0) {
+        updatedTree &#x3D; treeAction.targetId &#x3D;&#x3D;&#x3D; &#x27;&#x27; ? [targetItem] : insertChild(updatedTree, treeAction.targetId, targetItem);
+      } else if (treeAction.index &#x3D;&#x3D;&#x3D; siblingItems.length) {
+        updatedTree &#x3D; insertAfter(updatedTree, siblingItems[siblingItems.length - 1].id, targetItem);
+      } else {
+        updatedTree &#x3D; insertBefore(updatedTree, siblingItems[treeAction.index].id, targetItem);
+      }
+
+      return updatedTree;
+    }
+
+    return treeItems;
+  }
+
+  private applyInstruction(tree: TreeItem[], instruction: Instruction, targetId: string, item: TreeItem): TreeItem[] {
+    switch (instruction.operation) {
+      case &#x27;reorder-before&#x27;:
+        return insertBefore(tree, targetId, item);
+      case &#x27;reorder-after&#x27;:
+        return insertAfter(tree, targetId, item);
+      case &#x27;combine&#x27;:
+        return insertChild(tree, targetId, item);
+      default:
+        console.warn(&#x27;Unhandled instruction operation:&#x27;, instruction);
+
+        return tree;
+    }
+  }
+
+  private findSiblingItems(treeItems: TreeItem[], parentId: string): TreeItem[] {
+    if (parentId &#x3D;&#x3D;&#x3D; &#x27;&#x27;) return treeItems;
+    const parentItem &#x3D; find(treeItems, parentId);
+
+    if (!parentItem) throw new Error(&#x27;Invalid parent ID for tree operation.&#x27;);
+
+    return parentItem.children;
+  }
+
+  dispatch(action: TreeAction): void {
+    this.updateTreeState(this.tree, action);
+  }
+
+  getMoveTargets &#x3D; ({ itemId }: { itemId: string }): TreeItem[] &#x3D;&gt; {
+    const stack &#x3D; [...this.tree.data];
+    const targets: TreeItem[] &#x3D; [];
+
+    while (stack.length) {
+      const node &#x3D; stack.pop();
+
+      if (!node || node.id &#x3D;&#x3D;&#x3D; itemId) continue;
+
+      targets.push(node);
+      stack.push(...node.children);
+    }
+
+    return targets;
+  };
+
+  getChildrenOfItem(itemId: string): TreeItem[] {
+    if (itemId &#x3D;&#x3D;&#x3D; &#x27;&#x27;) {
+      return this.tree.data;
+    }
+
+    const item &#x3D; find(this.tree.data, itemId);
+
+    if (!item) {
+      throw Error(&quot;Builder&#x27;s block item does not exists.&quot;);
+    }
+
+    return item.children;
+  }
+}
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'BuilderBlocksSandbox.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

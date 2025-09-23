@@ -1,0 +1,7 @@
+{
+  "tsconfig": "projects/ngx-builder-dnd/tsconfig.lib.json",
+  "output": "docs",
+  "include": [
+    "projects/ngx-builder-dnd/src/lib/**"
+  ]
+}

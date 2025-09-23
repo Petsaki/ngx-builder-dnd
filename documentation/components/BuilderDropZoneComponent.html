@@ -1,0 +1,972 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ngx-builder-dnd documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">ngx-builder-dnd documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  BuilderDropZoneComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>projects/ngx-builder-dnd/src/lib/components/builder-drop-zone/builder-drop-zone.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>BuilderDropZoneComponent</p>
+<p>This component renders a droppable zone that displays a list of builder blocks,
+supports drag-and-drop functionality, and allows projection of a custom block template.</p>
+<p>Inputs:</p>
+<ul>
+<li><code>list</code>: A <code>BehaviorSubject</code> that holds the list of <code>TreeItem</code>s.</li>
+<li><code>createItem</code>: A factory function to create a new <code>TreeItem</code> from a drag payload.</li>
+<li><code>contentTemplate</code>: A required <code>TemplateRef</code> used to render the list of blocks.</li>
+<li><code>emptyTemplate</code>: An optional template to render when the list is empty.</li>
+</ul>
+<p>Usage:
+You can project a custom template for rendering each block using an <code>&lt;ng-template&gt;</code>
+with the structural directive <code>ngxBuilderBlockTemplate</code>. This directive provides the list context
+as <code>$implicit</code> and allows for type-safe access to the list items.</p>
+<p>Example:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;lp-builder-drop-zone
+  [list]=&quot;blockList$&quot;
+  [createItem]=&quot;createBlock&quot;
+  [contentTemplate]=&quot;blockTemplate&quot;
+  [emptyTemplate]=&quot;emptyStateTemplate&quot;&gt;
+
+  &lt;ng-template [ngxBuilderBlockTemplate]=&quot;blockList$ | async&quot; let-blocks&gt;
+    &lt;div *ngFor=&quot;let block of blocks&quot;&gt;{{ block.id }}&lt;/div&gt;
+  &lt;/ng-template&gt;
+
+  &lt;ng-template #emptyStateTemplate&gt;
+    &lt;div&gt;No blocks available.&lt;/div&gt;
+  &lt;/ng-template&gt;
+&lt;/lp-builder-drop-zone&gt;</code></pre></div><p>The <code>ngxBuilderBlockTemplate</code> directive is required to register the projected template,
+and enables contextual typing within the template for each block.</p>
+
+    </p>
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>ngx-builder-drop-zone</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./builder-drop-zone.component.sass</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./builder-drop-zone.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#builderBlocksSandbox" >builderBlocksSandbox</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                    <span class="modifier">Optional</span>
+                                <a href="#builderBlockTemplate" >builderBlockTemplate</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                    <span class="modifier">Optional</span>
+                                <a href="#dropzoneWrapper" >dropzoneWrapper</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#blockTrackBy" >blockTrackBy</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#allowedBlocks" >allowedBlocks</a>
+                            </li>
+                            <li>
+                                <a href="#contentTemplate" >contentTemplate</a>
+                            </li>
+                            <li>
+                                <a href="#createItem" >createItem</a>
+                            </li>
+                            <li>
+                                <a href="#emptyTemplate" >emptyTemplate</a>
+                            </li>
+                            <li>
+                                <a href="#list" >list</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(builderBlocksSandbox: <a href="../injectables/BuilderBlocksSandbox.html" target="_self">BuilderBlocksSandbox</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">projects/ngx-builder-dnd/src/lib/components/builder-drop-zone/builder-drop-zone.component.ts:60</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>builderBlocksSandbox</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/BuilderBlocksSandbox.html" target="_self" >BuilderBlocksSandbox</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="allowedBlocks"></a>
+                        <b>allowedBlocks</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>Array&lt;string | number&gt;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">projects/ngx-builder-dnd/src/lib/components/builder-drop-zone/builder-drop-zone.component.ts:54</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="contentTemplate"></a>
+                        <b>contentTemplate</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/BuilderBlockTemplateContext.html" target="_self" >TemplateRef&lt;BuilderBlockTemplateContext&lt;T&gt;&gt;</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">projects/ngx-builder-dnd/src/lib/components/builder-drop-zone/builder-drop-zone.component.ts:55</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="createItem"></a>
+                        <b>createItem</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">projects/ngx-builder-dnd/src/lib/components/builder-drop-zone/builder-drop-zone.component.ts:53</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="emptyTemplate"></a>
+                        <b>emptyTemplate</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>TemplateRef&lt;any&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">projects/ngx-builder-dnd/src/lib/components/builder-drop-zone/builder-drop-zone.component.ts:56</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="list"></a>
+                        <b>list</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>T[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">projects/ngx-builder-dnd/src/lib/components/builder-drop-zone/builder-drop-zone.component.ts:52</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="blockTrackBy"></a>
+                    <span class="name">
+                        <span ><b>blockTrackBy</b></span>
+                        <a href="#blockTrackBy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>blockTrackBy(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, item: <a href="../interfaces/TreeItem.html" target="_self">TreeItem&lt;any&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="64"
+                                    class="link-to-prism">projects/ngx-builder-dnd/src/lib/components/builder-drop-zone/builder-drop-zone.component.ts:64</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>item</td>
+                                            <td>
+                                                            <code><a href="../interfaces/TreeItem.html" target="_self" >TreeItem&lt;any&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="builderBlocksSandbox"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>builderBlocksSandbox</b></span>
+                        <a href="#builderBlocksSandbox"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/BuilderBlocksSandbox.html" target="_self" >BuilderBlocksSandbox</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">projects/ngx-builder-dnd/src/lib/components/builder-drop-zone/builder-drop-zone.component.ts:62</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="builderBlockTemplate"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                            <span class="modifier">Optional</span>
+                        <span ><b>builderBlockTemplate</b></span>
+                        <a href="#builderBlockTemplate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/BuilderBlockTemplateContext.html" target="_self" >TemplateRef&lt;BuilderBlockTemplateContext&lt;T&gt;&gt;</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @ContentChild(BuilderBlockTemplateDirective, {read: TemplateRef})<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">projects/ngx-builder-dnd/src/lib/components/builder-drop-zone/builder-drop-zone.component.ts:58</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dropzoneWrapper"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                            <span class="modifier">Optional</span>
+                        <span ><b>dropzoneWrapper</b></span>
+                        <a href="#dropzoneWrapper"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ElementRef&lt;HTMLElement&gt;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @ViewChild(&#x27;dropzoneWrapper&#x27;)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">projects/ngx-builder-dnd/src/lib/components/builder-drop-zone/builder-drop-zone.component.ts:60</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectionStrategy, Component, ContentChild, ElementRef, Input, TemplateRef, ViewChild } from &#x27;@angular/core&#x27;;
+import { TreeItem } from &#x27;../../models/tree-state.model&#x27;;
+import { ElementDragPayload } from &#x27;@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types&#x27;;
+import { BuilderBlocksSandbox } from &#x27;../../sandboxes/builder-blocks.sandbox&#x27;;
+import { BuilderBlockTemplateContext, BuilderBlockTemplateDirective } from &#x27;../../directives/builder-block-template.directive&#x27;;
+
+/**
+ * BuilderDropZoneComponent
+ *
+ * This component renders a droppable zone that displays a list of builder blocks,
+ * supports drag-and-drop functionality, and allows projection of a custom block template.
+ *
+ * Inputs:
+ * - &#x60;list&#x60;: A &#x60;BehaviorSubject&#x60; that holds the list of &#x60;TreeItem&#x60;s.
+ * - &#x60;createItem&#x60;: A factory function to create a new &#x60;TreeItem&#x60; from a drag payload.
+ * - &#x60;contentTemplate&#x60;: A required &#x60;TemplateRef&#x60; used to render the list of blocks.
+ * - &#x60;emptyTemplate&#x60;: An optional template to render when the list is empty.
+ *
+ * Usage:
+ * You can project a custom template for rendering each block using an &#x60;&lt;ng-template&gt;&#x60;
+ * with the structural directive &#x60;ngxBuilderBlockTemplate&#x60;. This directive provides the list context
+ * as &#x60;$implicit&#x60; and allows for type-safe access to the list items.
+ *
+ * Example:
+ * &#x60;&#x60;&#x60;
+ * &lt;lp-builder-drop-zone
+ *   [list]&#x3D;&quot;blockList$&quot;
+ *   [createItem]&#x3D;&quot;createBlock&quot;
+ *   [contentTemplate]&#x3D;&quot;blockTemplate&quot;
+ *   [emptyTemplate]&#x3D;&quot;emptyStateTemplate&quot;&gt;
+ *
+ *   &lt;ng-template [ngxBuilderBlockTemplate]&#x3D;&quot;blockList$ | async&quot; let-blocks&gt;
+ *     &lt;div *ngFor&#x3D;&quot;let block of blocks&quot;&gt;{{ block.id }}&lt;/div&gt;
+ *   &lt;/ng-template&gt;
+ *
+ *   &lt;ng-template #emptyStateTemplate&gt;
+ *     &lt;div&gt;No blocks available.&lt;/div&gt;
+ *   &lt;/ng-template&gt;
+ * &lt;/lp-builder-drop-zone&gt;
+ * &#x60;&#x60;&#x60;
+ *
+ * The &#x60;ngxBuilderBlockTemplate&#x60; directive is required to register the projected template,
+ * and enables contextual typing within the template for each block.
+ */
+@Component({
+  selector: &#x27;ngx-builder-drop-zone&#x27;,
+  templateUrl: &#x27;./builder-drop-zone.component.html&#x27;,
+  styleUrls: [&#x27;./builder-drop-zone.component.sass&#x27;],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class BuilderDropZoneComponent&lt;T extends TreeItem&lt;any&gt;&gt; {
+  @Input() list: T[] &#x3D; [];
+  @Input() createItem: (source: ElementDragPayload) &#x3D;&gt; T;
+  @Input() allowedBlocks: Array&lt;string | number&gt; &#x3D; [];
+  @Input() contentTemplate!: TemplateRef&lt;BuilderBlockTemplateContext&lt;T&gt;&gt;;
+  @Input() emptyTemplate: TemplateRef&lt;any&gt;;
+
+  @ContentChild(BuilderBlockTemplateDirective, { read: TemplateRef }) builderBlockTemplate?: TemplateRef&lt;BuilderBlockTemplateContext&lt;T&gt;&gt;;
+
+  @ViewChild(&#x27;dropzoneWrapper&#x27;) dropzoneWrapper?: ElementRef&lt;HTMLElement&gt;;
+
+  constructor(public builderBlocksSandbox: BuilderBlocksSandbox) {}
+
+  blockTrackBy(index: number, item: TreeItem&lt;any&gt;): string {
+    return item.id;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div
+  class&#x3D;&quot;lp-builder-drop-zone&quot;
+  ngxBuilderDropZone
+  [list]&#x3D;&quot;list&quot;
+  [dropIndicatorHostRef]&#x3D;&quot;dropzoneWrapper&quot;
+  [createItem]&#x3D;&quot;createItem&quot;
+  [allowedBlocks]&#x3D;&quot;allowedBlocks&quot;
+  ngxBuilderBlockDropIndicator
+  [customElementContainer]&#x3D;&quot;dropzoneWrapper&quot;&gt;
+  &lt;!-- List content --&gt;
+  &lt;div class&#x3D;&quot;lp-builder-drop-zone--wrapper&quot; #dropzoneWrapper&gt;
+    &lt;ng-container *ngIf&#x3D;&quot;(builderBlocksSandbox.tree$ | async)?.data?.length&quot;&gt;
+      &lt;ng-container *ngFor&#x3D;&quot;let block of (builderBlocksSandbox.tree$ | async)?.data; trackBy: blockTrackBy&quot;&gt;
+        &lt;ng-container *ngTemplateOutlet&#x3D;&quot;builderBlockTemplate; context: { $implicit: block }&quot;&gt;&lt;/ng-container&gt;
+      &lt;/ng-container&gt;
+    &lt;/ng-container&gt;
+  &lt;/div&gt;
+
+  &lt;ng-container *ngIf&#x3D;&quot;!(builderBlocksSandbox.tree$ | async)?.data?.length&quot;&gt;
+    &lt;ng-container *ngTemplateOutlet&#x3D;&quot;emptyTemplate || defaultEmpty&quot;&gt;&lt;/ng-container&gt;
+  &lt;/ng-container&gt;
+&lt;/div&gt;
+
+&lt;!-- Empty State --&gt;
+&lt;ng-template #defaultEmpty&gt;
+  &lt;span class&#x3D;&quot;lp-builder-drop-zone__empty&quot;&gt;Drop a Block Here!&lt;/span&gt;
+&lt;/ng-template&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./builder-drop-zone.component.sass</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">@use &quot;projects/ngx-builder-dnd/assets/styles/theme&quot; as dnd
+
+$corner-radius: 2px
+
+.lp-builder-drop-zone
+  position: relative
+  display: block
+  box-sizing: border-box
+  width: 100%
+  height: 100%
+  flex: 1
+  &amp;::before
+    content: &quot;&quot;
+    inset: -1px -1px -1px -1px
+    border: 1px solid dnd.$grey
+    border-radius: $corner-radius
+    pointer-events: none
+    position: absolute
+
+  &amp;__empty
+    position: absolute
+    inset: 0
+    display: flex
+    align-items: center
+    justify-content: center
+    text-align: center
+
+  &amp;--wrapper
+    position: relative
+
+  // Marios TODO - Move it to global style if it will become a library.
+  ::ng-deep
+    .lp-builder-drop-zone
+      &amp;__is-dragging
+        &gt; *:not(ngx-drop-indicator)
+          opacity: 0.4
+        .lp-builder-drop-zone--block
+          pointer-events: none
+
+      &amp;--block
+        &amp;::before
+          content: &quot; &quot;
+          position: absolute
+          bottom: 1px
+          left: 1px
+          right: 1px
+          top: 1px
+          box-shadow: none
+          pointer-events: none
+          border-radius: $corner-radius
+          transition: box-shadow dnd.$block-border-transition-active
+          z-index: 2
+        &amp;.lp-builder-drop-zone--block
+          &amp;__is-hovered
+            &amp;::before
+              box-shadow: 0 0 0 dnd.$block-border-width-active dnd.$block-border-color-hover
+          &amp;__is-active
+            &amp;::before
+              z-index: 10
+              box-shadow: 0 0 0 dnd.$block-border-width-active dnd.$block-border-color-active
+
+::ng-deep
+  .ngx-builder-item--drop-indicator
+    position: relative
+    display: block
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div  class="lp-builder-drop-zone"  ngxBuilderDropZone  [list]="list"  [dropIndicatorHostRef]="dropzoneWrapper"  [createItem]="createItem"  [allowedBlocks]="allowedBlocks"  ngxBuilderBlockDropIndicator  [customElementContainer]="dropzoneWrapper">  <!-- List content -->  <div class="lp-builder-drop-zone--wrapper" #dropzoneWrapper>    <ng-container *ngIf="(builderBlocksSandbox.tree$ | async)?.data?.length">      <ng-container *ngFor="let block of (builderBlocksSandbox.tree$ | async)?.data; trackBy: blockTrackBy">        <ng-container *ngTemplateOutlet="builderBlockTemplate; context: { $implicit: block }"></ng-container>      </ng-container>    </ng-container>  </div>  <ng-container *ngIf="!(builderBlocksSandbox.tree$ | async)?.data?.length">    <ng-container *ngTemplateOutlet="emptyTemplate || defaultEmpty"></ng-container>  </ng-container></div><!-- Empty State --><ng-template #defaultEmpty>  <span class="lp-builder-drop-zone__empty">Drop a Block Here!</span></ng-template></div>'
+    var COMPONENTS = [{'name': 'BuilderBlockActionButtonComponent', 'selector': 'button[ngx-builder-block-action-button]'},{'name': 'BuilderBlockActionsComponent', 'selector': 'ngx-builder-block-actions'},{'name': 'BuilderDropZoneComponent', 'selector': 'ngx-builder-drop-zone'},{'name': 'DraggableItemComponent', 'selector': 'ngx-draggable-item'},{'name': 'DraggableItemsComponent', 'selector': 'ngx-draggable-items'},{'name': 'DragItemPreviewComponent', 'selector': 'ngx-drag-item-preview'},{'name': 'DropIndicatorComponent', 'selector': 'ngx-drop-indicator'}];
+    var DIRECTIVES = [{'name': 'BaseBlockActionsDirective', 'selector': ''},{'name': 'BuilderBlockActionsDirective', 'selector': '[ngxBuilderBlockActions]'},{'name': 'BuilderBlockActionTemplateDirective', 'selector': 'ng-template[ngxBuilderBlockActionTemplate]'},{'name': 'BuilderBlockDropIndicatorDirective', 'selector': '[ngxBuilderBlockDropIndicator]'},{'name': 'BuilderBlockHoverDirective', 'selector': '[ngxBuilderBlockHover]'},{'name': 'BuilderBlockTemplateDirective', 'selector': 'ng-template[ngxBuilderBlockTemplate]'},{'name': 'BuilderDropZoneDirective', 'selector': '[ngxBuilderDropZone]'},{'name': 'ClickOutsideDirective', 'selector': '[ngxClickOutside]'},{'name': 'DraggableDropBlockDirective', 'selector': '[ngxDraggableDropBlock]'},{'name': 'DraggableTemplateDirective', 'selector': 'ng-template[ngxDraggableTemplate]'},{'name': 'DropTargetBlockDirective', 'selector': '[ngxDropTargetBlock]'}];
+    var ACTUAL_COMPONENT = {'name': 'BuilderDropZoneComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'BuilderDropZoneComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
