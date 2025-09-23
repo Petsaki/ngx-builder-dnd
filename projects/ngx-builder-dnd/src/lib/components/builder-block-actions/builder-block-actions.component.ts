@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, TemplateRef, ViewChild } from '@angular/core';
 import { BlockActionsAnimation } from '../../animations/builder-block-actions.animation';
 import { BlockAction } from '../../models/block_action_model';
+import { BuilderBlockActionTemplateContext } from '../../directives/builder-block-action-template.directive';
 
 @Component({
   selector: 'ngx-builder-block-actions',
@@ -9,12 +10,15 @@ import { BlockAction } from '../../models/block_action_model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [BlockActionsAnimation],
 })
-export class BuilderBlockActionsComponent<TActionId> implements OnChanges {
+export class BuilderBlockActionsComponent<TActionId extends string> implements OnChanges {
   @Input() show = false;
   @Input() inlineActionsInput = false;
   @Input() showDragHandle = true;
   @Input() showSettingsButton = true;
   @Input() actionButtons: BlockAction<TActionId>[];
+  @Input() dragButtonTemplate?: TemplateRef<any>;
+  @Input() settingsButtonTemplate?: TemplateRef<any>;
+  @Input() actionButtonTemplate?: TemplateRef<BuilderBlockActionTemplateContext<TActionId>>;
 
   @Output() actionTriggered = new EventEmitter<TActionId>();
 
@@ -58,7 +62,7 @@ export class BuilderBlockActionsComponent<TActionId> implements OnChanges {
   onAction(e: MouseEvent, actionType: TActionId, index: number): void {
     e.stopPropagation();
 
-    if (index) this.hideSettings();
+    if (index || this.isTouchDevice) this.hideSettings();
 
     this.actionTriggered.emit(actionType);
   }

@@ -26,6 +26,7 @@ import { DraggableItemComponent } from './components/draggable-item/draggable-it
 import { BuilderDropZoneComponent } from './components/builder-drop-zone/builder-drop-zone.component';
 import { DraggableItemsComponent } from './components/draggable-items/draggable-items.component';
 import { BuilderBlockActionButtonComponent } from './components/builder-block-action-button/builder-block-action-button.component';
+import { BuilderBlockActionTemplateDirective } from './directives/builder-block-action-template.directive';
 
 @NgModule({
   imports: [CommonModule],
@@ -45,6 +46,7 @@ import { BuilderBlockActionButtonComponent } from './components/builder-block-ac
     DraggableTemplateDirective,
     BuilderDropZoneDirective,
     BuilderBlockTemplateDirective,
+    BuilderBlockActionTemplateDirective,
     ClickOutsideDirective,
   ],
   exports: [
@@ -63,6 +65,7 @@ import { BuilderBlockActionButtonComponent } from './components/builder-block-ac
     DraggableTemplateDirective,
     BuilderDropZoneDirective,
     BuilderBlockTemplateDirective,
+    BuilderBlockActionTemplateDirective,
   ],
   providers: [BuilderBlockSelectionService, BuilderBlockHoverService, BuilderBlocksSandbox],
 })

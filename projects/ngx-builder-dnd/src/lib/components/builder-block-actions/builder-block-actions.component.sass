@@ -15,7 +15,7 @@ $button-size: 34px
     height: 100%
     max-height: max($button-size, 33.3%)
     position: sticky
-    top: -10px
+    top: 0px
   &--shadow
     pointer-events: auto
     height: calc($button-size * 2)
@@ -28,10 +28,6 @@ $button-size: 34px
     height: $button-size
     // background-color: dnd.$block-action-button-bg-color
     pointer-events: all
-    ::ng-deep
-      .mat-mdc-button-touch-target
-        height: $button-size
-        width: $button-size
 
   // Move Button
   &--move
@@ -41,7 +37,8 @@ $button-size: 34px
         right: 0
       &--button
         transform: translateX(calc(-1 * (1px + dnd.$block-border-width-active)))
-        cursor: grab
+        button[ngx-builder-block-action-button]
+          cursor: grab
 
   // Settings Button
   &--settings
@@ -71,9 +68,10 @@ $button-size: 34px
         outline: none
       .lp-builder-block-actions
         &--button
-          background-color: transparent
-          box-shadow: none
           transform: none
+          button[ngx-builder-block-action-button]
+            background-color: transparent
+            box-shadow: none
 
   // Hide Actions
   &__hidden

@@ -12,6 +12,7 @@ import {
   Output,
   Renderer2,
   Self,
+  TemplateRef,
   ViewContainerRef,
 } from '@angular/core';
 import { BuilderBlockHoverDirective } from './builder-block-hover.directive';
@@ -23,6 +24,7 @@ import { BlockTreeItem } from '../models/builder-blocks.model';
 import { DropTargetBlockDirective } from './drop-target-block.directive';
 import { BaseBlockActionsDirective } from './base-block-actions.directive';
 import { BlockAction, defaultActions, DefaultActionType } from '../models/block_action_model';
+import { BuilderBlockActionTemplateContext } from './builder-block-action-template.directive';
 
 @Directive({
   selector: '[ngxBuilderBlockActions]',
@@ -53,6 +55,9 @@ export class BuilderBlockActionsDirective<TActionId extends string = DefaultActi
   @Input() showDragHandle = true;
   @Input() showSettingsButton = true;
   @Input() actionButtons: BlockAction<TActionId>[];
+  @Input() dragButtonTemplate?: TemplateRef<any>;
+  @Input() settingsButtonTemplate?: TemplateRef<any>;
+  @Input() actionButtonTemplate?: TemplateRef<BuilderBlockActionTemplateContext<TActionId>>;
 
   @Output() edit = new EventEmitter<void>();
   @Output() clone = new EventEmitter<void>();
@@ -88,6 +93,12 @@ export class BuilderBlockActionsDirective<TActionId extends string = DefaultActi
 
   addActionListener(): void {
     this.componentRef.instance.actionTriggered.pipe(takeUntil(this._destroy$)).subscribe((actionType) => {
+      if (!this.actionButtons) {
+        const defaultAction = actionType as DefaultActionType;
+
+        if (defaultAction === 'edit') this.builderBlockSelectionService.selectItem(this.dropDirective.block.id, this.el.nativeElement);
+      }
+
       this.actionTriggered.emit(actionType);
     });
   }
@@ -103,6 +114,9 @@ export class BuilderBlockActionsDirective<TActionId extends string = DefaultActi
       this.el.nativeElement.appendChild(this.componentRef.location.nativeElement);
     }
 
+    this.componentRef.setInput('dragButtonTemplate', this.dragButtonTemplate);
+    this.componentRef.setInput('settingsButtonTemplate', this.settingsButtonTemplate);
+    this.componentRef.setInput('actionButtonTemplate', this.actionButtonTemplate);
     this.componentRef.setInput('actionButtons', this.actionButtons ?? defaultActions);
     this.componentRef.setInput('inlineActionsInput', this.inlineActionsInput);
   }
