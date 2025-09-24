@@ -59,9 +59,6 @@ export class BuilderBlockActionsDirective<TActionId extends string = DefaultActi
   @Input() settingsButtonTemplate?: TemplateRef<any>;
   @Input() actionButtonTemplate?: TemplateRef<BuilderBlockActionTemplateContext<TActionId>>;
 
-  @Output() edit = new EventEmitter<void>();
-  @Output() clone = new EventEmitter<void>();
-  @Output() delete = new EventEmitter<void>();
   @Output() actionTriggered = new EventEmitter<TActionId>();
 
   private componentRef?: ComponentRef<BuilderBlockActionsComponent<TActionId>>;

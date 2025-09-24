@@ -3,7 +3,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable()
 export class BuilderBlockHoverService {
-  readonly BUILDER_BLOCK_ID = 'builder-block-hover-functionality';
+  readonly BUILDER_BLOCK_ATTR = 'data-builder-block-hover';
   private _hoveredBlock$ = new BehaviorSubject<HTMLElement | null>(null);
 
   setHoveredBlock(blockEl: HTMLElement | null): void {

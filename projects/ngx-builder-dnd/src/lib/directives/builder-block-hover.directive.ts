@@ -42,7 +42,7 @@ export class BuilderBlockHoverDirective implements OnInit, OnDestroy {
       throw Error('BuilderBlockHoverDirective: No compatible directive found. (DraggableDropBlockDirective or dropTargetBlockDirective)');
     }
 
-    this.el.nativeElement.setAttribute('id', this.hoverService.BUILDER_BLOCK_ID);
+    this.el.nativeElement.setAttribute(this.hoverService.BUILDER_BLOCK_ATTR, '');
 
     this.subscribeToBlockSelection();
 

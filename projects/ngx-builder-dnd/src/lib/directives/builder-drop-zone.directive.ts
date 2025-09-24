@@ -186,7 +186,7 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOuts
   }
 
   private findBuilderBlock(target: HTMLElement): HTMLElement | null {
-    return target.closest(`#${this.hoverService.BUILDER_BLOCK_ID}`);
+    return target.closest(`[${this.hoverService.BUILDER_BLOCK_ATTR}]`);
   }
 
   private isValidDragData(data: Record<string, unknown>): boolean {
