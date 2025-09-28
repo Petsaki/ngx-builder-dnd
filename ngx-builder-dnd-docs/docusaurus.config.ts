@@ -61,6 +61,7 @@ const config: Config = {
       logo: {
         alt: 'ngx builder dnd logo',
         src: 'img/ngx_builder_dnd_logo.svg',
+        className: 'ngx-builder-dnd--logo',
       },
       items: [
         {
