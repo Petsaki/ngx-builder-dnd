@@ -2,46 +2,15 @@
 sidebar_position: 1
 ---
 
-# Intro
+# Introduction
 
-Let's discover **Docusaurus in less than 5 minutes**.
+**ngx-builder-dnd** is an Angular library for building dynamic drag-and-drop interfaces, powered by [Atlassian’s Pragmatic Drag and Drop](https://atlassian.design/components/pragmatic-drag-and-drop/). It provides an opinionated layer on top of pDnD to make it easier for Angular developers to create builders, dashboards, editors, and other interactive layouts.  
 
-## Getting Started
+By building on top of pDnD and integrating tightly with Angular, `ngx-builder-dnd` gives you:  
 
-Get started by **creating a new site**.
+- **Ready-to-use components** so you can start building drag-and-drop UIs without writing everything from scratch  
+- **Flexibility for advanced use cases**, letting you plug in your own components and extend behavior as needed  
+- **Developer-friendly tools** that simplify state handling and interactions without limiting your architecture  
+- **High customizability**, making it suitable for simple prototypes or complex production builders  
 
-Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new)**.
-
-### What you'll need
-
-- [Node.js](https://nodejs.org/en/download/) version 18.0 or above:
-  - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
-
-## Generate a new site
-
-Generate a new Docusaurus site using the **classic template**.
-
-The classic template will automatically be added to your project after you run the command:
-
-```bash
-npm init docusaurus@latest my-website classic
-```
-
-You can type this command into Command Prompt, Powershell, Terminal, or any other integrated terminal of your code editor.
-
-The command also installs all necessary dependencies you need to run Docusaurus.
-
-## Start your site
-
-Run the development server:
-
-```bash
-cd my-website
-npm run start
-```
-
-The `cd` command changes the directory you're working with. In order to work with your newly created Docusaurus site, you'll need to navigate the terminal there.
-
-The `npm run start` command builds your website locally and serves it through a development server, ready for you to view at http://localhost:3000/.
-
-Open `docs/intro.md` (this page) and edit some lines: the site **reloads automatically** and displays your changes.
+Whether you’re building a form builder, a page designer, or a custom admin dashboard, `ngx-builder-dnd` gives you the building blocks to move faster.

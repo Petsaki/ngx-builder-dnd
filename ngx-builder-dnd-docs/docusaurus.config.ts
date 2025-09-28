@@ -6,7 +6,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'ngx-builder-dnd',
-  tagline: 'DnD for Angular!',
+  tagline: 'Angular bindings for @atlaskit/pragmatic-drag-and-drop',
   favicon: 'img/ngx_builder_dnd_favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -71,7 +71,7 @@ const config: Config = {
           label: 'Docs',
         },
         {
-          href: 'https://github.com/facebook/docusaurus',
+          href: 'https://github.com/Petsaki/ngx-builder-dnd',
           label: 'GitHub',
           position: 'right',
         },
@@ -111,12 +111,12 @@ const config: Config = {
           items: [
             {
               label: 'GitHub',
-              href: 'https://github.com/facebook/docusaurus',
+              href: 'https://github.com/Petsaki/ngx-builder-dnd',
             },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} ngx-builder-dnd, Inc. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
