@@ -13,6 +13,7 @@ export class AppComponent {
   structures = draggableItemsStructures;
   blocks = draggableItemsBlocks;
   allowedBlocks: EmailDropItem[] = [EmailDropItem.Structure];
+  demoList: any[] = [{ id: '1' }, { id: '2' }, { id: '3' }, { id: '4' }, { id: '5' }, { id: '6' }, { id: '7' }, { id: '8' }];
 
   constructor(
     public builderBlockSelectionService: BuilderBlockSelectionService,
@@ -29,7 +30,7 @@ export enum EmailDropItem {
 export type StructureType = 'Col-1' | 'Col-2';
 export type ContentBlocksType = 'button' | 'image';
 
-export const draggableItemsStructures: TDraggableData<EmailDropItem.Structure, StructureType>[] = [
+export const draggableItemsStructures: DemoTDraggableData<EmailDropItem.Structure, StructureType>[] = [
   {
     id: 'Col-1',
     type: EmailDropItem.Structure,
@@ -44,7 +45,7 @@ export const draggableItemsStructures: TDraggableData<EmailDropItem.Structure, S
   },
 ];
 
-export const draggableItemsBlocks: TDraggableData<EmailDropItem.Content, ContentBlocksType>[] = [
+export const draggableItemsBlocks: DemoTDraggableData<EmailDropItem.Content, ContentBlocksType>[] = [
   {
     id: 'button',
     type: EmailDropItem.Content,
@@ -52,3 +53,8 @@ export const draggableItemsBlocks: TDraggableData<EmailDropItem.Content, Content
     icon: 'border_clear',
   },
 ];
+
+export type DemoTDraggableData<T, F> = {
+  id: F;
+  tooltip?: string;
+} & TDraggableData<T>;
