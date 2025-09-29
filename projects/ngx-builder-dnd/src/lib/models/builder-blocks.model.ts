@@ -2,19 +2,18 @@ import { TreeItem } from './tree-state.model';
 
 const blockKey = '__builderBlockType__' as const;
 
-export type TBlockData<T, TType> = {
-  name: string | T;
+export type TBlockData<TType> = {
   type: TType;
   previewIcon?: string;
 };
 
-export type BlockData<T extends TBlockData<any, any>> = T & {
+export type BlockData<T extends TBlockData<any>> = T & {
   [blockKey]: true;
 };
 
-export type BlockTreeItem<T, F, Child extends BlockData<TBlockData<any, any>> = any> = TBlockData<T, F> & TreeItem<Child>;
+export type BlockTreeItem<F, Child extends BlockData<TBlockData<any>> = any> = BlockData<TBlockData<F>> & TreeItem<Child>;
 
-export function getBlockData<T extends TBlockData<any, any>>(item: T): Record<string, unknown> {
+export function getBlockData<T extends TBlockData<any>>(item: T): Record<string, unknown> {
   const copy = { ...item };
 
   Object.defineProperty(copy, blockKey, {
@@ -27,6 +26,6 @@ export function getBlockData<T extends TBlockData<any, any>>(item: T): Record<st
   return copy;
 }
 
-export function isBlockData<T = any, F = any>(data: unknown): data is BlockTreeItem<T, F> {
+export function isBlockData<T = any>(data: unknown): data is BlockTreeItem<T> {
   return data[blockKey] === true;
 }

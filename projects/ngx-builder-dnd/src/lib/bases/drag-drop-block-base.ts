@@ -12,7 +12,7 @@ import { PreviewComponent } from '../models/preview_component.model';
 export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> extends BaseDropBlock<T> {
   abstract containerRef: ViewContainerRef;
   abstract customDragHandleElement: HTMLElement;
-  abstract override allowedBlocks: Array<string | number>;
+  abstract override allowedBlocks: Array<string | number> | undefined;
   abstract useBrowserPreview: boolean;
   abstract customPreviewComponent?: Type<PreviewComponent<T>>;
 

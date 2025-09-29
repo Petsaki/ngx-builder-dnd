@@ -28,10 +28,10 @@ import { PreviewComponent } from '../../models/preview_component.model';
   styleUrls: ['./draggable-item.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DraggableItemComponent<TType, Id> implements OnChanges, OnDestroy {
-  @Input() draggableItem!: TDraggableData<TType, Id>;
-  @Input() customDraggableTemplate: TemplateRef<{ $implicit: TDraggableData<TType, Id> }>;
-  @Input() customPreviewComponent?: Type<PreviewComponent<TDraggableData<TType, Id>>>;
+export class DraggableItemComponent<TType> implements OnChanges, OnDestroy {
+  @Input() draggableItem!: TDraggableData<TType>;
+  @Input() customDraggableTemplate: TemplateRef<{ $implicit: TDraggableData<TType> }>;
+  @Input() customPreviewComponent?: Type<PreviewComponent<TDraggableData<TType>>>;
 
   private _useBrowserPreview = false;
 

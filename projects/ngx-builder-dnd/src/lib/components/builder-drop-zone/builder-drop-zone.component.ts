@@ -51,7 +51,7 @@ import { BuilderBlockTemplateContext, BuilderBlockTemplateDirective } from '../.
 export class BuilderDropZoneComponent<T extends TreeItem<any>> {
   @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
-  @Input() allowedBlocks: Array<string | number> = [];
+  @Input() allowedBlocks: Array<string | number> | undefined;
   @Input() contentTemplate!: TemplateRef<BuilderBlockTemplateContext<T>>;
   @Input() emptyTemplate: TemplateRef<any>;
 
