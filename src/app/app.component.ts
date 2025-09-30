@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TDraggableData } from '../../projects/ngx-builder-dnd/src/lib/models/draggable-item.model';
 import { BuilderBlockSelectionService } from '../../projects/ngx-builder-dnd/src/lib/services/builder-block-selection.service';
 import { BuilderService } from './services/builder.service';
+import { BlockTreeItem } from '../../projects/ngx-builder-dnd/src/lib/models/builder-blocks.model';
 
 @Component({
   selector: 'app-root',
@@ -13,7 +14,16 @@ export class AppComponent {
   structures = draggableItemsStructures;
   blocks = draggableItemsBlocks;
   allowedBlocks: EmailDropItem[] = [EmailDropItem.Structure];
-  demoList: any[] = [{ id: '1' }, { id: '2' }, { id: '3' }, { id: '4' }, { id: '5' }, { id: '6' }, { id: '7' }, { id: '8' }];
+  demoList: BlockTreeItem<any>[] = [
+    { id: '1', type: 'block' },
+    { id: '2', type: 'block' },
+    { id: '3', type: 'block' },
+    { id: '4', type: 'block' },
+    { id: '5', type: 'block' },
+    { id: '6', type: 'block' },
+    { id: '7', type: 'block' },
+    { id: '8', type: 'block' },
+  ];
 
   constructor(
     public builderBlockSelectionService: BuilderBlockSelectionService,
