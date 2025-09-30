@@ -1,0 +1,57 @@
+---
+sidebar_label: 'Example'
+sidebar_position: 3
+---
+
+# Example
+
+The **demo app** shows how to combine different features of **ngx-builder-dnd** to build a functional drag-and-drop editor.
+It runs directly on StackBlitz, so you can explore the code and interact with it live.
+
+## Live Demo
+
+You can try the demo directly below, or [open it on StackBlitz](https://stackblitz.com/edit/withastro-astro-expmkf?file=src%2Fpages%2Findex.astro) if the embed does not load in your browser.
+
+<iframe
+  title="ngx-builder-dnd demo"
+  width="100%"
+  height="500"
+  src='https://stackblitz.com/edit/withastro-astro-expmkf?file=src%2Fpages%2Findex.astro' />
+
+---
+
+## What the Demo Shows
+
+- **Two types of draggable items**
+  - **Structure items**: can be reordered and accept other blocks as children.
+  - **Content blocks**: can only be placed inside structure items.
+
+- **Nested drop zones**
+  - **Structures** — act as top-level containers that accept **sub-structures** only. In the demo each structure includes one or more hard-coded sub-structure slots (you can copy or delete them to change available slots).
+  - **Sub-structures** — live inside structures and are the zones that accept **blocks**. Sub-structures hold and arrange blocks; this separation lets structures manage layout while sub-structures handle block placement.
+
+- **Rich interactions**
+  - All blocks include **hover states**, **drop indicators**, and **action buttons** for a smoother editing experience.
+
+---
+
+## Preview
+
+Here’s a quick look at the demo in action (GIFs for fast preview):
+
+- Adding blocks inside builder
+![Adding blocks inside builder](/img/dragging_items_demo.gif)
+
+- Reordering nested blocks
+![Reordering nested blocks](/img/reorder_blocks_demo.gif)
+
+- Using the action buttons
+![Using the action buttons](/img/using_action_buttons.gif)
+
+---
+
+:::tip[Next Steps]
+
+Explore the demo source to adapt it for your project, or dive into the **[API Reference](./api.md)** to learn how to extend these patterns.
+
+:::
