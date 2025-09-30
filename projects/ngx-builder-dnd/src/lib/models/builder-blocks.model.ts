@@ -11,7 +11,7 @@ export type BlockData<T extends TBlockData<any>> = T & {
   [blockKey]: true;
 };
 
-export type BlockTreeItem<F, Child extends BlockData<TBlockData<any>> = any> = BlockData<TBlockData<F>> & TreeItem<Child>;
+export type BlockTreeItem<F, Child extends TBlockData<any> = any> = TBlockData<F> & TreeItem<Child>;
 
 export function getBlockData<T extends TBlockData<any>>(item: T): Record<string, unknown> {
   const copy = { ...item };
