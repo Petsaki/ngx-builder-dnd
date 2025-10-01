@@ -1,0 +1,50 @@
+---
+sidebar_position: 4
+---
+
+import ApiSelector from '@site/src/components/ApiSelector';
+
+# ngxBuilderBlockDropIndicator
+
+## Import
+```ts
+import { DndModule } from 'ngx-builder-dnd';
+```
+
+## Selector
+<ApiSelector value="[ngxBuilderBlockDropIndicator]"/>
+
+The `BuilderBlockDropIndicatorDirective` renders a **drop indicator** on elements associated with a draggable or droppable target.
+
+:::danger Required Directives
+`BuilderBlockDropIndicatorDirective` **must** be used on an element that has **one of the following directives**, otherwise it will throw an error:
+
+- [`BuilderDropZoneDirective`](./builder-drop-zone.mdx)
+- [`DropTargetBlockDirective`](./drop-target-block.mdx)
+- [`DraggableDropBlockDirective`](./draggable-drop-block.mdx)
+:::
+
+The directive observes the drag state and displays a visual guide indicating where a block can be dropped.
+
+---
+
+## Inputs
+
+| Input | Type | Default | Required | Description |
+|---|---|---|---|---|
+| `customContainer` | `ViewContainerRef` | — | no | Container where the drop indicator component will be rendered. Defaults to the directive’s `ViewContainerRef`. |
+| `customElementContainer` | `HTMLElement` | — | no | HTML element to host the drop indicator instead of the default container. |
+| `customDropIndicatorClass` | `string` | — | no | CSS class to apply to the drop indicator component. |
+
+
+## Example
+
+```html
+<!-- Using BuilderBlockDropIndicator with a DraggableDropBlockDirective -->
+<div
+  [ngxDraggableDropBlock]="myBlock"
+  ngxBuilderBlockDropIndicator
+>
+  Draggable block with drop indicator
+</div>
+```

@@ -1,0 +1,59 @@
+---
+sidebar_position: 6
+---
+
+import ApiSelector from '@site/src/components/ApiSelector';
+
+# BaseBlockActionsDirective
+
+:::tip **Advanced / for developers:**
+This is an **abstract directive** intended for creating custom block actions. Most users should use [`BuilderBlockActionDirective`](./builder-actions.mdx) instead.
+:::
+
+## Import
+```ts
+import { DndModule } from 'ngx-builder-dnd';
+```
+
+The `BaseBlockActionsDirective` provides core logic for managing hover interactions and double-click selection for blocks.
+It must be extended by a custom directive to implement `showComponent()` and `hideComponent()` methods.
+
+:::danger Required Directives
+`BaseBlockActionsDirective` **must** be used on an element that has **one of the following directives**, otherwise it will throw an error:
+
+- [`BuilderDropZoneDirective`](./builder-drop-zone.mdx)
+- [`DropTargetBlockDirective`](./drop-target-block.mdx)
+- [`DraggableDropBlockDirective`](./draggable-drop-block.mdx)
+:::
+
+---
+
+## Inputs
+
+| Input | Type | Default | Required | Description |
+|---|---|---|---|---|
+| `disabledDbClick` | `boolean` | `false` | no | If `true`, disables the double-click listener that selects the block. Accepts boolean or string (`"false"` / `"true"`). |
+
+
+## Example
+
+```ts
+import { Directive } from '@angular/core';
+import { BaseBlockActionsDirective } from 'ngx-builder-dnd';
+
+@Directive({
+  selector: '[customBlockAction]',
+})
+export class CustomBlockActionDirective extends BaseBlockActionsDirective {
+  protected showComponent(): void {
+    console.log('Show custom action UI');
+  }
+
+  protected hideComponent(): void {
+    console.log('Hide custom action UI');
+  }
+}
+```
+:::tip Note
+For a real-world implementation, see [`BuilderBlockActionDirective`](./builder-actions.mdx), which extends this base directive with full UI and interaction logic.
+:::

@@ -1,0 +1,45 @@
+---
+sidebar_position: 2
+---
+
+import ApiSelector from '@site/src/components/ApiSelector';
+
+# ngxDropTargetBlock
+
+## Import
+```ts
+import { DndModule } from 'ngx-builder-dnd';
+```
+
+## Selector
+<ApiSelector value="[ngxDropTargetBlock]"/>
+
+The DropTargetBlockDirective makes an element a block target, allowing draggable blocks to be dropped onto it.
+Multiple instances can be used on the same page, enabling several independent drop targets.
+
+This directive extends **[DropTargetBase](./../../category/api)** for core drag-and-drop behavior.
+
+---
+
+## Type Parameters
+
+`T extends BlockTreeItem<any>` — Defines the type of block that the target accepts.
+
+---
+
+## Inputs
+
+| Input | Type | Default | Required | Description |
+|---|---|---|---|---|
+| `block`               | `T`                                      | —    | **yes** | The block instance associated with this target. The directive manages drop interactions for this block. |
+| `allowedBlocks`      | `Array<string \| number>`                   | —       | no | Defines which block types are allowed to be dropped on this target. |
+
+
+
+## Example
+
+```html
+<div [ngxDropTargetBlock]="myBlock" [allowedBlocks]="['text', 'image']">
+  Drop content blocks here
+</div>
+```
