@@ -31,9 +31,9 @@ import { PreviewComponent } from '../../models/preview_component.model';
   styleUrls: ['./draggable-items.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DraggableItemsComponent<TType, Id> {
-  @Input() draggableItemList: TDraggableData<TType, Id>[];
-  @Input() customPreviewComponent?: Type<PreviewComponent<TDraggableData<TType, Id>>>;
+export class DraggableItemsComponent<TType> {
+  @Input() draggableItemList: TDraggableData<TType>[];
+  @Input() customPreviewComponent?: Type<PreviewComponent<TDraggableData<TType>>>;
 
   private _useBrowserPreview = false;
 
@@ -46,11 +46,11 @@ export class DraggableItemsComponent<TType, Id> {
     this._useBrowserPreview = '' + value !== 'false';
   }
 
-  @ContentChild('dragItem', { static: false }) customDraggableTemplate?: TemplateRef<TDraggableData<TType, Id>>;
-  @ContentChild(DraggableTemplateDirective, { read: TemplateRef }) DraggableItemRefTemplate?: TemplateRef<{ $implicit: TDraggableData<TType, Id> }>;
+  @ContentChild('dragItem', { static: false }) customDraggableTemplate?: TemplateRef<TDraggableData<TType>>;
+  @ContentChild(DraggableTemplateDirective, { read: TemplateRef }) DraggableItemRefTemplate?: TemplateRef<{ $implicit: TDraggableData<TType> }>;
 
-  draggableItemTrackBy(index: number, item: TDraggableData<TType, Id>): Id {
-    return item.id;
+  draggableItemTrackBy(index: number, item: TDraggableData<TType>): number {
+    return index;
   }
 
   constructor() {}

@@ -9,7 +9,7 @@ import { PreviewComponent } from '../models/preview_component.model';
 })
 export class DraggableDropBlockDirective<T extends BlockTreeItem<any, any>> extends DragDropBlockBase<T> implements OnInit, AfterViewInit, OnDestroy {
   @Input('ngxDraggableDropBlock') block!: T;
-  @Input() allowedBlocks!: Array<string | number>;
+  @Input() allowedBlocks!: Array<string | number> | undefined;
   @Input() customDragHandleElement: HTMLElement;
   @Input() customPreviewComponent?: Type<PreviewComponent<T>>;
 

@@ -20,7 +20,7 @@ import { ClickOutsideDirective } from './click-outside.directive';
 export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOutsideDirective implements OnInit, AfterViewInit {
   @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
-  @Input() allowedBlocks!: Array<string | number>;
+  @Input() allowedBlocks: Array<string | number> | undefined;
   @Input() dropIndicatorHostRef: HTMLElement;
   @Input() operations: DropOperations = {
     'reorder-after': 'available',
@@ -56,10 +56,6 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOuts
   ngOnInit(): void {
     if (!this.list) {
       throw new Error(`[ngxBuilderDropZone] Missing required Input: 'list'`);
-    }
-
-    if (!this.createItem) {
-      throw new Error(`[ngxBuilderDropZone] Missing required Input: 'createItem'`);
     }
 
     this.builderBlocksSandbox.setList(this.list);
@@ -145,6 +141,10 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOuts
 
     // Dropped a new item from the settings bar
     if (isDraggableData(source.data)) {
+      if (!this.createItem) {
+        throw new Error(`[ngxBuilderDropZone] Missing required Input: 'createItem'`);
+      }
+
       const newBlock = this.createItem(source);
 
       const target = location.current.dropTargets[0];
@@ -194,14 +194,16 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOuts
   }
 
   private canDrop(data: Record<string, unknown>): boolean {
+    if (!this.allowedBlocks) return true;
+
     let isAllowedItem = false;
 
     if (isDraggableData(data)) {
-      isAllowedItem = this.allowedBlocks.length ? this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type) : true;
+      isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
     }
 
     if (isBlockData(data)) {
-      isAllowedItem = this.allowedBlocks.length ? this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type) : true;
+      isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
     }
 
     return isAllowedItem;

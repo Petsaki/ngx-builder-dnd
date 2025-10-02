@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TDraggableData } from '../../projects/ngx-builder-dnd/src/lib/models/draggable-item.model';
 import { BuilderBlockSelectionService } from '../../projects/ngx-builder-dnd/src/lib/services/builder-block-selection.service';
 import { BuilderService } from './services/builder.service';
+import { BlockTreeItem } from '../../projects/ngx-builder-dnd/src/lib/models/builder-blocks.model';
 
 @Component({
   selector: 'app-root',
@@ -13,6 +14,16 @@ export class AppComponent {
   structures = draggableItemsStructures;
   blocks = draggableItemsBlocks;
   allowedBlocks: EmailDropItem[] = [EmailDropItem.Structure];
+  demoList: BlockTreeItem<any>[] = [
+    { id: '1', type: 'block' },
+    { id: '2', type: 'block' },
+    { id: '3', type: 'block' },
+    { id: '4', type: 'block' },
+    { id: '5', type: 'block' },
+    { id: '6', type: 'block' },
+    { id: '7', type: 'block' },
+    { id: '8', type: 'block' },
+  ];
 
   constructor(
     public builderBlockSelectionService: BuilderBlockSelectionService,
@@ -29,7 +40,7 @@ export enum EmailDropItem {
 export type StructureType = 'Col-1' | 'Col-2';
 export type ContentBlocksType = 'button' | 'image';
 
-export const draggableItemsStructures: TDraggableData<EmailDropItem.Structure, StructureType>[] = [
+export const draggableItemsStructures: DemoTDraggableData<EmailDropItem.Structure, StructureType>[] = [
   {
     id: 'Col-1',
     type: EmailDropItem.Structure,
@@ -44,7 +55,7 @@ export const draggableItemsStructures: TDraggableData<EmailDropItem.Structure, S
   },
 ];
 
-export const draggableItemsBlocks: TDraggableData<EmailDropItem.Content, ContentBlocksType>[] = [
+export const draggableItemsBlocks: DemoTDraggableData<EmailDropItem.Content, ContentBlocksType>[] = [
   {
     id: 'button',
     type: EmailDropItem.Content,
@@ -52,3 +63,8 @@ export const draggableItemsBlocks: TDraggableData<EmailDropItem.Content, Content
     icon: 'border_clear',
   },
 ];
+
+export type DemoTDraggableData<T, F> = {
+  id: F;
+  tooltip?: string;
+} & TDraggableData<T>;

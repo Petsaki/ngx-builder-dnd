@@ -10,7 +10,7 @@ import { DropOperations } from '../models/drop-operations.model';
 export abstract class BaseDropBlock<T extends BlockTreeItem<any, any>> {
   abstract element: HTMLElement;
   abstract block: T;
-  abstract allowedBlocks: Array<string | number>;
+  abstract allowedBlocks: Array<string | number> | undefined;
 
   private readonly blockClass = 'lp-builder-drop-zone--block';
 
@@ -48,13 +48,15 @@ export abstract class BaseDropBlock<T extends BlockTreeItem<any, any>> {
   protected abstract shouldHandleDrag(): boolean;
 
   protected canDrop(data: Record<string, unknown>): boolean {
+    if (!this.allowedBlocks) return true;
+
     let isAllowedItem = false;
 
-    if (isDraggableData<TDraggableData<any, any>>(data)) {
+    if (isDraggableData<TDraggableData<any>>(data)) {
       isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
     }
 
-    if (isBlockData<any, any>(data)) {
+    if (isBlockData<any>(data)) {
       isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
     }
 

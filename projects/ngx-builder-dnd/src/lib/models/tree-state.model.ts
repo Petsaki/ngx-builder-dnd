@@ -2,7 +2,7 @@ import type { Instruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-
 
 export interface TreeItem<T = any> {
   id: string;
-  children: TreeItem<T>[];
+  children?: TreeItem<T>[];
 }
 
 export type TreeState = {

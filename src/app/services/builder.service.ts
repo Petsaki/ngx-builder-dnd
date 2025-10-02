@@ -4,7 +4,7 @@ import { BuilderBlockSelectionService } from '../../../projects/ngx-builder-dnd/
 import { take } from 'rxjs';
 import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
 import { isDraggableData, TDraggableData } from '../../../projects/ngx-builder-dnd/src/lib/models/draggable-item.model';
-import { EmailDropItem } from '../app.component';
+import { DemoTDraggableData, EmailDropItem } from '../app.component';
 import { structureConfigMap } from '../models/structure.model';
 
 @Injectable()
@@ -16,7 +16,7 @@ export class BuilderService {
   constructor(private _builderBlockSelectionService: BuilderBlockSelectionService) {}
 
   createBlocks = (source: ElementDragPayload): any => {
-    if (isDraggableData<TDraggableData<EmailDropItem, any>>(source.data)) {
+    if (this.isDemoTDraggableData<DemoTDraggableData<EmailDropItem, any>>(source.data)) {
       switch (source.data.type) {
         case EmailDropItem.Structure:
           const structureId = this.blockId;
@@ -62,6 +62,10 @@ export class BuilderService {
       }
     }
   };
+
+  isDemoTDraggableData<T extends DemoTDraggableData<any, any> = DemoTDraggableData<any, any>>(data: Record<string | symbol, unknown>): data is T {
+    return data?.['id'] !== undefined && !!isDraggableData<TDraggableData<EmailDropItem>>(data);
+  }
 
   removeBlock(id: any): void {
     const newList = remove(this.list, id);
