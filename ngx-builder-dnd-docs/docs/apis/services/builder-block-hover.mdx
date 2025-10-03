@@ -1,0 +1,41 @@
+---
+sidebar_position: 2
+---
+
+# BuilderBlockHoverService
+
+
+The `BuilderBlockHoverService` keeps track of the hover state for all builder blocks in the tree.
+It exposes an observable to reactively track the currently hovered block element.
+
+
+:::tip
+The service automatically adds a `data-builder-block-hover` attribute to elements managed by the `BuilderBlockHoverDirective`.
+The `BuilderDropZoneDirective` use this attribute to find the hovered block:
+
+```ts
+// BuilderDropZoneDirective
+private findBuilderBlock(target: HTMLElement): HTMLElement | null {
+  return target.closest(`[${this.hoverService.BUILDER_BLOCK_ATTR}]`);
+}
+```
+:::
+
+---
+
+## Properties
+
+| Property             | Type                                   | Description                                                  |
+| -------------------- | -------------------------------------- | ------------------------------------------------------------ |
+| `BUILDER_BLOCK_ATTR` | `string`                               | The attribute used to mark hoverable builder block elements. |
+| `_hoveredBlock$`     | `BehaviorSubject<HTMLElement \| null>` | Internal subject holding the currently hovered element.      |
+
+
+---
+
+## Methods
+
+| Method            | Parameters                     | Returns                           | Description                                              |
+| ----------------- | ------------------------------ | --------------------------------- | -------------------------------------------------------- |
+| `setHoveredBlock` | `blockEl: HTMLElement \| null` | `void`                            | Sets the currently hovered block.                        |
+| `hovered$`        | —                              | `Observable<HTMLElement \| null>` | Observable emitting the currently hovered block element. |

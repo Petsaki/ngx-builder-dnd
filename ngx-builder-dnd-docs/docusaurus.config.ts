@@ -87,6 +87,14 @@ const config: Config = {
               label: 'Tutorial',
               to: '/docs/intro',
             },
+            {
+              label: 'Examples',
+              to: '/docs/examples',
+            },
+            {
+              label: 'API',
+              to: '/docs/category/api',
+            },
           ],
         },
         {
@@ -116,7 +124,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} ngx-builder-dnd, Inc. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Petsaki, Inc. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
