@@ -1,0 +1,57 @@
+---
+sidebar_position: 2
+---
+
+# DropTargetBase
+
+:::tip Note
+Before using or extending `DropTargetBase`, it’s highly recommended to read the documentation of [Pragmatic Drag and Drop](https://atlaskit.atlassian.com/packages/pragmatic-drag-and-drop) so you understand the underlying behavior and concepts.
+:::
+
+`DropTargetBase` is an abstract class that extends [`BaseDropBlock`](./base-drop-block.mdx) and provides a foundation for drop-target functionality in builder blocks. This is the class that drop-target directives extend internally.
+
+## Class Signature
+
+```ts
+export abstract class DropTargetBase<T extends BlockTreeItem<any, any>> extends BaseDropBlock<T> {
+  abstract override allowedBlocks: Array<string | number> | undefined;
+
+  protected override getDropEdges(): Edge[];
+  protected override getDropOperations(): DropOperations;
+  protected combineDragDrop(): ReturnType<typeof combine>;
+  protected shouldHandleDrag(): boolean;
+}
+```
+
+---
+
+## Observables
+
+| Property       | Type                          | Description                                       |
+| -------------- | ----------------------------- | ------------------------------------------------- |
+| `dropTarget$`  | `Observable<DragState>`       | Emits the current drag state of the drop target.  |
+| `isDragging$`  | `Observable<boolean>`         | Emits whether an item is currently being dragged. |
+| `closestEdge$` | `Observable<Edge \| null>`    | Emits the closest edge during a drag-over event. |
+
+---
+
+## Overridden Methods
+
+| Method                | Description                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------------------- |
+| `getDropEdges()`      | Returns the allowed edges for dropping. If the block has no children, returns `['top']`.           |
+| `getDropOperations()` | Returns drop operations. If the block has no children, `combine` is marked as available.           |
+| `combineDragDrop()`   | Initializes the drop target and combines it with Pragmatic DnD’s `combine`.                        |
+| `shouldHandleDrag()`  | Returns whether this block should handle dragging. Only handles drag if the block has no children. |
+
+---
+
+## Example
+
+```ts
+class MyDropTarget extends DropTargetBase<BlockTreeItem<any>> {
+  override allowedBlocks = ['text', 'image'];
+
+  // The rest of the base behavior is inherited automatically
+}
+```

@@ -1,0 +1,55 @@
+---
+sidebar_position: 3
+---
+
+# DragDropBlockBase
+
+:::tip Note
+Before using or extending `DragDropBlockBase`, we strongly recommend reading the [Pragmatic Drag and Drop documentation](https://atlaskit.atlassian.com/packages/pragmatic-drag-and-drop) to understand the concepts of draggable and droppable elements. This base class wraps Pragmatic DnD logic to make elements both draggable and droppable.
+:::
+
+## Class Signature
+
+```ts
+export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> extends BaseDropBlock<T> {
+  abstract containerRef: ViewContainerRef;
+  abstract customDragHandleElement: HTMLElement;
+  abstract override allowedBlocks: Array<string | number> | undefined;
+  abstract useBrowserPreview: boolean;
+  abstract customPreviewComponent?: Type<PreviewComponent<T>>;
+}
+```
+
+---
+
+## Observable Properties
+
+| Property       | Type                       | Description                                                  |
+| -------------- | -------------------------- | ------------------------------------------------------------ |
+| `dropTarget$`  | `Observable<DragState>`    | Emits the current drag state for the drop target.            |
+| `isDragging$`  | `Observable<boolean>`      | Emits `true` when the block is being dragged.                |
+| `closestEdge$` | `Observable<Edge \| null>` | Emits the closest edge during dragging, or `null` otherwise. |
+
+---
+
+## Example
+
+```ts
+import { DragDropBlockBase } from 'ngx-builder-dnd';
+import { BlockTreeItem } from '../models/builder-blocks.model';
+
+class MyDragDropBlock extends DragDropBlockBase<BlockTreeItem<any>> {
+  containerRef = myViewContainerRef;
+  customDragHandleElement = myDragHandleEl;
+  allowedBlocks = ['text', 'image'];
+  useBrowserPreview = false;
+
+  combineDragDrop(): any {
+    return super.combineDragDrop(this.customDragHandleElement);
+  }
+}
+```
+
+:::tip Note
+This example shows a minimal subclass. You can override any of the abstract properties and methods to customize the drag and drop behavior, or provide a custom preview component using `customPreviewComponent`.
+:::

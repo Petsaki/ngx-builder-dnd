@@ -1,0 +1,80 @@
+---
+sidebar_position: 1
+---
+
+# BaseDropBlock
+
+:::tip Note
+This is an abstract class that wraps **Pragmatic Drag and Drop** functionality.
+It is highly recommended to read the [Pragmatic Drag and Drop documentation](https://atlaskit.atlassian.com/packages/pragmatic-drag-and-drop) first so you understand the observables, edges, and instructions referenced in this library.
+:::
+
+The `BaseDropBlock` class is the foundation for `DraggableDropBlockDirective` and `DropTargetBlockDirective`.
+It implements the common drag and drop logic for blocks inside the builder, including edge detection, drop state management, and allowed blocks filtering.
+
+---
+
+## Class Signature
+
+```ts
+export abstract class BaseDropBlock<T extends BlockTreeItem<any, any>> {
+  abstract element: HTMLElement;
+  abstract block: T;
+  abstract allowedBlocks: Array<string | number> | undefined;
+}
+```
+
+---
+
+## Observables
+
+| Observable     | Type                       | Description                                                            |
+| -------------- | -------------------------- | ---------------------------------------------------------------------- |
+| `dropTarget$`  | `Observable<DragState>`    | Emits the current drop state of the element: `'idle'                   |
+| `isDragging$`  | `Observable<boolean>`      | Emits whether a drag operation is currently active on this block.      |
+| `closestEdge$` | `Observable<Edge \| null>` | Emits the closest edge where the draggable is hovering over the block. |
+
+---
+
+## Protected Methods
+
+| Method                | Signature / Return Type                      | Description                                                                                       |
+| --------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `init()`              | `void`                                       | Adds the default block CSS class to the element.                                                  |
+| `getDropEdges()`      | `Edge[]`                                     | Returns the allowed edges for dropping (default: `['top', 'bottom']`).                            |
+| `getDropOperations()` | `DropOperations`                             | Returns the default operations available on drop (default: `reorder-before` and `reorder-after`). |
+| `shouldHandleDrag()`  | `abstract boolean`                           | Must be implemented to determine if the current block should handle drag events.                  |
+| `canDrop(data)`       | `(data: Record<string, unknown>) => boolean` | Determines if the given draggable/block data can be dropped on this block.                        |
+| `setupDropTarget()`   | `ReturnType<typeof dropTargetForElements>`   | Configures the drop target with Pragmatic DnD and attaches event callbacks.                       |
+| `combineDragDrop()`   | `abstract ReturnType<typeof combine>`        | Must be implemented to combine drag and drop observables for the directive.                       |
+
+---
+
+## Type Parameters
+
+| Parameter | Default                   | Description                                                 |
+| --------- | ------------------------- | ----------------------------------------------------------- |
+| `T`       | `BlockTreeItem<any, any>` | The type of the block tree item managed by this drop block. |
+
+---
+
+## Example
+
+```ts
+import { BaseDropBlock } from 'ngx-builder-dnd';
+import { BlockTreeItem } from '../models/builder-blocks.model';
+
+class MyCustomDropBlock extends BaseDropBlock<BlockTreeItem<any, any>> {
+  element: HTMLElement;
+  block: BlockTreeItem<any, any>;
+  allowedBlocks = ['text', 'image'];
+
+  protected shouldHandleDrag(): boolean {
+    return true;
+  }
+
+  protected combineDragDrop() {
+    // Implement the combine logic with observables
+  }
+}
+```
