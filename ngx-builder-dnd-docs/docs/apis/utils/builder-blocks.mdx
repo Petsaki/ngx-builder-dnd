@@ -1,0 +1,105 @@
+---
+sidebar_position: 1
+---
+
+# Tree Utilities
+
+These are core utility functions for working with the tree structure.
+They make it easier to manipulate [`TreeItem`](../models/tree-state.mdx) objects (e.g., inserting, removing, or finding nodes).
+
+All utilities are exported from the `utils` folder and can be imported directly:
+
+```ts
+import { remove, insertBefore, insertAfter, insertChild, find, getPathToItem, hasChildren, parentDropZone } from 'ngx-builder-dnd/utils';
+```
+
+## `parentDropZone`
+
+```ts
+export const parentDropZone = '__root__';
+```
+
+The **special identifier** used by the dropzone directive to represent the root container.
+When passed as `targetId`, functions such as [`insertAfter`](#test) will treat the root as the drop target.
+
+---
+
+## `remove`
+
+```ts
+export const remove = (data: TreeItem[], id: string): TreeItem[] => { ... };
+```
+
+Removes a node (and its children) from a list of [`TreeItem`](../models/tree-state.mdx).
+It recursively searches through the tree and filters out the matching `id`.
+
+---
+
+## `insertBefore`
+
+```ts
+export const insertBefore = (data: TreeItem[], targetId: string, newItem: TreeItem): TreeItem[] => { ... };
+```
+
+Inserts a new [`TreeItem`](../models/tree-state.mdx) **before** the item with the given `targetId`.
+If the target is nested, the function updates the correct subtree.
+
+---
+
+## `insertAfter`
+
+```ts
+export const insertAfter = (data: TreeItem[], targetId: string, newItem: TreeItem): TreeItem[] => { ... };
+```
+
+Inserts a new [`TreeItem`](../models/tree-state.mdx) after the item with the given `targetId`.
+- If `targetId === parentDropZone`, the new item is appended at the root level.
+
+---
+
+## `insertChild`
+
+```ts
+export const insertChild = (data: TreeItem[], targetId: string, newItem: TreeItem): TreeItem[] => { ... };
+```
+
+Inserts a new [`TreeItem`](../models/tree-state.mdx) as a **child** of the item with the given `targetId`.
+
+- If the parent item has children, the new child is prepended.
+- If the parent has no children, the child array is initialized.
+- Automatically marks the parent as `isOpen: true`.
+
+---
+
+## `find`
+
+```ts
+export const find = (data: TreeItem[], itemId: string): TreeItem | undefined => { ... };
+```
+
+Finds a [`TreeItem`](../models/tree-state.mdx) by `itemId`.
+Searches the entire tree recursively. Returns `undefined` if the item is not found.
+
+---
+
+## `getPathToItem`
+
+```ts
+export const getPathToItem = (params: { current: TreeItem[]; targetId: string; parentIds?: string[] }): string[] | undefined => { ... };
+```
+
+Returns the path of parent IDs leading to the target [`TreeItem`](../models/tree-state.mdx).
+- If found, it returns an array of IDs from root → parent chain.
+- If not found, returns `undefined`.
+
+---
+
+## `hasChildren`
+
+```ts
+export const hasChildren = (item: TreeItem): boolean => { ... };
+```
+
+Utility check to determine if a [`TreeItem`](../models/tree-state.mdx) has a non-empty `children` array.
+
+---
