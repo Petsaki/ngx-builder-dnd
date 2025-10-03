@@ -45,7 +45,7 @@ Additionally, it requires [`BuilderBlockHoverDirective`](./builder-hover.mdx) to
 | `restrictDragToHandle`   | `boolean`                                                   | `false`          | no       | If `true`, dragging is restricted to the drag handle element.                |
 | `showDragHandle`         | `boolean`                                                   | `true`           | no       | Controls whether the drag handle is shown.                                   |
 | `showSettingsButton`     | `boolean`                                                   | `true`           | no       | Controls whether the settings button is shown.                               |
-| `actionButtons`          | [`BlockAction<TActionId>[]`](#types)                        | [`defaultActions`](#types) | no       | Array of block action definitions to render.                                 |
+| `actionButtons`          | [`BlockAction<TActionId>[]`](#types)                        | [`defaultActions`](#defaultactions) | no       | Array of block action definitions to render.                                 |
 | `dragButtonTemplate`     | `TemplateRef<any>`                                          | —                | no       | Template for the drag handle button.                                |
 | `settingsButtonTemplate` | `TemplateRef<any>`                                          | —                | no       | Template for the settings button.                                   |
 | `actionButtonTemplate`   | <code>TemplateRef&lt;<br/>BuilderBlockActionTemplateContext&lt;<br/>TActionId&gt;<br/>&gt;</code> | —                | no       | Template for each action button.                                    |
@@ -74,7 +74,7 @@ Additionally, it requires [`BuilderBlockHoverDirective`](./builder-hover.mdx) to
 For advanced use cases, you can provide custom `actionButtons` or templates (`dragButtonTemplate`, `settingsButtonTemplate`, `actionButtonTemplate`) to fully control the block actions UI.
 :::
 
-## Types {#types}
+## Types
 
 The `ngxBuilderBlockActions` directive uses the following types for defining actions:
 
@@ -88,6 +88,8 @@ export interface BlockAction<TActionId> {
 
 export type DefaultActionType = 'edit' | 'clone' | 'delete';
 ```
+
+### defaultActions
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

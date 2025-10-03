@@ -99,6 +99,6 @@ export class AppComponent {
 
 :::tip[Next Steps]
 
-Explore the **[Example](./examples.md)** for more advanced use cases, or check the **[API Reference](./category/api)** to dive deeper!
+Explore the **[Example](./examples.mdx)** for more advanced use cases, or check the **[API Reference](./category/api)** to dive deeper!
 
 :::
