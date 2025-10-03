@@ -1,0 +1,83 @@
+---
+sidebar_position: 3
+---
+
+# Block Data
+
+The Block Data model defines the types used to represent **blocks inside the builder tree**.
+It is conceptually similar to [`Draggable item`](./draggable-item.mdx/), but instead of external draggable items, it represents **structured blocks that can exist inside a tree** and may have children.
+
+---
+
+## `TBlockData<TType>`
+```ts
+export type TBlockData<TType> = {
+  type: TType;
+  previewIcon?: string;
+};
+```
+
+Represents the **base definition of a block**:
+
+- **`type`** — The item is not being dragged.
+
+- **`previewIcon`** — Optional string that points to an icon used for previewing the block in a palette.
+
+:::tip Extending `TBlockData<TType>`
+You can add your own fields for richer block metadata:
+
+```ts
+// Extend base draggable data with extra fields
+export type ExtendedBlock = TBlockData<'chart'> & {
+  title: string;
+  color?: string;
+};
+```
+:::
+
+---
+
+## `BlockData<T>`
+```ts
+export type BlockData<T extends TBlockData<any>> = T & { [blockKey]: true };
+```
+
+Marks a block as a **valid builder block**.
+The `blockKey` is added internally via `getBlockData` and checked by `isBlockData`.
+
+---
+
+## `BlockTreeItem<F, Child>`
+```ts
+export type BlockTreeItem<F, Child extends TBlockData<any> = any> =
+  TBlockData<F> & TreeItem<Child>;
+```
+
+A typed **tree node** that combines block data with a [`TreeItem`](./tree-state#treeitemt).
+This allows blocks to form hierarchical structures inside the builder.
+
+---
+
+## Helper Functions
+
+### `getBlockData`
+```ts
+export function getBlockData<T extends TBlockData<any>>(item: T): Record<string, unknown>;
+```
+Marks a given item as a **block data object**.
+
+---
+
+### `isBlockData`
+
+```ts
+export function isBlockData<T = any>(data: unknown): data is BlockTreeItem<T>;
+```
+
+Runtime type guard to check if an object is a block data item.
+
+---
+
+## Related
+{/* - Used in [`BuilderBlockActionsDirective`](../directives/builder-actions.mdx) via `BlockData`
+- Used in [`BuilderBlockTemplateDirective`](../directives/templates/index.md#ngxdraggabletemplate) via `BlockTreeItem` */}
