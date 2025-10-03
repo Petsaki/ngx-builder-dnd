@@ -1,0 +1,103 @@
+---
+sidebar_position: 1
+---
+
+import ApiSelector from '@site/src/components/ApiSelector';
+
+# BuilderDropZoneComponent
+
+The `BuilderDropZoneComponent` provides a **droppable container** for managing a list of builder blocks.
+It integrates with the drag-and-drop system and the `BuilderBlocksSandbox` service, and allows you to render custom templates for blocks and empty states.
+
+---
+
+## Import
+
+```ts
+import { BuilderDropZoneComponent } from 'your-lib-path';
+```
+
+---
+
+## Selector
+
+<ApiSelector value="<ngx-builder-drop-zone></ngx-builder-drop-zone>" />
+
+---
+
+## Type Parameters
+
+`T extends BlockTreeItem<any>` — Defines the type of block that the target accepts.
+
+---
+
+## Inputs
+
+| Input             | Type                                          | Default | Description                                                                  |
+| ----------------- | --------------------------------------------- | ------- | ---------------------------------------------------------------------------- |
+| `list`            | `T[]`                                         | `[]`    | The list of blocks to render inside the drop zone.                           |
+| `createItem`      | `(source: ElementDragPayload) => T`           | —       | Factory function that creates a new block (`TreeItem`) from a drag payload.  |
+| `allowedBlocks`   | `Array<string \| number> \| undefined`        | —       | Restricts which block types can be dropped.                                  |
+| `contentTemplate` | `TemplateRef<BuilderBlockTemplateContext<T>>` | —       | Required template used to render blocks. Must use `ngxBuilderBlockTemplate`. |
+| `emptyTemplate`   | `TemplateRef<any>`                            | —       | Optional template to render when no blocks exist.                            |
+
+---
+
+## Examples
+
+### Minimal Example
+
+```html
+<ngx-builder-drop-zone
+  [list]="blocks"
+  [createItem]="createBlock"
+  [contentTemplate]="blockTemplate">
+
+  <ng-template [ngxBuilderBlockTemplate]="blocks" let-blocks>
+    <div *ngFor="let block of blocks">{{ block.id }}</div>
+  </ng-template>
+</ngx-builder-drop-zone>
+```
+
+---
+
+### Example with Empty State
+
+```html
+<ngx-builder-drop-zone
+  [list]="blocks"
+  [createItem]="createBlock"
+  [contentTemplate]="blockTemplate"
+  [emptyTemplate]="emptyStateTemplate">
+
+  <ng-template [ngxBuilderBlockTemplate]="blocks" let-blocks>
+    <div *ngFor="let block of blocks">{{ block.id }}</div>
+  </ng-template>
+
+  <ng-template #emptyStateTemplate>
+    <div>No blocks available.</div>
+  </ng-template>
+</ngx-builder-drop-zone>
+```
+
+---
+
+
+### Example with Custom Block Template
+
+```html
+<ngx-builder-drop-zone
+  [list]="blocks"
+  [createItem]="createBlock"
+  [contentTemplate]="blockTemplate">
+
+  <ng-template [ngxBuilderBlockTemplate]="blocks" let-blocks>
+    <div *ngFor="let block of blocks" class="custom-block">
+      <span class="icon">{{ block.previewIcon }}</span>
+      <strong>{{ block.name }}</strong>
+    </div>
+  </ng-template>
+</ngx-builder-drop-zone>
+```
+
+---
