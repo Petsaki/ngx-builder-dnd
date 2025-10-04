@@ -1,0 +1,74 @@
+---
+sidebar_position: 2
+---
+
+# DraggableItemComponent
+
+:::note
+Before using this component, make sure you are familiar with the concepts of
+[Pragmatic Drag and Drop](https://atlassian.design/components/pragmatic-drag-and-drop/).
+This component builds directly on top of **`draggable`** and **`dropTargetForElements`** from Atlassian’s library.
+:::
+
+## Overview
+
+The `DraggableItemComponent` represents an item that can be **dragged and dropped** into a `DropZone`.
+It is the core building block for enabling drag-and-drop interactions inside the builder.
+
+This component supports:
+- Default or custom **rendering template**
+- Default or custom **drag preview**
+- Configurable **dragging behavior** (browser preview vs custom preview)
+
+---
+
+## Type Parameters
+
+`TType` — Defines the type of draggable item that the target accepts.
+
+---
+
+## Inputs
+
+| Input                   | Type                                                         | Default  | Required | Description |
+|--------------------------|--------------------------------------------------------------|----------|----------|-------------|
+| `draggableItem`          | `TDraggableData<TType>`                                     | —        | **Yes**   | The draggable item’s data. Usually includes `type` (identifier) and `icon` (visual representation). |
+| `customDraggableTemplate`| `TemplateRef<{ $implicit: TDraggableData<TType> }>`          | —        | No    | Custom template for rendering the item. Falls back to the default template if not provided. |
+| `customPreviewComponent` | <code>Type&lt;<br/>PreviewComponent&lt;<br/>TDraggableData&gt;TType>>></code>              | —        | No    | A custom Angular component for rendering the drag preview. Defaults to `DragItemPreviewComponent`. |
+| `useBrowserPreview`      | `boolean \| string`                                         | `false`  | No    | When `true`, uses the browser’s native drag preview. When `false`, uses default or custom preview. Accepts both `boolean` and `string`. |
+---
+
+## Examples
+
+### Default Draggable Item
+
+```html
+<ngx-draggable-item
+  [draggableItem]="{ type: 'button', icon: '🔘' }">
+</ngx-draggable-item>
+```
+
+- Renders the item with the **default template** (icon inside a span).
+- Uses the default preview component (`DragItemPreviewComponent`) when dragging.
+
+---
+
+### Custom Preview Component
+
+```html
+<ngx-draggable-item
+  [draggableItem]="{ type: 'image', icon: '🖼️' }"
+  [customPreviewComponent]="MyCustomPreviewComponent"
+  [useBrowserPreview]="false">
+</ngx-draggable-item>
+```
+
+- Renders with the **default template**, but shows `MyCustomPreviewComponent` while dragging.
+- You can pass data into your preview component via the `data` input.
+
+---
+
+## See Also
+
+- [`Drop Zone`](./) - Component that defines where draggable items can be dropped.
+- [`Drag Item Preview`](./) - Default component used to render drag previews.

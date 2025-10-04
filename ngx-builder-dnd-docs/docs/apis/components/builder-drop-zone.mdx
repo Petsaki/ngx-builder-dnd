@@ -36,7 +36,7 @@ import { BuilderDropZoneComponent } from 'your-lib-path';
 | Input             | Type                                          | Default | Description                                                                  |
 | ----------------- | --------------------------------------------- | ------- | ---------------------------------------------------------------------------- |
 | `list`            | `T[]`                                         | `[]`    | The list of blocks to render inside the drop zone.                           |
-| `createItem`      | `(source: ElementDragPayload) => T`           | —       | Factory function that creates a new block (`TreeItem`) from a drag payload.  |
+| `createItem`      | `(source: ElementDragPayload) => T`           | —       | Factory function that creates a new block (`BlockTreeItem`) from a drag payload.  |
 | `allowedBlocks`   | `Array<string \| number> \| undefined`        | —       | Restricts which block types can be dropped.                                  |
 | `contentTemplate` | `TemplateRef<BuilderBlockTemplateContext<T>>` | —       | Required template used to render blocks. Must use `ngxBuilderBlockTemplate`. |
 | `emptyTemplate`   | `TemplateRef<any>`                            | —       | Optional template to render when no blocks exist.                            |
@@ -101,3 +101,10 @@ import { BuilderDropZoneComponent } from 'your-lib-path';
 ```
 
 ---
+
+## See Also
+
+- [`ngxBuilderBlockTemplate`](../directives/builder-block-template) – Directive for projecting custom templates into the drop zone.
+- [`ngxBuilderDropZone`](../directives/drop-zone) – Directive that powers the droppable behavior of this component.
+- [`BuilderBlocksSandbox`](../services/builder-blocks-sandbox) – Service that manages the block tree state.
+- [`DropTargetBase`](../bases/drop-target-base) – Base class that provides the underlying drop target functionality.

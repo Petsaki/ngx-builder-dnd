@@ -1,0 +1,89 @@
+---
+sidebar_position: 6
+---
+
+# BuilderBlockActions
+
+## Overview
+
+This component renders the action buttons for a builder block, including the **drag handle** and **settings menu**.
+It allows projection of custom templates for the drag button, settings button, and action buttons.
+
+:::note
+This component is **created dynamically** via the `BuilderBlockActionDirective`.
+Developers generally do **not** instantiate it manually.
+
+The examples below are provided to illustrate how the component behaves and how you might customize it if needed. They are intended to give you an idea of its API and template structure, but in most cases, your interaction will be through the directive.
+:::
+
+---
+
+## Inputs
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `show` | `boolean` | `false` | Show or hide the action buttons wrapper. |
+| `inlineActionsInput` | `boolean` | `false` | Render action buttons inline if true. |
+| `showDragHandle` | `boolean` | `true` | Show or hide the drag handle button. |
+| `showSettingsButton` | `boolean` | `true` | Show or hide the settings menu button. |
+| `actionButtons` | `BlockAction<TActionId>[]` | `undefined` | Array of action buttons for the settings menu. |
+| `dragButtonTemplate` | `TemplateRef<any>` | `undefined` | Optional custom template for the drag button. |
+| `settingsButtonTemplate` | `TemplateRef<any>` | `undefined` | Optional custom template for the settings button. |
+| `actionButtonTemplate` | <code>TemplateRef&lt;<br/>BuilderBlockActionTemplateContext&lt;<br/>TActionId>></code> | `undefined` | Optional custom template for the menu action buttons. |
+
+---
+
+## Outputs
+
+| Name | Type | Description |
+|------|------|-------------|
+| `actionTriggered` | `EventEmitter<TActionId>` | Emits the ID of the action button clicked by the user. |
+
+---
+
+## Examples
+
+### Drag Handle Only
+
+```html
+<ngx-builder-block-actions
+  [show]="true"
+  [showDragHandle]="true"
+  [showSettingsButton]="false">
+</ngx-builder-block-actions>
+```
+
+---
+
+### Settings Menu with Action Buttons
+
+```html
+<ngx-builder-block-actions
+  [show]="true"
+  [actionButtons]="[{ id: 'edit', icon: 'edit', tooltip: 'Edit Block', ariaLabel: 'Edit Block' }]"
+  [showDragHandle]="false"
+  [showSettingsButton]="true">
+</ngx-builder-block-actions>
+```
+
+---
+
+### Using Custom Templates
+
+```html
+<ngx-builder-block-actions
+  [show]="true"
+  [dragButtonTemplate]="customDragTemplate"
+  [settingsButtonTemplate]="customSettingsTemplate"
+  [actionButtonTemplate]="customActionTemplate"
+  [actionButtons]="actionList">
+</ngx-builder-block-actions>
+```
+
+---
+
+## See Also
+
+- [`DraggableItemComponent`](./draggable-item.mdx) - For draggable block items.
+- [`BuilderDropZoneComponent`](./builder-drop-zone.mdx) - To display a list of blocks and handle drops..
+- [`DragItemPreviewComponent`](./drag-item-preview.mdx) - Preview component used in draggable items.

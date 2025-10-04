@@ -1,0 +1,48 @@
+---
+sidebar_position: 5
+---
+
+# DropIndicatorComponent
+
+## Overview
+
+The `DropIndicatorComponent` is a **visual helper** used inside the drag-and-drop system.
+It renders a styled line that indicates the exact drop position (before, after, top, bottom).
+
+
+- Displays a drop line based on the drag target `edge`.
+- Calculates orientation (`horizontal` or `vertical`) automatically.
+- Styles are applied through dynamic CSS variables and classes.
+
+---
+
+## Inputs
+
+| Name   | Type   | Required | Description |
+|--------|--------|----------|-------------|
+| `edge` | `Edge` | **yes** | The drop edge where the indicator should be shown (`top`, `bottom`, `left`, `right`). |
+| `gap`  | `string` | **yes** | Gap size used to calculate the line’s offset. |
+
+---
+
+## How it works
+
+- The `edge` input determines the **orientation** of the drop line (`horizontal` or `vertical`).
+- CSS variables (`--line-thickness`, `--line-offset`, `--offset-terminal`) are applied dynamically.
+- The component is mostly used internally by the library — it's injected inside drop zones and blocks during drag operations.
+
+---
+
+## Example
+
+```html
+<ngx-drop-indicator [edge]="'top'" [gap]="'4px'"></ngx-drop-indicator>
+```
+This will render a **horizontal drop indicator** above the target block.
+
+---
+
+## See Also
+
+- [`DraggableItemComponent`](./draggable-item.mdx) - TItems that can be dragged and trigger drop indicators.
+- [`BuilderDropZoneComponent`](./builder-drop-zone.mdx) - The drop zone that manages lists of blocks and hosts indicators.
