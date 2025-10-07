@@ -6,6 +6,12 @@ import Layout from '@theme/Layout';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import Heading from '@theme/Heading';
 
+// SVGs
+import AngularLogo from './../../static/img/landing_page/angular_icon.svg';
+import PragmaticLogo from './../../static/img/landing_page/pragmatic_drag_and_drop_logo.svg';
+import PlusSymbolAngular from './../../static/img/landing_page/plus_symbol_angular_colors.svg';
+import PlusSymbolPragmatic from './../../static/img/landing_page/plus_symbol_pragmatic_colors.svg';
+
 import styles from './index.module.css';
 
 function HomepageHeader() {
@@ -31,6 +37,14 @@ function HomepageHeader() {
             Get Started 📖
           </Link>
         </div>
+      </div>
+      <div className={clsx('container', styles.logosContainer)}>
+        <AngularLogo className={clsx(styles.test)} />
+        <div className={styles.plusSymbolWrapper}>
+          <PlusSymbolAngular className={clsx(styles.test2, styles.plusSymbolImg, styles.plusSymbolImgAngular)} />
+          <PlusSymbolPragmatic className={clsx(styles.test2, styles.plusSymbolImg, styles.plusSymbolImgPragmatic)} />
+        </div>
+        <PragmaticLogo className={clsx(styles.test3)} />
       </div>
     </header>
   );

@@ -21,3 +21,67 @@
   align-items: center;
   justify-content: center;
 }
+
+.plusSymbolWrapper {
+  position: relative;
+  min-width: 128px;
+  aspect-ratio: 1/1;
+  transform: rotate(0);
+  transform-origin: 50% 50%;
+  transition: transform 0.8s cubic-bezier(0.82, -0.49, 0.2, 1.05);
+
+}
+
+.plusSymbolWrapper:hover {
+   transform: rotate(180deg);
+}
+
+.plusSymbolImg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.min- {
+  filter: brightness(0) saturate(100%) invert(3%) sepia(4%) saturate(1909%) hue-rotate(201deg) brightness(96%) contrast(94%);
+}
+
+.plusSymbolImgPragmatic {
+  clip-path: polygon(100% 0, 0% 100%, 100% 100%);
+}
+
+.logosContainer {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.test {
+  fill: #0F0F11;
+  min-width: 256px;
+  min-height: 256px;
+  width: 256px;
+  height: 256px;
+}
+
+.test2 {
+  fill: #0F0F11;
+  min-width: 128px;
+  min-height: 128px;
+  width: 128px;
+  height: 128px;
+}
+
+html[data-theme='light'] .test  {
+  fill: #ffffff;
+}
+
+html[data-theme='light'] .plusSymbolImgAngular  {
+  fill: #000000;
+  filter: invert(1);
+}
+
+.test3 {
+  min-height: 296px;
+  height: 296px;
+}

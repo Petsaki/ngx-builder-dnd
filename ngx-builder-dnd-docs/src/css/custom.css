@@ -47,10 +47,16 @@
   --ifm-footer-link-color: #EFEFF1;
   --ifm-menu-color: #EFEFF1;
   --ifm-footer-link-hover-color: #FFFFFF;
+
+  --ifm-heading-color: #0F0F11;
 }
 
 html[data-theme='dark'] .navbar .ngx-builder-dnd--logo {
   filter: invert(1)
+}
+
+html[data-theme='light'] .navbar .ngx-builder-dnd--logo {
+  filter: brightness(0) saturate(100%) invert(3%) sepia(4%) saturate(1909%) hue-rotate(201deg) brightness(96%) contrast(94%);
 }
 
 .footer {
