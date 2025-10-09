@@ -18,33 +18,35 @@ function HomepageHeader() {
   const {siteConfig} = useDocusaurusContext();
   return (
     <header className={clsx('hero hero--primary', styles.heroBanner)}>
-      <div className="container">
-        <Heading as="h1" className="hero__title">
-          {siteConfig.title}
-        </Heading>
-        <p className="hero__subtitle">{siteConfig.tagline}</p>
-        <div className={styles.buttons}>
-          <Link
-            className="button button--secondary button--lg"
-            to="/docs/intro">
-            Docusaurus Tutorial - 5min ⏱️
-          </Link>
+      <div className={clsx('container', styles.heroWrapper)}>
+        <div className={clsx(styles.heroLeft)}>
+          <Heading as="h1" className="hero__title">
+            {siteConfig.title}
+          </Heading>
+          <p className="hero__subtitle">{siteConfig.tagline}</p>
+          <div className={styles.buttons}>
+            <Link
+              className="button button--secondary button--lg"
+              to="/docs/intro">
+              Docusaurus Tutorial - 5min ⏱️
+            </Link>
+          </div>
+          <div className={styles.buttons}>
+            <Link
+              className="button button--secondary button--lg"
+              to="/docs/intro">
+              Get Started 📖
+            </Link>
+          </div>
         </div>
-        <div className={styles.buttons}>
-          <Link
-            className="button button--secondary button--lg"
-            to="/docs/intro">
-            Get Started 📖
-          </Link>
+        <div className={clsx(styles.heroRight, styles.logosContainer)}>
+          <PragmaticLogo className={clsx(styles.test3)} />
+          <div className={styles.plusSymbolWrapper}>
+            <PlusSymbolAngular className={clsx(styles.test2, styles.plusSymbolImg, styles.plusSymbolImgAngular)} />
+            <PlusSymbolPragmatic className={clsx(styles.test2, styles.plusSymbolImg, styles.plusSymbolImgPragmatic)} />
+          </div>
+          <AngularLogo className={clsx(styles.test)} />
         </div>
-      </div>
-      <div className={clsx('container', styles.logosContainer)}>
-        <AngularLogo className={clsx(styles.test)} />
-        <div className={styles.plusSymbolWrapper}>
-          <PlusSymbolAngular className={clsx(styles.test2, styles.plusSymbolImg, styles.plusSymbolImgAngular)} />
-          <PlusSymbolPragmatic className={clsx(styles.test2, styles.plusSymbolImg, styles.plusSymbolImgPragmatic)} />
-        </div>
-        <PragmaticLogo className={clsx(styles.test3)} />
       </div>
     </header>
   );

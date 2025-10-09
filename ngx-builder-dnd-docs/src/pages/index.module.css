@@ -4,16 +4,28 @@
  */
 
 .heroBanner {
+  min-height: clamp(600px, 80vh, 900px);
   padding: 4rem 0;
   text-align: center;
   position: relative;
   overflow: hidden;
+  display: flex;
 }
 
 @media screen and (max-width: 996px) {
   .heroBanner {
     padding: 2rem;
   }
+}
+
+.heroWrapper {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.heroLeft, .heroRight {
+  padding: .75rem;
 }
 
 .buttons {
@@ -47,7 +59,7 @@
 }
 
 .plusSymbolImgPragmatic {
-  clip-path: polygon(100% 0, 0% 100%, 100% 100%);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
 }
 
 .logosContainer {

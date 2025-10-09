@@ -47,8 +47,6 @@
   --ifm-footer-link-color: #EFEFF1;
   --ifm-menu-color: #EFEFF1;
   --ifm-footer-link-hover-color: #FFFFFF;
-
-  --ifm-heading-color: #0F0F11;
 }
 
 html[data-theme='dark'] .navbar .ngx-builder-dnd--logo {
