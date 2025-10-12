@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Pragmatic drag-and-drop for Angular',
   tagline:
-    'ngx-builder-dnd provides a directive-driven drag-and-drop engine built for Angular developers. Easily craft editors, nested builders, and complex layouts with full control, reactive events, and extensibility — all without leaving the comfort and conventions of the Angular ecosystem.',
+    'ngx-builder-dnd provides a directive-driven drag-and-drop engine built for Angular developers. Easily craft editors, nested builders, and complex layouts with full control, reactive events, and extensibility, all within the comfort and conventions of the Angular ecosystem.',
   favicon: 'img/ngx_builder_dnd_favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -35,6 +35,10 @@ const config: Config = {
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
+  },
+
+  customFields: {
+    heroTitle: ['Pragmatic', 'drag-and-drop', 'for Angular'],
   },
 
   presets: [

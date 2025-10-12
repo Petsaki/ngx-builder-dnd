@@ -27,6 +27,10 @@
 
   --ifm-color-danger: #F11653;
 
+  --ifm-container-width: 1280px;
+
+  /* Custom Variables */
+  --github-color: #1b1f24;
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
@@ -65,3 +69,163 @@ html[data-theme='light'] .navbar .ngx-builder-dnd--logo {
   color: inherit
 }
 
+/* Hero Section */
+html[data-theme='light'] .hero {
+  background: linear-gradient(145deg, var(--ifm-color-primary) 0%, #f73ee4 100%);
+}
+
+
+html[data-theme='dark'] .hero {
+  background: linear-gradient(145deg, var(--ifm-color-primary) 0%, #ff5cf5 100%);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--ifm-background-surface-color);
+}
+
+/* Blobs container */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 45vmax;
+  height: 45vmax;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.35;
+  animation: blobDance 14s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+.hero::before {
+  background: var(--ifm-color-primary-lightest);
+  top: -20%;
+  left: -10%;
+  animation-delay: 0s;
+}
+
+.hero::after {
+  background: var(--ifm-color-primary-darkest);
+  bottom: -15%;
+  right: -5%;
+  animation-delay: 4s;
+}
+
+@keyframes blobDance {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(5%, -3%) scale(1.1);
+  }
+  50% {
+    transform: translate(-5%, 4%) scale(0.95);
+  }
+  75% {
+    transform: translate(8%, -2%) scale(1.05);
+  }
+  100% {
+    transform: translate(-3%, 5%) scale(1);
+  }
+}
+
+.hero__title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1.125em;
+}
+
+.hero__subtitle {
+  font-size: 1.375rem;
+  font-size: clamp(1.125rem, 3vw, 1.375rem);
+  font-weight: 500;
+  line-height: calc(1em * 1.55);
+}
+
+/* Buttons */
+.button--primary {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.25) 100%
+  );
+  color: #ffffff;
+  font-weight: 600;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1.8rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.05),
+    0 0 20px rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.button--primary:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.35) 100%
+  );
+    box-shadow:
+    inset 0 0 8px rgba(255, 255, 255, 0.08),
+    0 0 35px rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+[data-theme='dark'] .button--primary {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+    inset 0 0 3px rgba(255, 255, 255, 0.03),
+    0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .button--primary:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.25) 100%
+  );
+   box-shadow:
+    inset 0 0 5px rgba(255, 255, 255, 0.05),
+    0 0 30px rgba(255, 255, 255, 0.25);
+}
+
+.button--github {
+  background-color: #FFFFFF;
+  color: var(--ifm-footer-link-hover-color);
+  font-weight: 600;
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.9rem 1.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+}
+
+.button--github > svg {
+  height: 1em;
+}
+
+.button--github:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 8px rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+[data-theme='dark'] .button--github {
+  background-color: var(--github-color);
+}
+
+[data-theme='dark'] .button--github > svg {
+  filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%) hue-rotate(104deg) brightness(103%) contrast(103%);
+}
