@@ -58,14 +58,24 @@ function Feature({title, Svg, description}: FeatureItem) {
 
 export default function HomepageFeatures(): ReactNode {
   return (
-    <section className={styles.features}>
-      <div className="container">
-        <div className="row">
-          {FeatureList.map((props, idx) => (
-            <Feature key={idx} {...props} />
-          ))}
+    <div className={styles.main}>
+      <section className={styles.coreSection}>
+        <h2 className={styles.sectionTitle}>Built for real Angular builders</h2>
+        <div className={styles.cards}>
+          <div className={clsx('card padding--lg', styles.cardCustom)}>
+            <h3>⚡ Directive-first</h3>
+            <p>Use lightweight directives to compose drag-and-drop behaviors directly in templates — no custom wrappers or heavy abstractions.</p>
+          </div>
+          <div className={clsx('card padding--lg', styles.cardCustom)}>
+            <h3>🔁 Reactive by design</h3>
+            <p>Listen to drag events as observable streams. Integrate smoothly with Angular’s change detection and RxJS pipelines.</p>
+          </div>
+          <div className={clsx('card padding--lg', styles.cardCustom)}>
+            <h3>🧩 Extensible & composable</h3>
+            <p>Plug in your own logic, templates, and styles. From form builders to nested editors — ngx-builder-dnd adapts to your use case.</p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
