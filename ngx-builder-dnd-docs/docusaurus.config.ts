@@ -5,8 +5,9 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'ngx-builder-dnd',
-  tagline: 'Angular bindings for @atlaskit/pragmatic-drag-and-drop',
+  title: 'Pragmatic drag-and-drop for Angular',
+  tagline:
+    'ngx-builder-dnd provides a directive-driven drag-and-drop engine built for Angular developers. Easily craft editors, nested builders, and complex layouts with full control, reactive events, and extensibility, all within the comfort and conventions of the Angular ecosystem.',
   favicon: 'img/ngx_builder_dnd_favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -34,6 +35,10 @@ const config: Config = {
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
+  },
+
+  customFields: {
+    heroTitle: ['Pragmatic', 'drag-and-drop', 'for Angular'],
   },
 
   presets: [

@@ -5,67 +5,58 @@ import styles from './styles.module.css';
 
 type FeatureItem = {
   title: string;
-  Svg: React.ComponentType<React.ComponentProps<'svg'>>;
   description: ReactNode;
 };
 
 const FeatureList: FeatureItem[] = [
   {
-    title: 'Easy to Use',
-    Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
+    title: '🧩 Directive-Driven',
     description: (
       <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
+        Keep your templates declarative and clean, everything is powered by Angular directives. No extra components or custom lifecycle needed.
+        No setup, no boilerplate. Just plug and build.
       </>
     ),
   },
   {
-    title: 'Focus on What Matters',
-    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
+    title: '🎨 Bring Your Own UI',
     description: (
       <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
+        ngx-builder-dnd doesn’t force any layout or style. You control the structure, templates and interactions, the library simply powers the drag-and-drop logic beneath it.
       </>
     ),
   },
   {
-    title: 'Powered by React',
-    Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
+    title: '⚙️ Fully Extensible',
     description: (
       <>
-        Extend or customize your website layout by reusing React. Docusaurus can
-        be extended while reusing the same header and footer.
+        Extend, hook into, or override behavior with ease.
+        Built atop Pragmatic DnD, every event, action, and handler is accessible, letting you fine-tune behavior for any use case.
       </>
     ),
   },
 ];
 
-function Feature({title, Svg, description}: FeatureItem) {
+function Feature({title, description}: FeatureItem) {
   return (
-    <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
-      </div>
-      <div className="text--center padding-horiz--md">
-        <Heading as="h3">{title}</Heading>
-        <p>{description}</p>
-      </div>
+    <div className={clsx('card padding--lg', styles.cardCustom)}>
+      <h3>{title}</h3>
+      <p>{description}</p>
     </div>
   );
 }
 
 export default function HomepageFeatures(): ReactNode {
   return (
-    <section className={styles.features}>
-      <div className="container">
-        <div className="row">
+    <div className={clsx('container', styles.main)}>
+      <section className={styles.coreSection}>
+        <h2 className={styles.sectionTitle}>A Directive-Driven Foundation for Drag & Drop</h2>
+        <div className={styles.cards}>
           {FeatureList.map((props, idx) => (
             <Feature key={idx} {...props} />
           ))}
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

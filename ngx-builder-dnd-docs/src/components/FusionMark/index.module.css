@@ -1,0 +1,67 @@
+.logosContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+}
+
+.pragmaticLogo {
+  width: 100%;
+  max-width: 218px;
+  width: clamp(calc(0.3 * 218px), 100%, 218px);
+  height: auto;
+}
+
+.plusSymbolWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 96px;
+  width: clamp(calc(0.3 * 96px), 100%, 96px);
+  height: auto;
+  aspect-ratio: 1/1;
+  transform: rotate(0);
+  transform-origin: 50% 50%;
+  transition: transform 0.8s cubic-bezier(0.82, -0.49, 0.2, 1.05);
+
+}
+
+.plusSymbolWrapper:hover {
+   transform: rotate(180deg);
+}
+
+.plusSymbolLogo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  fill: #0F0F11;
+  height: 100%;
+  width: 100%;
+}
+
+.plusSymbolPragmatic {
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+.angularLogo {
+  fill: #0F0F11;
+  width: 100%;
+  max-width: 224px;
+  width: clamp(calc(0.3 * 224px), 100%, 224px);
+  height: auto;
+}
+
+/* Theme */
+html[data-theme='light'] .angularLogo  {
+  fill: #ffffff;
+}
+
+html[data-theme='light'] .plusSymbolAngular  {
+  filter: invert(1);
+}
+
+/* Media Queries */
+@media screen and (max-width: 996px) {
+  .logosContainer {
+    gap: 1.5rem;
+  }
+}
