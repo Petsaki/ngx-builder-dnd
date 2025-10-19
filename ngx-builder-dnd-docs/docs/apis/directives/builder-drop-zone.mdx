@@ -1,34 +1,32 @@
 ---
 sidebar_position: 1
+title: "Builder Drop Zone"
 ---
 
-import ApiSelector from '@site/src/components/ApiSelector';
+import Usage from '@site/src/components/Usage';
 
 # ngxBuilderDropZone
 
-## Import
-```ts
-import { DndModule } from 'ngx-builder-dnd';
-```
-
-## Selector
-<ApiSelector value="[ngxBuilderDropZone]"/>
+## Overview
 
 The BuilderDropZoneDirective directive turns any container element into a valid **drop zone** where draggable blocks can be placed.
 It powers the drag-and-drop experience by managing positioning, insertion, and event handling.
 
 You can also wrap `ngxBuilderDropZone` in your own Angular component to create custom drop zone implementations tailored to your app’s needs.
 
+<Usage selector="ngxBuilderDropZone"/>
+
+
 ---
 
-## Type Parameters
+## API Reference
+
+### Type Parameters
 
 `T extends BlockTreeItem<any>` — Defines the type of items managed by the drop zone.
   This lets you strongly type your data model when using the directive.
 
----
-
-## Inputs
+### Inputs
 
 | Input | Type | Default | Required | Description |
 |---|---|---|---|---|
@@ -37,6 +35,8 @@ You can also wrap `ngxBuilderDropZone` in your own Angular component to create c
 | `allowedBlocks`      | `Array<string \| number>`                   | —       | no | Defines which block types are allowed in this drop zone. |
 | `dropIndicatorHostRef` | `HTMLElement`                             | —       | no | Host element for rendering the drop indicator. |
 | `operations`         | `DropOperations`                           | `{ 'reorder-after': 'available' }` | no | Configures which drag-and-drop operations are enabled in this zone. |
+
+---
 
 ## Examples
 

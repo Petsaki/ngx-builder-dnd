@@ -4,6 +4,8 @@ title: Template Helper Directives
 sidebar_position: 90
 ---
 
+import Usage from '@site/src/components/Usage';
+
 # Template Helper Directives
 
 These directives are **helpers for Angular templates**.  
@@ -13,31 +15,23 @@ They exist mostly for **developer experience** and **type safety**, but since ma
 
 ---
 
-## `ngxDraggableTemplate`
+## `Draggable`
 
 This directive is used to strongly type the `$implicit` context of draggable items.
 
-```ts
-@Directive({
-  selector: 'ng-template[ngxDraggableTemplate]',
-})
-export class DraggableTemplateDirective<
-  TType,
-  TId,
-  TDraggable extends TDraggableData<TType, TId> = TDraggableData<TType, TId>
-> {
-  @Input('ngxDraggableTemplate') list!: TDraggable[];
-}
-```
+<Usage selector="ngxDraggableTemplate"/>
 
+---
 
-### Inputs
+### API Reference
+
+#### Inputs
 | Name                   | Type           | Description                                         |
 | ---------------------- | -------------- | --------------------------------------------------- |
 | `ngxDraggableTemplate` | `TDraggable[]` | The list of draggable items bound to this template. |
 
 
-### Context
+#### Context
 Inside the `ng-template`, Angular will infer:
 
 ```ts
@@ -45,6 +39,8 @@ interface DraggableItemContext<TType, TId, TDraggable extends TDraggableData<TTy
   $implicit: TDraggable;
 }
 ```
+
+---
 
 ### Example
 
@@ -61,27 +57,23 @@ Used together with the [`DraggableDropBlockDirective`](./../draggable-drop-block
 ---
 
 
-## `ngxBuilderBlockTemplate`
+## `Builder Block`
 
 This directive helps type the `$implicit` context when working with builder blocks.
 
-```ts
-@Directive({
-  selector: 'ng-template[ngxBuilderBlockTemplate]',
-})
-export class BuilderBlockTemplateDirective<T extends TreeItem<any>> {
-  @Input('ngxBuilderBlockTemplate') blocks!: T[];
-}
-```
+<Usage selector="ngxBuilderBlockTemplate"/>
 
+### API Reference
 
-### Inputs
+---
+
+#### Inputs
 | Name                      | Type              | Description                        |
 | ------------------------- | ----------------- | ---------------------------------- |
 | `ngxBuilderBlockTemplate` | `TreeItem<any>[]` | Array of builder block tree items. |
 
 
-### Context
+#### Context
 Inside the `ng-template`, Angular will infer:
 
 ```ts
@@ -89,6 +81,8 @@ interface BuilderBlockTemplateContext<T extends TreeItem<any>> {
   $implicit: T;
 }
 ```
+
+---
 
 ### Example
 
@@ -109,25 +103,19 @@ Typically used together with [`DropTargetBlockDirective`](./../drop-target-block
 
 This directive provides typing support for block actions.
 
-```ts
-@Directive({
-  selector: 'ng-template[ngxBuilderBlockActionTemplate]',
-})
-export class BuilderBlockActionTemplateDirective<
-  TActionId extends string = DefaultActionType
-> {
-  @Input('ngxBuilderBlockActionTemplate') blocks!: BlockAction<TActionId>[];
-}
-```
+<Usage selector="ngxBuilderBlockTemplate"/>
 
+---
 
-### Inputs
+### API Reference
+
+#### Inputs
 | Name                            | Type                       | Description                                 |
 | ------------------------------- | -------------------------- | ------------------------------------------- |
 | `ngxBuilderBlockActionTemplate` | `BlockAction<TActionId>[]` | Array of actions to render in the template. |
 
 
-### Context
+#### Context
 Inside the `ng-template`, Angular will infer:
 
 ```ts

@@ -1,20 +1,17 @@
 ---
 sidebar_position: 5
+title: "Builder Block Hover"
 ---
 
-import ApiSelector from '@site/src/components/ApiSelector';
+import Usage from '@site/src/components/Usage';
 
 # ngxBuilderBlockHover
 
-## Import
-```ts
-import { DndModule } from 'ngx-builder-dnd';
-```
-
-## Selector
-<ApiSelector value="[ngxBuilderBlockHover]"/>
+## Overview
 
 The `BuilderBlockHoverDirective` handles the hover state for a block element.
+This directive manages hover styles and works together with the hover service, which allows other directives (like `BuilderBlockDropIndicatorDirective`) to respond to hover changes.
+
 It works with the following directives — you must provide one of them on the element, otherwise an error is thrown:
 
 :::danger Required Directives
@@ -24,16 +21,20 @@ It works with the following directives — you must provide one of them on the e
 - [`DraggableDropBlockDirective`](./draggable-drop-block.mdx)
 :::
 
-This directive manages hover styles and works together with the hover service, which allows other directives (like `BuilderBlockDropIndicatorDirective`) to respond to hover changes.
+
+<Usage selector="ngxBuilderBlockHover"/>
 
 ---
 
-## Reactive API
+## API Reference
+
+### Inputs
 
 | Input | Type | Description |
 |---|---|---|
 | `isHovered$` | `Observable<boolean>` | Emits `true` when the block is hovered, `false` otherwise. Useful for other directives or services that react to hover state. |
 
+---
 
 ## Example
 

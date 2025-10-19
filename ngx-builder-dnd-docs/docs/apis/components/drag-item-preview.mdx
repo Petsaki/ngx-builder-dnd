@@ -1,8 +1,11 @@
 ---
 sidebar_position: 3
+title: "Drag Item Preview"
 ---
 
-# DragItemPreviewComponent
+import Usage from '@site/src/components/Usage';
+
+# DragItemPreview
 
 ## Overview
 
@@ -13,9 +16,13 @@ It is automatically used inside the [`DraggableItemComponent`](./draggable-item)
 - Receives an `icon` as input and renders it inside the preview container.
 - Can be replaced by providing a `customPreviewComponent` in [`DraggableItemComponent`](./draggable-item).
 
+<Usage selector="ngx-drag-item-preview"/>
+
 ---
 
-## Inputs
+## API Reference
+
+### Inputs
 
 | Name  | Type   | Required | Description |
 |-------|--------|----------|-------------|
@@ -30,6 +37,8 @@ It is automatically used inside the [`DraggableItemComponent`](./draggable-item)
 ```
 This will render a draggable preview with a wrench icon.
 If you are using the [`DraggableItemComponent`](./draggable-item.mdx), this preview is automatically applied unless you provide a `customPreviewComponent`.
+
+---
 
 ## See Also
 

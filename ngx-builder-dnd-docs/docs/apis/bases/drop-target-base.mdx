@@ -1,6 +1,9 @@
 ---
 sidebar_position: 2
+title: "Drop Target Base"
 ---
+
+import Usage from '@site/src/components/Usage';
 
 # DropTargetBase
 
@@ -10,7 +13,13 @@ Before using or extending `DropTargetBase`, it’s highly recommended to read th
 
 `DropTargetBase` is an abstract class that extends [`BaseDropBlock`](./base-drop-block.mdx) and provides a foundation for drop-target functionality in builder blocks. This is the class that drop-target directives extend internally.
 
-## Class Signature
+<Usage selector="DropTargetBase"/>
+
+---
+
+## API Reference
+
+### Class Signature
 
 ```ts
 export abstract class DropTargetBase<T extends BlockTreeItem<any, any>> extends BaseDropBlock<T> {
@@ -23,9 +32,7 @@ export abstract class DropTargetBase<T extends BlockTreeItem<any, any>> extends 
 }
 ```
 
----
-
-## Observables
+### Observables
 
 | Property       | Type                          | Description                                       |
 | -------------- | ----------------------------- | ------------------------------------------------- |
@@ -33,9 +40,7 @@ export abstract class DropTargetBase<T extends BlockTreeItem<any, any>> extends 
 | `isDragging$`  | `Observable<boolean>`         | Emits whether an item is currently being dragged. |
 | `closestEdge$` | `Observable<Edge \| null>`    | Emits the closest edge during a drag-over event. |
 
----
-
-## Overridden Methods
+### Overridden Methods
 
 | Method                | Description                                                                                        |
 | --------------------- | -------------------------------------------------------------------------------------------------- |

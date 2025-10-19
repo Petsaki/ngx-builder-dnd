@@ -16,6 +16,7 @@
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.05);
 
+  --ifm-blockquote-color: inherit;
 
   --ifm-background-surface-color: #ffffff;
   --ifm-footer-background-color: #ffffff;
@@ -59,6 +60,10 @@ html[data-theme='dark'] .navbar .ngx-builder-dnd--logo {
 
 html[data-theme='light'] .navbar .ngx-builder-dnd--logo {
   filter: brightness(0) saturate(100%) invert(3%) sepia(4%) saturate(1909%) hue-rotate(201deg) brightness(96%) contrast(94%);
+}
+
+hr {
+  margin: 3rem 0 1.5rem 0;
 }
 
 .footer {

@@ -4,6 +4,8 @@ sidebar_position: 3
 
 # Block Data
 
+## Overview
+
 The Block Data model defines the types used to represent **blocks inside the builder tree**.
 It is conceptually similar to [`Draggable item`](./draggable-item.mdx/), but instead of external draggable items, it represents **structured blocks that can exist inside a tree** and may have children.
 
@@ -66,7 +68,6 @@ export function getBlockData<T extends TBlockData<any>>(item: T): Record<string,
 ```
 Marks a given item as a **block data object**.
 
----
 
 ### `isBlockData`
 

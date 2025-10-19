@@ -1,6 +1,9 @@
 ---
 sidebar_position: 6
+title: "Builder Block Actions"
 ---
+
+import Usage from '@site/src/components/Usage';
 
 # BuilderBlockActions
 
@@ -16,9 +19,13 @@ Developers generally do **not** instantiate it manually.
 The examples below are provided to illustrate how the component behaves and how you might customize it if needed. They are intended to give you an idea of its API and template structure, but in most cases, your interaction will be through the directive.
 :::
 
+<Usage selector="ngx-drop-indicator"/>
+
 ---
 
-## Inputs
+## API Reference
+
+### Inputs
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
@@ -31,9 +38,8 @@ The examples below are provided to illustrate how the component behaves and how 
 | `settingsButtonTemplate` | `TemplateRef<any>` | `undefined` | Optional custom template for the settings button. |
 | `actionButtonTemplate` | <code>TemplateRef&lt;<br/>BuilderBlockActionTemplateContext&lt;<br/>TActionId>></code> | `undefined` | Optional custom template for the menu action buttons. |
 
----
 
-## Outputs
+### Outputs
 
 | Name | Type | Description |
 |------|------|-------------|
@@ -53,8 +59,6 @@ The examples below are provided to illustrate how the component behaves and how 
 </ngx-builder-block-actions>
 ```
 
----
-
 ### Settings Menu with Action Buttons
 
 ```html
@@ -65,8 +69,6 @@ The examples below are provided to illustrate how the component behaves and how 
   [showSettingsButton]="true">
 </ngx-builder-block-actions>
 ```
-
----
 
 ### Using Custom Templates
 

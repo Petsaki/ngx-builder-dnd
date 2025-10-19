@@ -1,37 +1,29 @@
 ---
 sidebar_position: 1
+title: "Builder Drop Zone"
 ---
 
-import ApiSelector from '@site/src/components/ApiSelector';
+import Usage from '@site/src/components/Usage';
 
-# BuilderDropZoneComponent
+# BuilderDropZone
 
-The `BuilderDropZoneComponent` provides a **droppable container** for managing a list of builder blocks.
-It integrates with the drag-and-drop system and the `BuilderBlocksSandbox` service, and allows you to render custom templates for blocks and empty states.
+## Overview
 
----
+A **droppable container** that manages a list of builder blocks.
+Integrates with the drag-and-drop system and the `BuilderBlocksSandbox` service.
 
-## Import
-
-```ts
-import { BuilderDropZoneComponent } from 'your-lib-path';
-```
+<Usage selector="ngx-builder-drop-zone"/>
 
 ---
 
-## Selector
+## API Reference
 
-<ApiSelector value="<ngx-builder-drop-zone></ngx-builder-drop-zone>" />
-
----
-
-## Type Parameters
+### Type Parameters
 
 `T extends BlockTreeItem<any>` — Defines the type of block that the target accepts.
 
----
 
-## Inputs
+### Inputs
 
 | Input             | Type                                          | Default | Description                                                                  |
 | ----------------- | --------------------------------------------- | ------- | ---------------------------------------------------------------------------- |
@@ -59,8 +51,6 @@ import { BuilderDropZoneComponent } from 'your-lib-path';
 </ngx-builder-drop-zone>
 ```
 
----
-
 ### Example with Empty State
 
 ```html
@@ -79,9 +69,6 @@ import { BuilderDropZoneComponent } from 'your-lib-path';
   </ng-template>
 </ngx-builder-drop-zone>
 ```
-
----
-
 
 ### Example with Custom Block Template
 

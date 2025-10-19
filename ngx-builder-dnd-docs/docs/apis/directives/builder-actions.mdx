@@ -1,22 +1,18 @@
 ---
 sidebar_position: 7
+title: "Builder Block Actions"
 ---
 
-import ApiSelector from '@site/src/components/ApiSelector';
+import Usage from '@site/src/components/Usage';
 
 # BuilderBlockActionsDirective
 
-## Import
-```ts
-import { DndModule } from 'ngx-builder-dnd';
-```
-## Selector
-<ApiSelector value="[ngxBuilderBlockActions]" />
+## Overview
 
 The `BuilderBlockActionsDirective` provides a **ready-to-use UI for block actions**.
 It is highly adaptive and covers most use cases with minimal setup, while still allowing developers to fully customize behavior, templates, and action logic.
 
-This directive extends BaseBlockActionsDirective and integrates with the following required directives:
+This directive extends `BaseBlockActionsDirective` and integrates with the following required directives:
 
 :::danger Required Directives
 `BuilderBlockDropIndicatorDirective` **must** be used on an element that has **one of the following directives**, otherwise it will throw an error:
@@ -27,17 +23,20 @@ This directive extends BaseBlockActionsDirective and integrates with the followi
 Additionally, it requires [`BuilderBlockHoverDirective`](./builder-hover.mdx) to handle hover state.
 :::
 
+<Usage selector="ngxBuilderBlockActions"/>
+
 ---
 
-## Type Parameters
+## API Reference
+
+### Type Parameters
 
 | Parameter   | Default             | Description                       |
 | ----------- | ------------------- | --------------------------------- |
 | `TActionId` | `DefaultActionType` | The type of action IDs used for the `actionButtons` array and `actionTriggered` event. Can be extended with custom string union types. |
 
----
 
-## Inputs
+### Inputs
 
 | Input                    | Type    | Default | Required | Description                                      |
 | ------------------------ | ------- | ------- | -------- | ------------------------------------------------ |
@@ -51,30 +50,17 @@ Additionally, it requires [`BuilderBlockHoverDirective`](./builder-hover.mdx) to
 | `actionButtonTemplate`   | <code>TemplateRef&lt;<br/>BuilderBlockActionTemplateContext&lt;<br/>TActionId&gt;<br/>&gt;</code> | —                | no       | Template for each action button.                                    |
 
 
-## Outputs
+### Outputs
 
 | Output            | Type                      | Description                                           |
 | ----------------- | ------------------------- | ----------------------------------------------------- |
 | `actionTriggered` | `EventEmitter<TActionId>` | Emits the action ID when a block action is triggered. |
 
-
-## Example
-
-```html
-<!-- Minimal usage of BuilderBlockActionsDirective -->
-<div
-  [ngxDraggableDropBlock]="myBlock"
-  ngxBuilderBlockHover
-  ngxBuilderBlockActions
->
-  Block with actions
-</div>
-```
-:::tip Note
-For advanced use cases, you can provide custom `actionButtons` or templates (`dragButtonTemplate`, `settingsButtonTemplate`, `actionButtonTemplate`) to fully control the block actions UI.
-:::
+---
 
 ## Types
+
+### DefaultActions
 
 The `ngxBuilderBlockActions` directive uses the following types for defining actions:
 
@@ -88,8 +74,6 @@ export interface BlockAction<TActionId> {
 
 export type DefaultActionType = 'edit' | 'clone' | 'delete';
 ```
-
-### defaultActions
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -113,3 +97,21 @@ import TabItem from '@theme/TabItem';
     ```
   </TabItem>
 </Tabs>
+
+---
+
+## Example
+
+```html
+<!-- Minimal usage of BuilderBlockActionsDirective -->
+<div
+  [ngxDraggableDropBlock]="myBlock"
+  ngxBuilderBlockHover
+  ngxBuilderBlockActions
+>
+  Block with actions
+</div>
+```
+:::tip Note
+For advanced use cases, you can provide custom `actionButtons` or templates (`dragButtonTemplate`, `settingsButtonTemplate`, `actionButtonTemplate`) to fully control the block actions UI.
+:::

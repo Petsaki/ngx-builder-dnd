@@ -1,19 +1,17 @@
 ---
 sidebar_position: 6
+title: "Base Block Actions"
 ---
 
-import ApiSelector from '@site/src/components/ApiSelector';
+import Usage from '@site/src/components/Usage';
 
 # BaseBlockActionsDirective
+
+## Overview
 
 :::tip **Advanced / for developers:**
 This is an **abstract directive** intended for creating custom block actions. Most users should use [`BuilderBlockActionDirective`](./builder-actions.mdx) instead.
 :::
-
-## Import
-```ts
-import { DndModule } from 'ngx-builder-dnd';
-```
 
 The `BaseBlockActionsDirective` provides core logic for managing hover interactions and double-click selection for blocks.
 It must be extended by a custom directive to implement `showComponent()` and `hideComponent()` methods.
@@ -26,14 +24,19 @@ It must be extended by a custom directive to implement `showComponent()` and `hi
 - [`DraggableDropBlockDirective`](./draggable-drop-block.mdx)
 :::
 
+<Usage selector="BaseBlockActionsDirective"/>
+
 ---
 
-## Inputs
+## API Reference
+
+### Inputs
 
 | Input | Type | Default | Required | Description |
 |---|---|---|---|---|
 | `disabledDbClick` | `boolean` | `false` | no | If `true`, disables the double-click listener that selects the block. Accepts boolean or string (`"false"` / `"true"`). |
 
+---
 
 ## Example
 

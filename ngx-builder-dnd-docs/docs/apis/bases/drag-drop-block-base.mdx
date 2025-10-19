@@ -1,6 +1,9 @@
 ---
 sidebar_position: 3
+title: "Drag Drop Block Base"
 ---
+
+import Usage from '@site/src/components/Usage';
 
 # DragDropBlockBase
 
@@ -8,7 +11,13 @@ sidebar_position: 3
 Before using or extending `DragDropBlockBase`, we strongly recommend reading the [Pragmatic Drag and Drop documentation](https://atlaskit.atlassian.com/packages/pragmatic-drag-and-drop) to understand the concepts of draggable and droppable elements. This base class wraps Pragmatic DnD logic to make elements both draggable and droppable.
 :::
 
-## Class Signature
+<Usage selector="DragDropBlockBase"/>
+
+---
+
+## API Reference
+
+### Class Signature
 
 ```ts
 export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> extends BaseDropBlock<T> {
@@ -20,9 +29,7 @@ export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> exten
 }
 ```
 
----
-
-## Observable Properties
+### Observable Properties
 
 | Property       | Type                       | Description                                                  |
 | -------------- | -------------------------- | ------------------------------------------------------------ |

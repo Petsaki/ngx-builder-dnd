@@ -1,16 +1,19 @@
 ---
 sidebar_position: 2
+title: "Draggable Item"
 ---
 
-# DraggableItemComponent
+import Usage from '@site/src/components/Usage';
 
-:::note
+# DraggableItem
+
+## Overview
+
+:::tip
 Before using this component, make sure you are familiar with the concepts of
 [Pragmatic Drag and Drop](https://atlassian.design/components/pragmatic-drag-and-drop/).
 This component builds directly on top of **`draggable`** and **`dropTargetForElements`** from Atlassian’s library.
 :::
-
-## Overview
 
 The `DraggableItemComponent` represents an item that can be **dragged and dropped** into a `DropZone`.
 It is the core building block for enabling drag-and-drop interactions inside the builder.
@@ -20,15 +23,17 @@ This component supports:
 - Default or custom **drag preview**
 - Configurable **dragging behavior** (browser preview vs custom preview)
 
+<Usage selector="ngx-draggable-item"/>
+
 ---
 
-## Type Parameters
+## API Reference
+
+### Type Parameters
 
 `TType` — Defines the type of draggable item that the target accepts.
 
----
-
-## Inputs
+### Inputs
 
 | Input                   | Type                                                         | Default  | Required | Description |
 |--------------------------|--------------------------------------------------------------|----------|----------|-------------|
@@ -50,8 +55,6 @@ This component supports:
 
 - Renders the item with the **default template** (icon inside a span).
 - Uses the default preview component (`DragItemPreviewComponent`) when dragging.
-
----
 
 ### Custom Preview Component
 

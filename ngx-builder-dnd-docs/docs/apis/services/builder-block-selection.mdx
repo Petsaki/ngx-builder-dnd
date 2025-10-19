@@ -1,23 +1,31 @@
 ---
 sidebar_position: 3
+title: "Builder Block Selection"
 ---
 
-# BuilderBlockSelectionService
+import Usage from '@site/src/components/Usage';
+
+# BuilderBlockSelection
+
+## Overview
 
 The `BuilderBlockSelectionService` keeps track of the currently selected builder block in the tree.
 It is used when blocks are selected, either via click, double-click, or programmatically by the library.
 
+<Usage selector="BuilderBlockSelectionService"/>
+
 ---
 
-## Properties
+## API Reference
+
+### Properties
 
 | Property           | Type                        | Description                                               |
 | ------------------ | --------------------------- | --------------------------------------------------------- |
 | `_selectedItem$`   | `BehaviorSubject<SelectedItem \| null>` | Internal subject holding the currently selected item.    |
 
----
 
-## Methods
+### Methods
 
 | Method                 | Parameters                               | Returns                       | Description                                                   |
 | ---------------------- | ---------------------------------------- | ----------------------------- | ------------------------------------------------------------- |
@@ -26,9 +34,8 @@ It is used when blocks are selected, either via click, double-click, or programm
 | `clearSelection`       | —                                        | `void`                        | Clears the current selection.                                 |
 | `getCurrentSelection`  | —                                        | `SelectedItem \| null`        | Returns the currently selected block item synchronously.     |
 
----
 
-## Types
+### Types
 
 ```ts
 export interface SelectedItem {

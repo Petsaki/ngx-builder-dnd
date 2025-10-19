@@ -1,33 +1,30 @@
 ---
 sidebar_position: 3
+title: "Draggable Drop Block"
 ---
 
-import ApiSelector from '@site/src/components/ApiSelector';
+import Usage from '@site/src/components/Usage';
 
 # ngxDraggableDropBlock
 
-## Import
-```ts
-import { DndModule } from 'ngx-builder-dnd';
-```
-
-## Selector
-<ApiSelector value="[ngxDraggableDropBlock]"/>
+## Overview
 
 The DraggableDropBlockDirective makes an element both draggable and a block target, allowing it to be moved and accept drops.
 
 It extends **[DragDropBlockBase](./../../category/api)** for core drag-and-drop behavior.
 Multiple instances can be used on the same page.
 
+<Usage selector="ngxDraggableDropBlock"/>
+
 ---
 
-## Type Parameters
+## API Reference
+
+### Type Parameters
 
 `T extends BlockTreeItem<any>` — Defines the type of block managed by this directive.
 
----
-
-## Inputs
+### Inputs
 
 | Input | Type | Default | Required | Description |
 |---|---|---|---|---|
@@ -37,7 +34,7 @@ Multiple instances can be used on the same page.
 | `customPreviewComponent` | `Type<PreviewComponent<T>>` | — | no | Custom component to render a drag preview for this block. |
 | `useBrowserPreview` | `boolean` | `false` | no | If `true`, the directive uses the browser's native drag preview instead of a custom one. |
 
-
+---
 
 ## Example
 

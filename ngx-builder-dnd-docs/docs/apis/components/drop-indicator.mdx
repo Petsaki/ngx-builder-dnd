@@ -1,8 +1,11 @@
 ---
 sidebar_position: 5
+title: "Drop Indicator"
 ---
 
-# DropIndicatorComponent
+import Usage from '@site/src/components/Usage';
+
+# DropIndicator
 
 ## Overview
 
@@ -14,22 +17,23 @@ It renders a styled line that indicates the exact drop position (before, after, 
 - Calculates orientation (`horizontal` or `vertical`) automatically.
 - Styles are applied through dynamic CSS variables and classes.
 
+:::note
+This component is used internally by the library.
+You typically don’t need to interact with it directly.
+:::
+
+<Usage selector="ngx-drop-indicator"/>
+
 ---
 
-## Inputs
+## API Reference
+
+### Inputs
 
 | Name   | Type   | Required | Description |
 |--------|--------|----------|-------------|
 | `edge` | `Edge` | **yes** | The drop edge where the indicator should be shown (`top`, `bottom`, `left`, `right`). |
 | `gap`  | `string` | **yes** | Gap size used to calculate the line’s offset. |
-
----
-
-## How it works
-
-- The `edge` input determines the **orientation** of the drop line (`horizontal` or `vertical`).
-- CSS variables (`--line-thickness`, `--line-offset`, `--offset-terminal`) are applied dynamically.
-- The component is mostly used internally by the library — it's injected inside drop zones and blocks during drag operations.
 
 ---
 

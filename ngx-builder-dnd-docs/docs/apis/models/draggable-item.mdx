@@ -4,6 +4,8 @@ sidebar_position: 2
 
 # Draggable Item
 
+## Overview
+
 The **Draggable Item Model** defines the core types and utilities used for working with draggable elements that exist **outside of a drop-zone**.
 
 These types help enforce structure on draggable items, provide type safety, and include helper functions to validate and mark data as draggable.
@@ -81,7 +83,7 @@ Marks a given item as draggable by attaching a hidden property (`__draggableItem
 This makes the object compatible with drag-and-drop logic.
 
 
-#### Example
+### Example
 
 ```ts
 const rawItem = { type: 'widget', icon: 'star' };
@@ -89,9 +91,6 @@ const draggable = getDraggableData(rawItem);
 
 // draggable is now typed as DraggableData<{ type: 'widget'; icon: string }>
 ```
-
----
-
 
 ### `isDraggableData`
 
@@ -104,7 +103,7 @@ export function isDraggableData<T extends TDraggableData<any> = TDraggableData<a
 Type guard that checks if a given object is a valid `DraggableData`.
 
 
-#### Example
+### Example
 
 ```ts
 if (isDraggableData(someData)) {

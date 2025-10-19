@@ -1,8 +1,13 @@
 ---
 sidebar_position: 1
+title: "Builder Block"
 ---
 
-# BuilderBlockSandbox
+import Usage from '@site/src/components/Usage';
+
+# BuilderBlock
+
+## Overview
 
 The `BuilderBlocksSandbox` is the **core service that manages the tree state** of blocks and tracks the last action performed. It is used internally by the library to handle drag-and-drop updates, tree modifications, and instruction applications.
 
@@ -10,30 +15,28 @@ The `BuilderBlocksSandbox` is the **core service that manages the tree state** o
 Advanced developers can **extend this service** and override the `protected applyTreeAction` method to implement custom behavior when a `TreeAction` is applied.
 :::
 
+<Usage selector="BuilderBlocksSandbox"/>
+
 ---
 
-import ImportSection from '@site/src/components/ImportSection';
+## API Reference
 
-<ImportSection name={'BuilderBlocksSandbox'} />
-
-## Observables
+### Observables
 
 | Property | Type                    | Description                                       |
 | -------- | ----------------------- | ------------------------------------------------- |
 | `tree$`  | `Observable<TreeState>` | Emits the current tree state whenever it changes. |
 
 
----
 
-## Properties
+### Properties
 
 | Property | Type        | Description                                  |
 | -------- | ----------- | -------------------------------------------- |
 | `tree`   | `TreeState` | Returns the current value of the tree state. |
 
----
 
-## Methods
+### Methods
 
 | Method              | Signature                                                                 | Description                                                                                                                                                                                |
 | ------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -43,9 +46,8 @@ import ImportSection from '@site/src/components/ImportSection';
 | `getChildrenOfItem` | `(itemId: string) => TreeItem[]`                                          | Returns the children of a specific tree item by `id`. If `itemId` is empty, returns the root tree data.                                                                                    |
 | `applyTreeAction`   | `protected (treeItems: TreeItem[], treeAction: TreeAction) => TreeItem[]` | Applies a `TreeAction` to a list of `TreeItem`s. **Overridable for advanced users**. Uses the library’s utils (`insertBefore`, `insertAfter`, `insertChild`, `remove`) to modify the tree. |
 
----
 
-## Types
+### Types
 
 The service relies on the following types:
 

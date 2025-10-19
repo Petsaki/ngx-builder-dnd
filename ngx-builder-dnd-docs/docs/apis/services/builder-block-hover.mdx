@@ -1,9 +1,13 @@
 ---
 sidebar_position: 2
+title: "Builder Block Hover"
 ---
 
-# BuilderBlockHoverService
+import Usage from '@site/src/components/Usage';
 
+# BuilderBlockHover
+
+## Overview
 
 The `BuilderBlockHoverService` keeps track of the hover state for all builder blocks in the tree.
 It exposes an observable to reactively track the currently hovered block element.
@@ -21,9 +25,15 @@ private findBuilderBlock(target: HTMLElement): HTMLElement | null {
 ```
 :::
 
+<Usage selector="BuilderBlockHoverService"/>
+
+
 ---
 
-## Properties
+## API Reference
+
+
+### Properties
 
 | Property             | Type                                   | Description                                                  |
 | -------------------- | -------------------------------------- | ------------------------------------------------------------ |
@@ -31,9 +41,7 @@ private findBuilderBlock(target: HTMLElement): HTMLElement | null {
 | `_hoveredBlock$`     | `BehaviorSubject<HTMLElement \| null>` | Internal subject holding the currently hovered element.      |
 
 
----
-
-## Methods
+### Methods
 
 | Method            | Parameters                     | Returns                           | Description                                              |
 | ----------------- | ------------------------------ | --------------------------------- | -------------------------------------------------------- |
