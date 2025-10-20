@@ -4,25 +4,28 @@ title: "Base Block Actions"
 ---
 
 import Usage from '@site/src/components/Usage';
+import RequiredDirectives from '@site/src/components/RequiredDirectives';
 
 # BaseBlockActionsDirective
 
-## Overview
-
-:::tip **Advanced / for developers:**
-This is an **abstract directive** intended for creating custom block actions. Most users should use [`BuilderBlockActionDirective`](./builder-actions.mdx) instead.
+:::tip **For advanced usage:**
+This directive is mainly for **advanced customization**.
+If you’re not extending the builder’s internal behavior, use [`BuilderBlockActionDirective`](./builder-actions.mdx) instead.
 :::
+
+## Overview
 
 The `BaseBlockActionsDirective` provides core logic for managing hover interactions and double-click selection for blocks.
 It must be extended by a custom directive to implement `showComponent()` and `hideComponent()` methods.
 
-:::danger Required Directives
-`BaseBlockActionsDirective` **must** be used on an element that has **one of the following directives**, otherwise it will throw an error:
-
-- [`BuilderDropZoneDirective`](./builder-drop-zone.mdx)
-- [`DropTargetBlockDirective`](./drop-target-block.mdx)
-- [`DraggableDropBlockDirective`](./draggable-drop-block.mdx)
-:::
+<RequiredDirectives
+  name="BaseBlockActionsDirective"
+  directives={[
+    { label: 'BuilderDropZoneDirective', href: './builder-drop-zone' },
+    { label: 'DropTargetBlockDirective', href: './drop-target-block' },
+    { label: 'DraggableDropBlockDirective', href: './draggable-drop-block' },
+  ]}
+/>
 
 <Usage selector="BaseBlockActionsDirective"/>
 
@@ -57,6 +60,6 @@ export class CustomBlockActionDirective extends BaseBlockActionsDirective {
   }
 }
 ```
-:::tip Note
+:::note Note
 For a real-world implementation, see [`BuilderBlockActionDirective`](./builder-actions.mdx), which extends this base directive with full UI and interaction logic.
 :::

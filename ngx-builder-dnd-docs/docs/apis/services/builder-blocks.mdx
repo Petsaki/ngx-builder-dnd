@@ -7,13 +7,14 @@ import Usage from '@site/src/components/Usage';
 
 # BuilderBlock
 
+:::tip For advanced usage
+This service is mainly for **advanced customization**.
+Developers **can extend it** to override the `applyTreeAction` method and define custom behavior when a `TreeAction` is applied.
+:::
+
 ## Overview
 
 The `BuilderBlocksSandbox` is the **core service that manages the tree state** of blocks and tracks the last action performed. It is used internally by the library to handle drag-and-drop updates, tree modifications, and instruction applications.
-
-:::tip Note
-Advanced developers can **extend this service** and override the `protected applyTreeAction` method to implement custom behavior when a `TreeAction` is applied.
-:::
 
 <Usage selector="BuilderBlocksSandbox"/>
 

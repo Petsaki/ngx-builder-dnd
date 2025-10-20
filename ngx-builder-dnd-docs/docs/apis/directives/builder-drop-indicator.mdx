@@ -4,6 +4,7 @@ title: "Builder Block Drop Indicator"
 ---
 
 import Usage from '@site/src/components/Usage';
+import RequiredDirectives from '@site/src/components/RequiredDirectives';
 
 # ngxBuilderBlockDropIndicator
 
@@ -12,13 +13,14 @@ import Usage from '@site/src/components/Usage';
 The `BuilderBlockDropIndicatorDirective` renders a **drop indicator** on elements associated with a draggable or droppable target.
 The directive observes the drag state and displays a visual guide indicating where a block can be dropped.
 
-:::danger Required Directives
-`BuilderBlockDropIndicatorDirective` **must** be used on an element that has **one of the following directives**, otherwise it will throw an error:
-
-- [`BuilderDropZoneDirective`](./builder-drop-zone.mdx)
-- [`DropTargetBlockDirective`](./drop-target-block.mdx)
-- [`DraggableDropBlockDirective`](./draggable-drop-block.mdx)
-:::
+<RequiredDirectives
+  name="BuilderBlockDropIndicatorDirective"
+  directives={[
+    { label: 'BuilderDropZoneDirective', href: './builder-drop-zone' },
+    { label: 'DropTargetBlockDirective', href: './drop-target-block' },
+    { label: 'DraggableDropBlockDirective', href: './draggable-drop-block' },
+  ]}
+/>
 
 <Usage selector="ngxBuilderBlockDropIndicator"/>
 

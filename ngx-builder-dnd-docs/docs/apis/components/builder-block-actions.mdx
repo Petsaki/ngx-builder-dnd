@@ -7,17 +7,15 @@ import Usage from '@site/src/components/Usage';
 
 # BuilderBlockActions
 
+:::tip Internal usage
+This component is primarily used **inside the library**.
+You usually won’t need to reference it directly in your code.
+:::
+
 ## Overview
 
 This component renders the action buttons for a builder block, including the **drag handle** and **settings menu**.
 It allows projection of custom templates for the drag button, settings button, and action buttons.
-
-:::note
-This component is **created dynamically** via the `BuilderBlockActionDirective`.
-Developers generally do **not** instantiate it manually.
-
-The examples below are provided to illustrate how the component behaves and how you might customize it if needed. They are intended to give you an idea of its API and template structure, but in most cases, your interaction will be through the directive.
-:::
 
 <Usage selector="ngx-drop-indicator"/>
 

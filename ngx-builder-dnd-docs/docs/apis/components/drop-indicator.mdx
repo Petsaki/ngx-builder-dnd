@@ -7,6 +7,11 @@ import Usage from '@site/src/components/Usage';
 
 # DropIndicator
 
+:::tip Internal usage
+This component is primarily used **inside the library**.
+You usually won’t need to reference it directly in your code.
+:::
+
 ## Overview
 
 The `DropIndicatorComponent` is a **visual helper** used inside the drag-and-drop system.
@@ -16,11 +21,6 @@ It renders a styled line that indicates the exact drop position (before, after, 
 - Displays a drop line based on the drag target `edge`.
 - Calculates orientation (`horizontal` or `vertical`) automatically.
 - Styles are applied through dynamic CSS variables and classes.
-
-:::note
-This component is used internally by the library.
-You typically don’t need to interact with it directly.
-:::
 
 <Usage selector="ngx-drop-indicator"/>
 

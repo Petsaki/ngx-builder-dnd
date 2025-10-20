@@ -7,9 +7,17 @@ import Usage from '@site/src/components/Usage';
 
 # DragDropBlockBase
 
-:::tip Note
-Before using or extending `DragDropBlockBase`, we strongly recommend reading the [Pragmatic Drag and Drop documentation](https://atlaskit.atlassian.com/packages/pragmatic-drag-and-drop) to understand the concepts of draggable and droppable elements. This base class wraps Pragmatic DnD logic to make elements both draggable and droppable.
+:::tip
+Before using or extending `DragDropBlockBase`, make sure you’re familiar with the concepts of
+[Pragmatic Drag and Drop](https://atlassian.design/components/pragmatic-drag-and-drop/).
+This class builds directly on top of Atlassian’s drag-and-drop primitives and is designed to integrate with them.
 :::
+
+## Overview
+
+`DragDropBlockBase` is an abstract class that extends [`BaseDropBlock`](./base-drop-block.mdx) and provides a foundation for builder blocks that are **both draggable and drop targets**.
+
+Drag-drop directives extend this class internally, so most developers will interact with it indirectly through higher-level directives and components.
 
 <Usage selector="DragDropBlockBase"/>
 

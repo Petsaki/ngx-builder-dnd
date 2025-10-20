@@ -4,6 +4,7 @@ title: "Builder Block Hover"
 ---
 
 import Usage from '@site/src/components/Usage';
+import RequiredDirectives from '@site/src/components/RequiredDirectives';
 
 # ngxBuilderBlockHover
 
@@ -14,12 +15,13 @@ This directive manages hover styles and works together with the hover service, w
 
 It works with the following directives — you must provide one of them on the element, otherwise an error is thrown:
 
-:::danger Required Directives
-`BuilderBlockHoverDirective` **must** be used on an element that has **one of the following directives**:
-
-- [`DropTargetBlockDirective`](./drop-target-block.mdx)
-- [`DraggableDropBlockDirective`](./draggable-drop-block.mdx)
-:::
+<RequiredDirectives
+  name="BuilderBlockHoverDirective"
+  directives={[
+    { label: 'DropTargetBlockDirective', href: './drop-target-block' },
+    { label: 'DraggableDropBlockDirective', href: './draggable-drop-block' },
+  ]}
+/>
 
 
 <Usage selector="ngxBuilderBlockHover"/>

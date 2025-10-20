@@ -7,11 +7,17 @@ import Usage from '@site/src/components/Usage';
 
 # DropTargetBase
 
-:::tip Note
-Before using or extending `DropTargetBase`, it’s highly recommended to read the documentation of [Pragmatic Drag and Drop](https://atlaskit.atlassian.com/packages/pragmatic-drag-and-drop) so you understand the underlying behavior and concepts.
+:::tip
+Before using or extending `DropTargetBase`, make sure you’re familiar with the concepts of
+[Pragmatic Drag and Drop](https://atlassian.design/components/pragmatic-drag-and-drop/).
+This class builds directly on top of Atlassian’s drag-and-drop primitives and is designed to integrate with them.
 :::
 
-`DropTargetBase` is an abstract class that extends [`BaseDropBlock`](./base-drop-block.mdx) and provides a foundation for drop-target functionality in builder blocks. This is the class that drop-target directives extend internally.
+## Overview
+
+`DropTargetBase` is an abstract class that extends [`BaseDropBlock`](./base-drop-block.mdx) and provides a foundation for **drop-target functionality** in builder blocks.
+
+Drop-target directives extend this class internally, so most developers interact with it indirectly through the higher-level directives and components.
 
 <Usage selector="DropTargetBase"/>
 
