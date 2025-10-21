@@ -20,9 +20,9 @@ export interface TreeItem<T = any> {
 ```
 Represents a **single node in the tree**.
 
-- **`id`** — Unique identifier for the node.
+- **`id`**: Unique identifier for the node.
 
-- **`children`** — Optional list of nested tree items.
+- **`children`**: Optional list of nested tree items.
 
 `TreeItem` is the **base type of the tree**.
 
@@ -41,9 +41,9 @@ export type TreeState = {
 
 Represents the **state of the tree** at any point in time.
 
-- **`data`** — The current tree structure (`TreeItem[]`).
+- **`data`**: The current tree structure (`TreeItem[]`).
 
-- **`lastAction`** — The last `TreeAction` applied (or `null` if none).
+- **`lastAction`**: The last `TreeAction` applied (or `null` if none).
 
 This is the ground state used across the drag-and-drop system.
 
@@ -76,17 +76,17 @@ export type TreeAction =
 
 Represents an **operation performed on the tree**.
 
-- **`instruction`** — Apply a drag-and-drop instruction.
+- **`instruction`**: Apply a drag-and-drop instruction.
 
-- **`add`** — Insert a new item.
+- **`add`**: Insert a new item.
 
-- **`toggle`** — Toggle expand/collapse state.
+- **`toggle`**: Toggle expand/collapse state.
 
-- **`expand`** — Force expand a node.
+- **`expand`**: Force expand a node.
 
-- **`collapse`** — Force collapse a node.
+- **`collapse`**: Force collapse a node.
 
-- **`modal-move`** — Reorder items using a modal input.
+- **`modal-move`**: Reorder items using a modal input.
 
 
 :::tip Extending `TreeAction`

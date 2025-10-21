@@ -19,13 +19,13 @@ export type DragState = 'idle' | 'is-dragging' | 'preview' | 'is-dragging-over';
 
 Represents the possible states of a draggable item during drag-and-drop:
 
-- **`idle`** — The item is not being dragged.
+- **`idle`**: The item is not being dragged.
 
-- **`is-dragging`** — The item is actively being dragged.
+- **`is-dragging`**: The item is actively being dragged.
 
-- **`preview`** — The item is shown as a preview before dropping.
+- **`preview`**: The item is shown as a preview before dropping.
 
-- **`is-dragging-over`** — The item is being dragged over a valid drop-zone.
+- **`is-dragging-over`**: The item is being dragged over a valid drop-zone.
 
 ---
 
@@ -39,9 +39,9 @@ export type TDraggableData<TType> = {
 
 The base type for draggable items.
 
-- **`type`** — The identifier used to classify the draggable item.
+- **`type`**: The identifier used to classify the draggable item.
 
-- **`icon?`** — Optional icon name to visually represent the item.
+- **`icon?`**: Optional icon name to visually represent the item.
 
 :::tip Extending `TDraggableData<TType>`
 You can freely extend `TDraggableData` to include custom fields (e.g., labels, colors).

@@ -9,7 +9,7 @@ import Usage from '@site/src/components/Usage';
 # Template Helper Directives
 
 These directives are **helpers for Angular templates**.  
-They don’t add new runtime behavior — instead, they allow Angular’s type system to correctly infer the `$implicit` variable type inside your `ng-template`.
+They don’t add new runtime behavior but instead, they allow Angular’s type system to correctly infer the `$implicit` variable type inside your `ng-template`.
 
 They exist mostly for **developer experience** and **type safety**, but since many of your templates will rely on them, I document them here together.
 
