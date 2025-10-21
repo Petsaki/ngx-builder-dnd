@@ -31,16 +31,20 @@ This component supports:
 
 ### Type Parameters
 
-`TType`: Defines the type of draggable item that the target accepts.
+| Name    | Description                                           |
+|---------|-------------------------------------------------------|
+| `TType` | Defines the type of draggable item that the target accepts. |
+
 
 ### Inputs
 
-| Input                   | Type                                                         | Default  | Required | Description |
-|--------------------------|--------------------------------------------------------------|----------|----------|-------------|
-| `draggableItem`          | `TDraggableData<TType>`                                     | —        | **Yes**   | The draggable item’s data. Usually includes `type` (identifier) and `icon` (visual representation). |
-| `customDraggableTemplate`| `TemplateRef<{ $implicit: TDraggableData<TType> }>`          | —        | No    | Custom template for rendering the item. Falls back to the default template if not provided. |
-| `customPreviewComponent` | <code>Type&lt;<br/>PreviewComponent&lt;<br/>TDraggableData&gt;TType>>></code>              | —        | No    | A custom Angular component for rendering the drag preview. Defaults to `DragItemPreviewComponent`. |
-| `useBrowserPreview`      | `boolean \| string`                                         | `false`  | No    | When `true`, uses the browser’s native drag preview. When `false`, uses default or custom preview. Accepts both `boolean` and `string`. |
+| Name                                                                 | Default | Description                                                                                                         |
+|----------------------------------------------------------------------|---------|---------------------------------------------------------------------------------------------------------------------|
+| `draggableItem: TDraggableData<TType>`                               | -       | The draggable item’s data. Usually includes `type` (identifier) and `icon` (visual representation).                 |
+| `customDraggableTemplate: TemplateRef<{ $implicit: TDraggableData<TType> }>` | -       | Custom template for rendering the item. Falls back to the default template if not provided.                          |
+| <code>customPreviewComponent: Type&lt;<br/>PreviewComponent&lt;<br/>TDraggableData&gt;TType>>></code> | -       | A custom Angular component for rendering the drag preview. Defaults to `DragItemPreviewComponent`.                  |
+| `useBrowserPreview: boolean \| string`                               | `false` | When `true`, uses the browser’s native drag preview. When `false`, uses default or custom preview. Accepts both `boolean` and `string`. |
+
 ---
 
 ## Examples

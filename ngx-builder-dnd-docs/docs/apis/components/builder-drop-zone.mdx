@@ -20,18 +20,20 @@ Integrates with the drag-and-drop system and the `BuilderBlocksSandbox` service.
 
 ### Type Parameters
 
-`T extends BlockTreeItem<any>`: Defines the type of block that the target accepts.
+| Name                                | Description                                           |
+|------------------------------------|-------------------------------------------------------|
+| `T extends BlockTreeItem<any>`      | Defines the type of block that the target accepts.   |
 
 
 ### Inputs
 
-| Input             | Type                                          | Default | Description                                                                  |
-| ----------------- | --------------------------------------------- | ------- | ---------------------------------------------------------------------------- |
-| `list`            | `T[]`                                         | `[]`    | The list of blocks to render inside the drop zone.                           |
-| `createItem`      | `(source: ElementDragPayload) => T`           | —       | Factory function that creates a new block (`BlockTreeItem`) from a drag payload.  |
-| `allowedBlocks`   | `Array<string \| number> \| undefined`        | —       | Restricts which block types can be dropped.                                  |
-| `contentTemplate` | `TemplateRef<BuilderBlockTemplateContext<T>>` | —       | Required template used to render blocks. Must use `ngxBuilderBlockTemplate`. |
-| `emptyTemplate`   | `TemplateRef<any>`                            | —       | Optional template to render when no blocks exist.                            |
+| Name                                                   | Default | Description                                                                 |
+|--------------------------------------------------------|---------|-----------------------------------------------------------------------------|
+| `list: T[]`                                            | `[]`    | The list of blocks to render inside the drop zone.                          |
+| `createItem: (source: ElementDragPayload) => T`       | -       | Factory function that creates a new block (`BlockTreeItem`) from a drag payload. |
+| `allowedBlocks: Array<string \| number> \| undefined` | -       | Restricts which block types can be dropped.                                 |
+| `contentTemplate: TemplateRef<BuilderBlockTemplateContext<T>>` | - | Required template used to render blocks. Must use `ngxBuilderBlockTemplate`. |
+| `emptyTemplate: TemplateRef<any>`                      | -       | Optional template to render when no blocks exist.                           |
 
 ---
 

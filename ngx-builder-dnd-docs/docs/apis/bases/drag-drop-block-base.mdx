@@ -39,11 +39,11 @@ export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> exten
 
 ### Observable Properties
 
-| Property       | Type                       | Description                                                  |
-| -------------- | -------------------------- | ------------------------------------------------------------ |
-| `dropTarget$`  | `Observable<DragState>`    | Emits the current drag state for the drop target.            |
-| `isDragging$`  | `Observable<boolean>`      | Emits `true` when the block is being dragged.                |
-| `closestEdge$` | `Observable<Edge \| null>` | Emits the closest edge during dragging, or `null` otherwise. |
+| Name                                | Description                                                  |
+|------------------------------------|--------------------------------------------------------------|
+| `dropTarget$: Observable<DragState>` | Emits the current drag state for the drop target.           |
+| `isDragging$: Observable<boolean>`  | Emits `true` when the block is being dragged.               |
+| `closestEdge$: Observable<Edge \| null>` | Emits the closest edge during dragging, or `null` otherwise. |
 
 ---
 

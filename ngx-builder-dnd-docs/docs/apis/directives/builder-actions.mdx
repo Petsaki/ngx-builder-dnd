@@ -31,30 +31,30 @@ This directive extends `BaseBlockActionsDirective` and integrates with the follo
 
 ### Type Parameters
 
-| Parameter   | Default             | Description                       |
-| ----------- | ------------------- | --------------------------------- |
-| `TActionId` | `DefaultActionType` | The type of action IDs used for the `actionButtons` array and `actionTriggered` event. Can be extended with custom string union types. |
+| Name                               | Description                                                                                          |
+|-----------------------------------|------------------------------------------------------------------------------------------------------|
+| `TActionId: DefaultActionType`     | The type of action IDs used for the `actionButtons` array and `actionTriggered` event. Can be extended with custom string union types. |
 
 
 ### Inputs
 
-| Input                    | Type    | Default | Required | Description                                      |
-| ------------------------ | ------- | ------- | -------- | ------------------------------------------------ |
-| `inlineActionsInput`     | `boolean`                                                   | `true`           | no       | If `true`, renders actions inline with the block. Accepts boolean or string. |
-| `restrictDragToHandle`   | `boolean`                                                   | `false`          | no       | If `true`, dragging is restricted to the drag handle element.                |
-| `showDragHandle`         | `boolean`                                                   | `true`           | no       | Controls whether the drag handle is shown.                                   |
-| `showSettingsButton`     | `boolean`                                                   | `true`           | no       | Controls whether the settings button is shown.                               |
-| `actionButtons`          | [`BlockAction<TActionId>[]`](#types)                        | [`defaultActions`](#defaultactions) | no       | Array of block action definitions to render.                                 |
-| `dragButtonTemplate`     | `TemplateRef<any>`                                          | —                | no       | Template for the drag handle button.                                |
-| `settingsButtonTemplate` | `TemplateRef<any>`                                          | —                | no       | Template for the settings button.                                   |
-| `actionButtonTemplate`   | <code>TemplateRef&lt;<br/>BuilderBlockActionTemplateContext&lt;<br/>TActionId&gt;<br/>&gt;</code> | —                | no       | Template for each action button.                                    |
+| Name                                                                 | Default                                | Description                                                                                   |
+|----------------------------------------------------------------------|----------------------------------------|-----------------------------------------------------------------------------------------------|
+| `inlineActionsInput: boolean`                                        | `true`                                 | If `true`, renders actions inline with the block. Accepts boolean or string.                  |
+| `restrictDragToHandle: boolean`                                      | `false`                                | If `true`, dragging is restricted to the drag handle element.                                 |
+| `showDragHandle: boolean`                                            | `true`                                 | Controls whether the drag handle is shown.                                                   |
+| `showSettingsButton: boolean`                                        | `true`                                 | Controls whether the settings button is shown.                                               |
+| `actionButtons: BlockAction<TActionId>[]`                            | [`defaultActions`](#defaultactions)   | Array of block action definitions to render.                                                 |
+| `dragButtonTemplate: TemplateRef<any>`                                | -                                      | Template for the drag handle button.                                                         |
+| `settingsButtonTemplate: TemplateRef<any>`                            | -                                      | Template for the settings button.                                                           |
+| <code>actionButtonTemplate: TemplateRef&lt;<br/>BuilderBlockActionTemplateContext&lt;<br/>TActionId&gt;<br/>&gt;</code> | -                                      | Template for each action button.          |
 
 
 ### Outputs
 
-| Output            | Type                      | Description                                           |
-| ----------------- | ------------------------- | ----------------------------------------------------- |
-| `actionTriggered` | `EventEmitter<TActionId>` | Emits the action ID when a block action is triggered. |
+| Name                               | Description                                           |
+|------------------------------------|-------------------------------------------------------|
+| `actionTriggered: EventEmitter<TActionId>` | Emits the action ID when a block action is triggered. |
 
 ---
 

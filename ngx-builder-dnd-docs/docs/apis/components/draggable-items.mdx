@@ -27,11 +27,11 @@ It simplifies working with multiple [`DraggableItemComponent`](./draggable-item)
 
 ### Inputs
 
-| Name                   | Type                                           | Required | Description |
-|------------------------|-----------------------------------------------|----------|-------------|
-| `draggableItemList`    | `TDraggableData<TType>[]`                     | **yes** | The array of items to render as draggable. |
-| `customPreviewComponent` | `Type<PreviewComponent<TDraggableData<TType>>>` | no | A custom Angular component used for drag preview. |
-| `useBrowserPreview`    | `boolean \| string`                           | no | If `true`, uses the native browser drag preview instead of a custom one. |
+| Name                                                        | Default | Description                                                                                  |
+|-------------------------------------------------------------|---------|----------------------------------------------------------------------------------------------|
+| `draggableItemList: TDraggableData<TType>[]`               | -       | The array of items to render as draggable.                                                   |
+| `customPreviewComponent: Type<PreviewComponent<TDraggableData<TType>>>` | -       | A custom Angular component used for drag preview.                                           |
+| `useBrowserPreview: boolean \| string`                     | -       | If `true`, uses the native browser drag preview instead of a custom one.                    |
 
 ---
 

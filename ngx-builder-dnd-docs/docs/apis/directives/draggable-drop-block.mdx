@@ -22,17 +22,20 @@ Multiple instances can be used on the same page.
 
 ### Type Parameters
 
-`T extends BlockTreeItem<any>`: Defines the type of block managed by this directive.
+| Name                                | Description                                         |
+|------------------------------------|-----------------------------------------------------|
+| `T extends BlockTreeItem<any>`      | Defines the type of block managed by this directive. |
+
 
 ### Inputs
 
-| Input | Type | Default | Required | Description |
-|---|---|---|---|---|
-| `block` | `T` | — | **yes** | The block instance managed by this directive. Enables drag-and-drop interactions for this block. |
-| `allowedBlocks` | `Array<string \| number>` | — | no | Defines which block types are allowed to be dropped on this block. |
-| `customDragHandleElement` | `HTMLElement` | — | no | Element to be used as the drag handle instead of the block container. |
-| `customPreviewComponent` | `Type<PreviewComponent<T>>` | — | no | Custom component to render a drag preview for this block. |
-| `useBrowserPreview` | `boolean` | `false` | no | If `true`, the directive uses the browser's native drag preview instead of a custom one. |
+| Name                                              | Default | Description                                                                                               |
+|---------------------------------------------------|---------|-----------------------------------------------------------------------------------------------------------|
+| `block: T`                                        | -       | The block instance managed by this directive. Enables drag-and-drop interactions for this block.         |
+| `allowedBlocks: Array<string \| number>`         | -       | Defines which block types are allowed to be dropped on this block.                                       |
+| `customDragHandleElement: HTMLElement`           | -       | Element to be used as the drag handle instead of the block container.                                     |
+| `customPreviewComponent: Type<PreviewComponent<T>>` | -       | Custom component to render a drag preview for this block.                                                |
+| `useBrowserPreview: boolean`                     | `false` | If `true`, the directive uses the browser's native drag preview instead of a custom one.                |
 
 ---
 

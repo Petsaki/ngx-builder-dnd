@@ -33,18 +33,24 @@ private findBuilderBlock(target: HTMLElement): HTMLElement | null {
 
 ## API Reference
 
+### Observable
+
+| Name                                         | Description                                                  |
+|---------------------------------------------|--------------------------------------------------------------|
+| `_hoveredBlock$: BehaviorSubject<HTMLElement \| null>` | Internal subject holding the currently hovered element.      |
+
 
 ### Properties
 
-| Property             | Type                                   | Description                                                  |
-| -------------------- | -------------------------------------- | ------------------------------------------------------------ |
-| `BUILDER_BLOCK_ATTR` | `string`                               | The attribute used to mark hoverable builder block elements. |
-| `_hoveredBlock$`     | `BehaviorSubject<HTMLElement \| null>` | Internal subject holding the currently hovered element.      |
+| Name                                         | Description                                                  |
+|---------------------------------------------|--------------------------------------------------------------|
+| `BUILDER_BLOCK_ATTR: string`                | The attribute used to mark hoverable builder block elements. |
+
 
 
 ### Methods
 
-| Method            | Parameters                     | Returns                           | Description                                              |
+| Name            | Parameters                     | Returns                           | Description                                              |
 | ----------------- | ------------------------------ | --------------------------------- | -------------------------------------------------------- |
 | `setHoveredBlock` | `blockEl: HTMLElement \| null` | `void`                            | Sets the currently hovered block.                        |
-| `hovered$`        | —                              | `Observable<HTMLElement \| null>` | Observable emitting the currently hovered block element. |
+| `hovered$`        | -                              | `Observable<HTMLElement \| null>` | Observable emitting the currently hovered block element. |

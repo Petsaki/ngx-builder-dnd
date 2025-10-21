@@ -24,28 +24,27 @@ The `BuilderBlocksSandbox` is the **core service that manages the tree state** o
 
 ### Observables
 
-| Property | Type                    | Description                                       |
-| -------- | ----------------------- | ------------------------------------------------- |
-| `tree$`  | `Observable<TreeState>` | Emits the current tree state whenever it changes. |
-
+| Name                        | Description                                       |
+|-----------------------------|---------------------------------------------------|
+| `tree$: Observable<TreeState>` | Emits the current tree state whenever it changes. |
 
 
 ### Properties
 
-| Property | Type        | Description                                  |
-| -------- | ----------- | -------------------------------------------- |
-| `tree`   | `TreeState` | Returns the current value of the tree state. |
+| Name               | Description                                  |
+|-------------------|----------------------------------------------|
+| `tree: TreeState`  | Returns the current value of the tree state. |
 
 
 ### Methods
 
-| Method              | Signature                                                                 | Description                                                                                                                                                                                |
-| ------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `setList`           | `(list: TreeItem[]) => void`                                              | Replaces the current tree state with a new list of `TreeItem`s.                                                                                                                            |
-| `dispatch`          | `(action: TreeAction) => void`                                            | Applies a `TreeAction` to the tree state.                                                                                                                                                  |
-| `getMoveTargets`    | `({ itemId }: { itemId: string }) => TreeItem[]`                          | Returns all tree items except the one with the given `itemId`, useful for determining valid drop targets.                                                                                  |
-| `getChildrenOfItem` | `(itemId: string) => TreeItem[]`                                          | Returns the children of a specific tree item by `id`. If `itemId` is empty, returns the root tree data.                                                                                    |
-| `applyTreeAction`   | `protected (treeItems: TreeItem[], treeAction: TreeAction) => TreeItem[]` | Applies a `TreeAction` to a list of `TreeItem`s. **Overridable for advanced users**. Uses the library’s utils (`insertBefore`, `insertAfter`, `insertChild`, `remove`) to modify the tree. |
+| Name              | Parameters                                | Returns                       | Description                                                                                                                                                                                |
+|------------------|-------------------------------------------|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `setList`         | `list: TreeItem[]`                        | `void`                        | Replaces the current tree state with a new list of `TreeItem`s.                                                                                                                            |
+| `dispatch`        | `action: TreeAction`                      | `void`                        | Applies a `TreeAction` to the tree state.                                                                                                                                                  |
+| `getMoveTargets`  | `{ itemId: string }`                      | `TreeItem[]`                  | Returns all tree items except the one with the given `itemId`, useful for determining valid drop targets.                                                                                  |
+| `getChildrenOfItem` | `itemId: string`                         | `TreeItem[]`                  | Returns the children of a specific tree item by `id`. If `itemId` is empty, returns the root tree data.                                                                                    |
+| `applyTreeAction` | `treeItems: TreeItem[], treeAction: TreeAction` | `TreeItem[]`                  | Applies a `TreeAction` to a list of `TreeItem`s. **Overridable for advanced users**. Uses the library’s utils (`insertBefore`, `insertAfter`, `insertChild`, `remove`) to modify the tree. |
 
 
 ### Types

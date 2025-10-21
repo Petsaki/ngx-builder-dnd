@@ -26,9 +26,9 @@ This directive is used to strongly type the `$implicit` context of draggable ite
 ### API Reference
 
 #### Inputs
-| Name                   | Type           | Description                                         |
-| ---------------------- | -------------- | --------------------------------------------------- |
-| `ngxDraggableTemplate` | `TDraggable[]` | The list of draggable items bound to this template. |
+| Name                                | Default | Description                                         |
+|-------------------------------------|---------|-----------------------------------------------------|
+| `ngxDraggableTemplate: TDraggable[]` | -       | The list of draggable items bound to this template. |
 
 
 #### Context
@@ -68,9 +68,9 @@ This directive helps type the `$implicit` context when working with builder bloc
 ---
 
 #### Inputs
-| Name                      | Type              | Description                        |
-| ------------------------- | ----------------- | ---------------------------------- |
-| `ngxBuilderBlockTemplate` | `TreeItem<any>[]` | Array of builder block tree items. |
+| Name                                     | Default | Description                        |
+|------------------------------------------|---------|------------------------------------|
+| `ngxBuilderBlockTemplate: TreeItem<any>[]` | -       | Array of builder block tree items. |
 
 
 #### Context
@@ -110,9 +110,9 @@ This directive provides typing support for block actions.
 ### API Reference
 
 #### Inputs
-| Name                            | Type                       | Description                                 |
-| ------------------------------- | -------------------------- | ------------------------------------------- |
-| `ngxBuilderBlockActionTemplate` | `BlockAction<TActionId>[]` | Array of actions to render in the template. |
+| Name                                         | Default | Description                                 |
+|----------------------------------------------|---------|---------------------------------------------|
+| `ngxBuilderBlockActionTemplate: BlockAction<TActionId>[]` | -       | Array of actions to render in the template. |
 
 
 #### Context

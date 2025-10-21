@@ -22,14 +22,18 @@ This directive extends **[DropTargetBase](./../../category/api)** for core drag-
 
 ### Type Parameters
 
-`T extends BlockTreeItem<any>`: Defines the type of block that the target accepts.
+| Name                                | Description                                         |
+|------------------------------------|-----------------------------------------------------|
+| `T extends BlockTreeItem<any>`      | Defines the type of block that the target accepts. |
+
 
 ### Inputs
 
-| Input | Type | Default | Required | Description |
-|---|---|---|---|---|
-| `block`               | `T`                                      | —    | **yes** | The block instance associated with this target. The directive manages drop interactions for this block. |
-| `allowedBlocks`      | `Array<string \| number>`                   | —       | no | Defines which block types are allowed to be dropped on this target. |
+| Name                                   | Default | Description                                                                                                    |
+|----------------------------------------|----------|----------------------------------------------------------------------------------------------------------------|
+| `block: T`                             | -        | The block instance associated with this target. The directive manages drop interactions for this block.        |
+| `allowedBlocks: Array<string \| number>` | -        | Defines which block types are allowed to be dropped on this target.                                            |
+
 
 ---
 

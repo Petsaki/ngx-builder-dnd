@@ -40,20 +40,20 @@ export abstract class DropTargetBase<T extends BlockTreeItem<any, any>> extends 
 
 ### Observables
 
-| Property       | Type                          | Description                                       |
-| -------------- | ----------------------------- | ------------------------------------------------- |
-| `dropTarget$`  | `Observable<DragState>`       | Emits the current drag state of the drop target.  |
-| `isDragging$`  | `Observable<boolean>`         | Emits whether an item is currently being dragged. |
-| `closestEdge$` | `Observable<Edge \| null>`    | Emits the closest edge during a drag-over event. |
+| Name                                | Description                                       |
+|------------------------------------|---------------------------------------------------|
+| `dropTarget$: Observable<DragState>` | Emits the current drag state of the drop target.  |
+| `isDragging$: Observable<boolean>`  | Emits whether an item is currently being dragged. |
+| `closestEdge$: Observable<Edge \| null>` | Emits the closest edge during a drag-over event. |
 
 ### Overridden Methods
 
-| Method                | Description                                                                                        |
-| --------------------- | -------------------------------------------------------------------------------------------------- |
-| `getDropEdges()`      | Returns the allowed edges for dropping. If the block has no children, returns `['top']`.           |
-| `getDropOperations()` | Returns drop operations. If the block has no children, `combine` is marked as available.           |
-| `combineDragDrop()`   | Initializes the drop target and combines it with Pragmatic DnD’s `combine`.                        |
-| `shouldHandleDrag()`  | Returns whether this block should handle dragging. Only handles drag if the block has no children. |
+| Name                | Parameters | Returns                                      | Description                                                                                        |
+|--------------------|------------|---------------------------------------------|----------------------------------------------------------------------------------------------------|
+| `getDropEdges`      | -          | `Edge[]`                                    | Returns the allowed edges for dropping. If the block has no children, returns `['top']`.           |
+| `getDropOperations` | -          | `DropOperations`                             | Returns drop operations. If the block has no children, `combine` is marked as available.           |
+| `combineDragDrop`   | -          | `abstract ReturnType<typeof combine>`        | Initializes the drop target and combines it with Pragmatic DnD’s `combine`.                        |
+| `shouldHandleDrag`  | -          | `abstract boolean`                           | Returns whether this block should handle dragging. Only handles drag if the block has no children. |
 
 ---
 

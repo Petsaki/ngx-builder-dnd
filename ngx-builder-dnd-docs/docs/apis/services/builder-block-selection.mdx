@@ -20,19 +20,19 @@ It is used when blocks are selected, either via click, double-click, or programm
 
 ### Properties
 
-| Property           | Type                        | Description                                               |
-| ------------------ | --------------------------- | --------------------------------------------------------- |
-| `_selectedItem$`   | `BehaviorSubject<SelectedItem \| null>` | Internal subject holding the currently selected item.    |
+| Name                                               | Description                                               |
+|---------------------------------------------------|-----------------------------------------------------------|
+| `_selectedItem$: BehaviorSubject<SelectedItem \| null>` | Internal subject holding the currently selected item.    |
 
 
 ### Methods
 
-| Method                 | Parameters                               | Returns                       | Description                                                   |
+| Name                 | Parameters                               | Returns                       | Description                                                   |
 | ---------------------- | ---------------------------------------- | ----------------------------- | ------------------------------------------------------------- |
-| `selectedItem$`        | —                                        | `Observable<SelectedItem \| null>` | Observable emitting the currently selected block item.       |
+| `selectedItem$`        | -                                        | `Observable<SelectedItem \| null>` | Observable emitting the currently selected block item.       |
 | `selectItem`           | `itemId: string, element?: HTMLElement`  | `void`                        | Marks a block as selected.                                    |
-| `clearSelection`       | —                                        | `void`                        | Clears the current selection.                                 |
-| `getCurrentSelection`  | —                                        | `SelectedItem \| null`        | Returns the currently selected block item synchronously.     |
+| `clearSelection`       | -                                        | `void`                        | Clears the current selection.                                 |
+| `getCurrentSelection`  | -                                        | `SelectedItem \| null`        | Returns the currently selected block item synchronously.     |
 
 
 ### Types

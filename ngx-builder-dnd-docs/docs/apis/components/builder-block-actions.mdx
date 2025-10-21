@@ -25,23 +25,23 @@ It allows projection of custom templates for the drag button, settings button, a
 
 ### Inputs
 
-| Name | Type | Default | Description |
-|------|------|---------|-------------|
-| `show` | `boolean` | `false` | Show or hide the action buttons wrapper. |
-| `inlineActionsInput` | `boolean` | `false` | Render action buttons inline if true. |
-| `showDragHandle` | `boolean` | `true` | Show or hide the drag handle button. |
-| `showSettingsButton` | `boolean` | `true` | Show or hide the settings menu button. |
-| `actionButtons` | `BlockAction<TActionId>[]` | `undefined` | Array of action buttons for the settings menu. |
-| `dragButtonTemplate` | `TemplateRef<any>` | `undefined` | Optional custom template for the drag button. |
-| `settingsButtonTemplate` | `TemplateRef<any>` | `undefined` | Optional custom template for the settings button. |
-| `actionButtonTemplate` | <code>TemplateRef&lt;<br/>BuilderBlockActionTemplateContext&lt;<br/>TActionId>></code> | `undefined` | Optional custom template for the menu action buttons. |
+| Name                                                                 | Default     | Description                                                                                 |
+|----------------------------------------------------------------------|------------|---------------------------------------------------------------------------------------------|
+| `show: boolean`                                                      | `false`    | Show or hide the action buttons wrapper.                                                    |
+| `inlineActionsInput: boolean`                                        | `false`    | Render action buttons inline if true.                                                      |
+| `showDragHandle: boolean`                                            | `true`     | Show or hide the drag handle button.                                                      |
+| `showSettingsButton: boolean`                                        | `true`     | Show or hide the settings menu button.                                                    |
+| `actionButtons: BlockAction<TActionId>[]`                            | -          | Array of action buttons for the settings menu.                                             |
+| `dragButtonTemplate: TemplateRef<any>`                                | -          | Optional custom template for the drag button.                                             |
+| `settingsButtonTemplate: TemplateRef<any>`                            | -          | Optional custom template for the settings button.                                         |
+| `actionButtonTemplate: TemplateRef<BuilderBlockActionTemplateContext<TActionId>>` | -          | Optional custom template for the menu action buttons.                                     |
 
 
 ### Outputs
 
-| Name | Type | Description |
-|------|------|-------------|
-| `actionTriggered` | `EventEmitter<TActionId>` | Emits the ID of the action button clicked by the user. |
+| Name                                 | Description                                           |
+|--------------------------------------|-------------------------------------------------------|
+| `actionTriggered: EventEmitter<TActionId>` | Emits the ID of the action button clicked by the user. |
 
 ---
 
