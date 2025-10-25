@@ -1,4 +1,4 @@
-import { AfterViewInit, Directive, ElementRef, HostListener, Input, OnInit } from '@angular/core';
+import { AfterViewInit, Directive, ElementRef, HostListener, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { dropTargetForElements, monitorForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { BaseEventPayload, ElementDragPayload, ElementDragType } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
@@ -17,7 +17,7 @@ import { ClickOutsideDirective } from './click-outside.directive';
 @Directive({
   selector: '[ngxBuilderDropZone]',
 })
-export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOutsideDirective implements OnInit, AfterViewInit {
+export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOutsideDirective implements OnInit, AfterViewInit, OnChanges {
   @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
   @Input() allowedBlocks: Array<string | number> | undefined;
@@ -119,6 +119,12 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOuts
         },
       }),
     );
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['list']?.currentValue) {
+      this.builderBlocksSandbox.setList(this.list);
+    }
   }
 
   override emitClickOutside(): void {

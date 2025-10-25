@@ -49,7 +49,7 @@ import { BlockTreeItem } from '../../models/builder-blocks.model';
   styleUrls: ['./builder-drop-zone.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BuilderDropZoneComponent<T extends BlockTreeItem<any>> {
+export class BuilderDropZoneComponent<T extends BlockTreeItem> {
   @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
   @Input() allowedBlocks: Array<string | number> | undefined;

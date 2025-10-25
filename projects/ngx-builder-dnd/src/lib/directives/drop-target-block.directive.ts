@@ -5,7 +5,7 @@ import { DropTargetBase } from '../bases/drop-target-base';
 @Directive({
   selector: '[ngxDropTargetBlock]',
 })
-export class DropTargetBlockDirective<T extends BlockTreeItem<any, any>> extends DropTargetBase<T> implements OnInit, AfterViewInit, OnDestroy {
+export class DropTargetBlockDirective<T extends BlockTreeItem> extends DropTargetBase<T> implements OnInit, AfterViewInit, OnDestroy {
   @Input('ngxDropTargetBlock') block!: T;
   @Input() allowedBlocks!: Array<string | number> | undefined;
 

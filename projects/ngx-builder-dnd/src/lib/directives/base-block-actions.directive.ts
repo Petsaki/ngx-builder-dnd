@@ -27,7 +27,7 @@ export abstract class BaseBlockActionsDirective implements OnInit, OnDestroy {
   }
 
   protected removeDblClickListener?: () => void;
-  protected dropDirective: DraggableDropBlockDirective<BlockTreeItem<any, any>> | DropTargetBlockDirective<BlockTreeItem<any, any>>;
+  protected dropDirective: DraggableDropBlockDirective<BlockTreeItem> | DropTargetBlockDirective<BlockTreeItem>;
 
   protected readonly _destroy$ = new Subject<void>();
 
@@ -36,8 +36,8 @@ export abstract class BaseBlockActionsDirective implements OnInit, OnDestroy {
     protected renderer: Renderer2,
     protected builderBlockSelectionService: BuilderBlockSelectionService,
     @Optional() @Self() protected hostHover: BuilderBlockHoverDirective,
-    @Optional() @Self() protected builderBlock: DraggableDropBlockDirective<BlockTreeItem<any, any>>,
-    @Optional() @Self() protected dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem<any, any>>,
+    @Optional() @Self() protected builderBlock: DraggableDropBlockDirective<BlockTreeItem>,
+    @Optional() @Self() protected dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem>,
   ) {
     this.dropDirective = this.builderBlock ?? this.dropTargetBlockDirective;
 

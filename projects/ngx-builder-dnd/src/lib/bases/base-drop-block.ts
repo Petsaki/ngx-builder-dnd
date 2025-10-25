@@ -7,7 +7,7 @@ import { DragState, isDraggableData, TDraggableData } from '../models/draggable-
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { DropOperations } from '../models/drop-operations.model';
 
-export abstract class BaseDropBlock<T extends BlockTreeItem<any, any>> {
+export abstract class BaseDropBlock<T extends BlockTreeItem> {
   abstract element: HTMLElement;
   abstract block: T;
   abstract allowedBlocks: Array<string | number> | undefined;
@@ -56,7 +56,7 @@ export abstract class BaseDropBlock<T extends BlockTreeItem<any, any>> {
       isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
     }
 
-    if (isBlockData<any>(data)) {
+    if (isBlockData(data)) {
       isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
     }
 
