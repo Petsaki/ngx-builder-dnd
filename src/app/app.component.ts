@@ -45,13 +45,13 @@ export const draggableItemsStructures: DemoTDraggableData<EmailDropItem.Structur
     id: 'Col-1',
     type: EmailDropItem.Structure,
     tooltip: '100%',
-    icon: 'border_clear',
+    icon: './assets/icons/ngx_builder_dnd_logo.svg',
   },
   {
     id: 'Col-2',
     type: EmailDropItem.Structure,
     tooltip: '50% | 50%',
-    icon: 'border_clear',
+    icon: './assets/icons/ngx_builder_dnd_logo.svg',
   },
 ];
 
@@ -60,7 +60,7 @@ export const draggableItemsBlocks: DemoTDraggableData<EmailDropItem.Content, Con
     id: 'button',
     type: EmailDropItem.Content,
     tooltip: 'button',
-    icon: 'border_clear',
+    icon: './assets/icons/ngx_builder_dnd_logo.svg',
   },
 ];
 
