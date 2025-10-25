@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { EmailDropItem } from '../../app.component';
 import { BuilderService } from '../../services/builder.service';
 import { DefaultActionType } from '../../../../projects/ngx-builder-dnd/src/lib/models/block_action_model';
+import { ContentBlockItem } from '../../models/block.model';
 
 @Component({
   selector: 'app-block',
@@ -10,7 +11,7 @@ import { DefaultActionType } from '../../../../projects/ngx-builder-dnd/src/lib/
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BlockComponent {
-  @Input() block!: any;
+  @Input() block!: ContentBlockItem;
   allowedBlocks: EmailDropItem[] = [EmailDropItem.Content];
 
   constructor(private _builderService: BuilderService) {}
