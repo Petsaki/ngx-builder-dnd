@@ -15,11 +15,11 @@ import { PreviewComponent } from '../../models/preview_component.model';
  *
  * Example:
  * ```
- * <lp-draggable-items [draggableItemList]="items">
+ * <ngx-draggable-items [draggableItemList]="items">
  *   <ng-template [ngxDraggableTemplate]="items" let-item>
  *     <div>{{ item.label }}</div>
  *   </ng-template>
- * </lp-draggable-items>
+ * </ngx-draggable-items>
  * ```
  *
  * The `ngxDraggableTemplate` directive is required to register the template and allows

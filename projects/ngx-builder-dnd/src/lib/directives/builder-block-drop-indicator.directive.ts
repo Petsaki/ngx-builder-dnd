@@ -1,10 +1,10 @@
 import { ComponentRef, Directive, ElementRef, EnvironmentInjector, Self, Input, OnDestroy, OnInit, Optional, ViewContainerRef, OnChanges, SimpleChanges } from '@angular/core';
 import { combineLatest, Subscription } from 'rxjs';
 import { DropIndicatorComponent } from '../components/drop-indicator/drop-indicator.component';
-import { DraggableDropBlockDirective } from './draggable-drop-block.directive';
+import { DragDropZoneDirective } from './drag-drop-zone.directive';
 import { BlockTreeItem } from '../models/builder-blocks.model';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
-import { DropTargetBlockDirective } from './drop-target-block.directive';
+import { DropZoneDirective } from './drop-zone.directive';
 import { BuilderDropZoneDirective } from './builder-drop-zone.directive';
 import { TreeItem } from '../models/tree-state.model';
 
@@ -16,7 +16,7 @@ export class BuilderBlockDropIndicatorDirective implements OnInit, OnChanges, On
   @Input() customElementContainer?: HTMLElement;
   @Input() customDropIndicatorClass?: string;
 
-  private dropDirective: DraggableDropBlockDirective<BlockTreeItem> | DropTargetBlockDirective<BlockTreeItem> | BuilderDropZoneDirective<TreeItem<any>>;
+  private zoneDirective: DragDropZoneDirective<BlockTreeItem> | DropZoneDirective<BlockTreeItem> | BuilderDropZoneDirective<TreeItem<any>>;
   private indicatorRef?: ComponentRef<DropIndicatorComponent>;
   private subs = new Subscription();
 
@@ -26,16 +26,16 @@ export class BuilderBlockDropIndicatorDirective implements OnInit, OnChanges, On
     private elementRef: ElementRef<HTMLElement>,
     private viewContainerRef: ViewContainerRef,
     private injector: EnvironmentInjector,
-    @Optional() @Self() private blockDirective?: DraggableDropBlockDirective<BlockTreeItem>,
-    @Optional() @Self() private dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem>,
+    @Optional() @Self() private blockDirective?: DragDropZoneDirective<BlockTreeItem>,
+    @Optional() @Self() private dropZoneDirective?: DropZoneDirective<BlockTreeItem>,
     @Optional() @Self() private builderDropZoneDirective?: BuilderDropZoneDirective<TreeItem<any>>,
   ) {}
 
   ngOnInit(): void {
-    this.dropDirective = this.blockDirective ?? this.dropTargetBlockDirective ?? this.builderDropZoneDirective;
+    this.zoneDirective = this.blockDirective ?? this.dropZoneDirective ?? this.builderDropZoneDirective;
 
-    if (!this.dropDirective) {
-      throw Error('BuilderBlockDropIndicatorDirective: No compatible directive found. (BuilderDropZoneDirective or blockDirective or dropTargetBlockDirective)');
+    if (!this.zoneDirective) {
+      throw Error('BuilderBlockDropIndicatorDirective: No compatible directive found. (BuilderDropZoneDirective or blockDirective or DropZoneDirective)');
     }
 
     this.elementRef.nativeElement.classList.add(this.dropIndicatorClass);
@@ -51,10 +51,10 @@ export class BuilderBlockDropIndicatorDirective implements OnInit, OnChanges, On
   }
 
   private observeDropState(): void {
-    if (!this.dropDirective) return;
+    if (!this.zoneDirective) return;
     // this.showDropIndicator('top');
 
-    combineLatest([this.dropDirective.dropTarget$, this.dropDirective.closestEdge$]).subscribe(([state, edge]) => {
+    combineLatest([this.zoneDirective.dropTarget$, this.zoneDirective.closestEdge$]).subscribe(([state, edge]) => {
       if (state === 'is-dragging-over' && edge) {
         this.showDropIndicator(edge);
       } else {

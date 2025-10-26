@@ -7,12 +7,12 @@ import { DragState, isDraggableData, TDraggableData } from '../models/draggable-
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { DropOperations } from '../models/drop-operations.model';
 
-export abstract class BaseDropBlock<T extends BlockTreeItem> {
+export abstract class BaseDropZone<T extends BlockTreeItem> {
   abstract element: HTMLElement;
   abstract block: T;
   abstract allowedBlocks: Array<string | number> | undefined;
 
-  private readonly blockClass = 'lp-builder-drop-zone--block';
+  private readonly blockClass = 'ngx-builder-drop-zone--block';
 
   protected _dropTarget$ = new BehaviorSubject<DragState>('idle');
   protected _isDragging$ = new BehaviorSubject<boolean>(false);

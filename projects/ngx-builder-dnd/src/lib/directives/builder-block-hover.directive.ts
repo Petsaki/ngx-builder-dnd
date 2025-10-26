@@ -1,24 +1,24 @@
 import { Directive, ElementRef, Self, OnDestroy, OnInit, Optional, Renderer2 } from '@angular/core';
 import { BehaviorSubject, Observable, Subject, takeUntil } from 'rxjs';
 import { BuilderBlockSelectionService } from '../services/builder-block-selection.service';
-import { DraggableDropBlockDirective } from './draggable-drop-block.directive';
+import { DragDropZoneDirective } from './drag-drop-zone.directive';
 import { BlockTreeItem } from '../models/builder-blocks.model';
 import { BuilderBlockHoverService } from '../services/builder-block-hover.service';
-import { DropTargetBlockDirective } from './drop-target-block.directive';
+import { DropZoneDirective } from './drop-zone.directive';
 
 @Directive({
   selector: '[ngxBuilderBlockHover]',
 })
 export class BuilderBlockHoverDirective implements OnInit, OnDestroy {
   private readonly element: HTMLElement;
-  private readonly hoverClass = 'lp-builder-drop-zone--block__is-hovered';
-  private readonly activeClass = 'lp-builder-drop-zone--block__is-active';
+  private readonly hoverClass = 'ngx-builder-drop-zone--block__is-hovered';
+  private readonly activeClass = 'ngx-builder-drop-zone--block__is-active';
 
   private _isHovered$ = new BehaviorSubject<boolean>(false);
   private readonly _destroy$ = new Subject<void>();
 
   private isSelected = false;
-  private dropDirective: DraggableDropBlockDirective<BlockTreeItem> | DropTargetBlockDirective<BlockTreeItem>;
+  private zoneDirective: DragDropZoneDirective<BlockTreeItem> | DropZoneDirective<BlockTreeItem>;
 
   get isHovered$(): Observable<boolean> {
     return this._isHovered$;
@@ -29,17 +29,17 @@ export class BuilderBlockHoverDirective implements OnInit, OnDestroy {
     private renderer: Renderer2,
     private builderBlockSelectionService: BuilderBlockSelectionService,
     private hoverService: BuilderBlockHoverService,
-    @Optional() @Self() private builderBlock?: DraggableDropBlockDirective<BlockTreeItem>,
-    @Optional() @Self() private dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem>,
+    @Optional() @Self() private dragDropZoneDirective?: DragDropZoneDirective<BlockTreeItem>,
+    @Optional() @Self() private dropZoneDirective?: DropZoneDirective<BlockTreeItem>,
   ) {
     this.element = el.nativeElement;
   }
 
   ngOnInit(): void {
-    this.dropDirective = this.builderBlock ?? this.dropTargetBlockDirective;
+    this.zoneDirective = this.dragDropZoneDirective ?? this.dropZoneDirective;
 
-    if (!this.dropDirective) {
-      throw Error('BuilderBlockHoverDirective: No compatible directive found. (DraggableDropBlockDirective or dropTargetBlockDirective)');
+    if (!this.zoneDirective) {
+      throw Error('BuilderBlockHoverDirective: No compatible directive found. (DragDropZoneDirective or DropZoneDirective)');
     }
 
     this.el.nativeElement.setAttribute(this.hoverService.BUILDER_BLOCK_ATTR, '');
@@ -60,7 +60,7 @@ export class BuilderBlockHoverDirective implements OnInit, OnDestroy {
 
   subscribeToBlockSelection(): void {
     this.builderBlockSelectionService.selectedItem$.pipe(takeUntil(this._destroy$)).subscribe((selectedItem) => {
-      if (selectedItem?.itemId === this.dropDirective.block.id) {
+      if (selectedItem?.itemId === this.zoneDirective.block.id) {
         this.isSelected = true;
         this.renderer.addClass(this.element, this.hoverClass);
         this.renderer.addClass(this.element, this.activeClass);

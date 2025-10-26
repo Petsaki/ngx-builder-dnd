@@ -5,11 +5,11 @@ import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
 import { ComponentRef, Type, ViewContainerRef } from '@angular/core';
 import { DragItemPreviewComponent } from '../components/drag-item-preview/drag-item-preview.component';
-import { BaseDropBlock } from './base-drop-block';
+import { BaseDropZone } from './base-drop-zone';
 import { DropOperations } from '../models/drop-operations.model';
 import { PreviewComponent } from '../models/preview_component.model';
 
-export abstract class DragDropBlockBase<T extends BlockTreeItem> extends BaseDropBlock<T> {
+export abstract class DragDropZone<T extends BlockTreeItem> extends BaseDropZone<T> {
   abstract containerRef: ViewContainerRef;
   abstract customDragHandleElement: HTMLElement;
   abstract override allowedBlocks: Array<string | number> | undefined;

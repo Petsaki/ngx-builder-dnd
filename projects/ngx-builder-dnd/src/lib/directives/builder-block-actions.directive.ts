@@ -19,9 +19,9 @@ import { BuilderBlockHoverDirective } from './builder-block-hover.directive';
 import { BuilderBlockActionsComponent } from '../components/builder-block-actions/builder-block-actions.component';
 import { takeUntil } from 'rxjs';
 import { BuilderBlockSelectionService } from '../services/builder-block-selection.service';
-import { DraggableDropBlockDirective } from './draggable-drop-block.directive';
+import { DragDropZoneDirective } from './drag-drop-zone.directive';
 import { BlockTreeItem } from '../models/builder-blocks.model';
-import { DropTargetBlockDirective } from './drop-target-block.directive';
+import { DropZoneDirective } from './drop-zone.directive';
 import { BaseBlockActionsDirective } from './base-block-actions.directive';
 import { BlockAction, defaultActions, DefaultActionType } from '../models/block_action_model';
 import { BuilderBlockActionTemplateContext } from './builder-block-action-template.directive';
@@ -70,21 +70,21 @@ export class BuilderBlockActionsDirective<TActionId extends string = DefaultActi
     protected override renderer: Renderer2,
     protected override builderBlockSelectionService: BuilderBlockSelectionService,
     @Optional() @Self() protected override hostHover: BuilderBlockHoverDirective,
-    @Optional() @Self() protected override builderBlock: DraggableDropBlockDirective<BlockTreeItem>,
-    @Optional() @Self() protected override dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem>,
+    @Optional() @Self() protected override dragDropZoneDirective: DragDropZoneDirective<BlockTreeItem>,
+    @Optional() @Self() protected override dropZoneDirective?: DropZoneDirective<BlockTreeItem>,
   ) {
-    super(el, renderer, builderBlockSelectionService, hostHover, builderBlock, dropTargetBlockDirective);
+    super(el, renderer, builderBlockSelectionService, hostHover, dragDropZoneDirective, dropZoneDirective);
   }
 
   override onInit(): void {
-    if (this.builderBlock && this._restrictDragToHandle) {
+    if (this.dragDropZoneDirective && this._restrictDragToHandle) {
       this.initBlockActionsComponent();
     }
   }
 
   ngAfterViewInit(): void {
-    if (this.builderBlock && this._restrictDragToHandle) {
-      this.builderBlock.handle = this.componentRef.instance.dragButtonRef.nativeElement;
+    if (this.dragDropZoneDirective && this._restrictDragToHandle) {
+      this.dragDropZoneDirective.handle = this.componentRef.instance.dragButtonRef.nativeElement;
     }
   }
 
@@ -93,7 +93,7 @@ export class BuilderBlockActionsDirective<TActionId extends string = DefaultActi
       if (!this.actionButtons) {
         const defaultAction = actionType as DefaultActionType;
 
-        if (defaultAction === 'edit') this.builderBlockSelectionService.selectItem(this.dropDirective.block.id, this.el.nativeElement);
+        if (defaultAction === 'edit') this.builderBlockSelectionService.selectItem(this.zoneDirective.block.id, this.el.nativeElement);
       }
 
       this.actionTriggered.emit(actionType);
@@ -122,7 +122,7 @@ export class BuilderBlockActionsDirective<TActionId extends string = DefaultActi
     this.initBlockActionsComponent();
 
     this.componentRef.setInput('show', true);
-    this.componentRef.setInput('showDragHandle', this.dropTargetBlockDirective ? false : this.showDragHandle);
+    this.componentRef.setInput('showDragHandle', this.dropZoneDirective ? false : this.showDragHandle);
     this.componentRef.setInput('showSettingsButton', this.showSettingsButton);
   }
 

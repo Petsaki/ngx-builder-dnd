@@ -24,7 +24,7 @@ import { BlockTreeItem } from '../../models/builder-blocks.model';
  *
  * Example:
  * ```
- * <lp-builder-drop-zone
+ * <ngx-builder-drop-zone
  *   [list]="blockList$"
  *   [createItem]="createBlock"
  *   [contentTemplate]="blockTemplate"
@@ -37,7 +37,7 @@ import { BlockTreeItem } from '../../models/builder-blocks.model';
  *   <ng-template #emptyStateTemplate>
  *     <div>No blocks available.</div>
  *   </ng-template>
- * </lp-builder-drop-zone>
+ * </ngx-builder-drop-zone>
  * ```
  *
  * The `ngxBuilderBlockTemplate` directive is required to register the projected template,

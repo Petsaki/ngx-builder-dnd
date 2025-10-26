@@ -2,7 +2,7 @@
 
 $corner-radius: 2px
 
-.lp-builder-drop-zone
+.ngx-builder-drop-zone
   position: relative
   display: block
   box-sizing: border-box
@@ -30,11 +30,11 @@ $corner-radius: 2px
 
   // Marios TODO - Move it to global style if it will become a library.
   ::ng-deep
-    .lp-builder-drop-zone
+    .ngx-builder-drop-zone
       &__is-dragging
         > *:not(ngx-drop-indicator)
           opacity: 0.4
-        .lp-builder-drop-zone--block
+        .ngx-builder-drop-zone--block
           pointer-events: none
 
       &--block
@@ -50,7 +50,7 @@ $corner-radius: 2px
           border-radius: $corner-radius
           transition: box-shadow dnd.$block-border-transition-active
           z-index: 2
-        &.lp-builder-drop-zone--block
+        &.ngx-builder-drop-zone--block
           &__is-hovered
             &::before
               box-shadow: 0 0 0 dnd.$block-border-width-active dnd.$block-border-color-hover

@@ -1,8 +1,8 @@
 <!-- Move Button -->
-<ng-container *ngTemplateOutlet="actionButton; context: { $implicit: moveButton, buttonClass: 'lp-builder-block-actions--move' }"></ng-container>
+<ng-container *ngTemplateOutlet="actionButton; context: { $implicit: moveButton, buttonClass: 'ngx-builder-block-actions--move' }"></ng-container>
 
 <ng-template #moveButton>
-  <div #dragButton *ngIf="showDragHandle" class="lp-builder-block-actions--button">
+  <div #dragButton *ngIf="showDragHandle" class="ngx-builder-block-actions--button">
     <button *ngIf="!dragButtonTemplate" ngx-builder-block-action-button aria-label="Drag the block" [iconName]="'drag_indicator'" [title]="'Drag'"></button>
 
     <ng-container *ngIf="dragButtonTemplate" [ngTemplateOutlet]="dragButtonTemplate"></ng-container>
@@ -10,18 +10,18 @@
 </ng-template>
 
 <!-- Settings Button -->
-<ng-container *ngTemplateOutlet="actionButton; context: { $implicit: settingsButton, buttonClass: 'lp-builder-block-actions--settings' }"></ng-container>
+<ng-container *ngTemplateOutlet="actionButton; context: { $implicit: settingsButton, buttonClass: 'ngx-builder-block-actions--settings' }"></ng-container>
 
 <ng-template #settingsButton>
-  <div class="lp-builder-block-actions--settings--wrapper" (click)="toggleSettingsMenu()" [title]="'Action Settings'" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
-    <div #buttonSettings *ngIf="!showSettingsMenu || !actionButtons?.length" class="lp-builder-block-actions--button">
+  <div class="ngx-builder-block-actions--settings--wrapper" (click)="toggleSettingsMenu()" [title]="'Action Settings'" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
+    <div #buttonSettings *ngIf="!showSettingsMenu || !actionButtons?.length" class="ngx-builder-block-actions--button">
       <button *ngIf="!settingsButtonTemplate" ngx-builder-block-action-button aria-label="Block menu settings" [iconName]="'more_horiz'"></button>
 
       <ng-container *ngIf="settingsButtonTemplate" [ngTemplateOutlet]="settingsButtonTemplate"></ng-container>
     </div>
 
-    <div *ngIf="showSettingsMenu" class="lp-builder-block-actions--settings--menu">
-      <div *ngFor="let btn of actionButtons; let i = index" (mousedown)="cancelDragging($event)" (click)="onAction($event, btn.id, i)" class="lp-builder-block-actions--button">
+    <div *ngIf="showSettingsMenu" class="ngx-builder-block-actions--settings--menu">
+      <div *ngFor="let btn of actionButtons; let i = index" (mousedown)="cancelDragging($event)" (click)="onAction($event, btn.id, i)" class="ngx-builder-block-actions--button">
         <button *ngIf="!actionButtonTemplate" ngx-builder-block-action-button [attr.aria-label]="btn.ariaLabel" [iconName]="btn.icon" [title]="btn.tooltip"></button>
 
         <ng-container *ngIf="actionButtonTemplate" [ngTemplateOutlet]="actionButtonTemplate" [ngTemplateOutletContext]="{ $implicit: btn }"></ng-container>
@@ -34,13 +34,13 @@
 <ng-template #actionButton let-content let-buttonClass="buttonClass">
   <div
     *ngIf="showSettingsButton"
-    class="lp-builder-block-actions--wrapper"
-    [class.lp-builder-block-actions__inline]="inlineActionsInput"
+    class="ngx-builder-block-actions--wrapper"
+    [class.ngx-builder-block-actions__inline]="inlineActionsInput"
     [ngClass]="buttonClass"
-    [class.lp-builder-block-actions__hidden]="!show"
+    [class.ngx-builder-block-actions__hidden]="!show"
     [@fadeInOut]="show ? 'show' : 'hide'">
-    <div class="lp-builder-block-actions--sticky">
-      <div class="lp-builder-block-actions--shadow"></div>
+    <div class="ngx-builder-block-actions--sticky">
+      <div class="ngx-builder-block-actions--shadow"></div>
       <ng-container *ngTemplateOutlet="content"></ng-container>
     </div>
   </div>

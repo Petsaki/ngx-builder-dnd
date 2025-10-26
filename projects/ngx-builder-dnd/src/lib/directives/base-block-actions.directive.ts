@@ -1,8 +1,8 @@
 import { Directive, ElementRef, Input, OnDestroy, OnInit, Optional, Renderer2, Self } from '@angular/core';
 import { BuilderBlockHoverDirective } from './builder-block-hover.directive';
-import { DraggableDropBlockDirective } from './draggable-drop-block.directive';
+import { DragDropZoneDirective } from './drag-drop-zone.directive';
 import { BlockTreeItem } from '../models/builder-blocks.model';
-import { DropTargetBlockDirective } from './drop-target-block.directive';
+import { DropZoneDirective } from './drop-zone.directive';
 import { BuilderBlockSelectionService } from '../services/builder-block-selection.service';
 import { Subject, takeUntil } from 'rxjs';
 
@@ -27,7 +27,7 @@ export abstract class BaseBlockActionsDirective implements OnInit, OnDestroy {
   }
 
   protected removeDblClickListener?: () => void;
-  protected dropDirective: DraggableDropBlockDirective<BlockTreeItem> | DropTargetBlockDirective<BlockTreeItem>;
+  protected zoneDirective: DragDropZoneDirective<BlockTreeItem> | DropZoneDirective<BlockTreeItem>;
 
   protected readonly _destroy$ = new Subject<void>();
 
@@ -36,13 +36,13 @@ export abstract class BaseBlockActionsDirective implements OnInit, OnDestroy {
     protected renderer: Renderer2,
     protected builderBlockSelectionService: BuilderBlockSelectionService,
     @Optional() @Self() protected hostHover: BuilderBlockHoverDirective,
-    @Optional() @Self() protected builderBlock: DraggableDropBlockDirective<BlockTreeItem>,
-    @Optional() @Self() protected dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem>,
+    @Optional() @Self() protected dragDropZoneDirective: DragDropZoneDirective<BlockTreeItem>,
+    @Optional() @Self() protected dropZoneDirective?: DropZoneDirective<BlockTreeItem>,
   ) {
-    this.dropDirective = this.builderBlock ?? this.dropTargetBlockDirective;
+    this.zoneDirective = this.dragDropZoneDirective ?? this.dropZoneDirective;
 
-    if (!this.dropDirective) {
-      throw Error('BuilderBlockActionsDirective: No compatible directive found. (DraggableDropBlockDirective or dropTargetBlockDirective)');
+    if (!this.zoneDirective) {
+      throw Error('BuilderBlockActionsDirective: No compatible directive found. (DragDropZoneDirective or DropZoneDirective)');
     }
 
     if (!this.hostHover) {
@@ -67,7 +67,7 @@ export abstract class BaseBlockActionsDirective implements OnInit, OnDestroy {
   setDbClickListener(): void {
     this.removeDblClickListener = this.renderer.listen(this.el.nativeElement, 'dblclick', (event: MouseEvent) => {
       event.stopPropagation();
-      this.builderBlockSelectionService.selectItem(this.dropDirective.block.id, this.el.nativeElement);
+      this.builderBlockSelectionService.selectItem(this.zoneDirective.block.id, this.el.nativeElement);
     });
   }
 

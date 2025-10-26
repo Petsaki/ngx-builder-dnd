@@ -1,12 +1,12 @@
 import { AfterViewInit, Directive, ElementRef, Input, OnDestroy, OnInit } from '@angular/core';
 import { BlockTreeItem } from '../models/builder-blocks.model';
-import { DropTargetBase } from '../bases/drop-target-base';
+import { DropZone } from '../core/drop-zone';
 
 @Directive({
-  selector: '[ngxDropTargetBlock]',
+  selector: '[ngxDropZone]',
 })
-export class DropTargetBlockDirective<T extends BlockTreeItem> extends DropTargetBase<T> implements OnInit, AfterViewInit, OnDestroy {
-  @Input('ngxDropTargetBlock') block!: T;
+export class DropZoneDirective<T extends BlockTreeItem> extends DropZone<T> implements OnInit, AfterViewInit, OnDestroy {
+  @Input('ngxDropZone') block!: T;
   @Input() allowedBlocks!: Array<string | number> | undefined;
 
   element!: HTMLElement;
@@ -19,7 +19,7 @@ export class DropTargetBlockDirective<T extends BlockTreeItem> extends DropTarge
 
   ngOnInit(): void {
     if (!this.block) {
-      throw new Error('DropTargetBlockDirective: No block input provided');
+      throw new Error('DropZoneDirective: No block input provided');
     }
 
     this.element = this.el.nativeElement;

@@ -1,6 +1,6 @@
-<div [attr.data-structure-id]="draggableItem.type" #draggableItemRef #dropContainer class="lp-draggable-item" [ngClass]="draggingClass">
+<div [attr.data-structure-id]="draggableItem.type" #draggableItemRef #dropContainer class="ngx-draggable-item" [ngClass]="draggingClass">
   <ng-container *ngTemplateOutlet="customDraggableTemplate || defaultItem; context: { $implicit: draggableItem }"></ng-container>
   <ng-template #defaultItem>
-    <span class="lp-draggable-item--content">{{ draggableItem.icon }}</span>
+    <span class="ngx-draggable-item--content">{{ draggableItem.icon }}</span>
   </ng-template>
 </div>

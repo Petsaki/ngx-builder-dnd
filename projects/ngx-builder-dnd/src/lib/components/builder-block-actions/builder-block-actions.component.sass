@@ -2,7 +2,7 @@
 
 $button-size: 34px
 
-.lp-builder-block-actions
+.ngx-builder-block-actions
   &--wrapper
     display: block
     z-index: 10
@@ -32,7 +32,7 @@ $button-size: 34px
   // Move Button
   &--move
     right: 100%
-    .lp-builder-block-actions
+    .ngx-builder-block-actions
       &--shadow
         right: 0
       &--button
@@ -43,7 +43,7 @@ $button-size: 34px
   // Settings Button
   &--settings
     left: 100%
-    .lp-builder-block-actions
+    .ngx-builder-block-actions
       &--shadow
         left: 0
       &--button
@@ -66,7 +66,7 @@ $button-size: 34px
       &:active
         box-shadow: 0px 7px 8px -4px rgba(0, 0, 0, 0.2), 0px 12px 17px 2px rgba(0, 0, 0, 0.14), 0px 5px 22px 4px rgba(0, 0, 0, 0.12)
         outline: none
-      .lp-builder-block-actions
+      .ngx-builder-block-actions
         &--button
           transform: none
           button[ngx-builder-block-action-button]
@@ -76,7 +76,7 @@ $button-size: 34px
   // Hide Actions
   &__hidden
     pointer-events: none
-    .lp-builder-block-actions
+    .ngx-builder-block-actions
       &--shadow
         pointer-events: none
       &--button
@@ -85,17 +85,17 @@ $button-size: 34px
   // Inline Actions
   &__inline
     // Move Button
-    &.lp-builder-block-actions--move
+    &.ngx-builder-block-actions--move
       right: calc(100% - 1px - $button-size)
-      .lp-builder-block-actions
+      .ngx-builder-block-actions
         &--shadow
           display: none
         &--button
           transform: translate(dnd.$block-border-width-active, dnd.$block-border-width-active)
     // Settings Button
-    &.lp-builder-block-actions--settings
+    &.ngx-builder-block-actions--settings
       left: calc(100% - 1px - $button-size)
-      .lp-builder-block-actions
+      .ngx-builder-block-actions
         &--shadow
           display: none
         &--button
@@ -105,6 +105,6 @@ $button-size: 34px
           position: absolute
           right: calc(-1 * $button-size)
           flex-direction: row-reverse
-          .lp-builder-block-actions
+          .ngx-builder-block-actions
             &--button
               transform: none
