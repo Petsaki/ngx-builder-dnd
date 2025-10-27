@@ -14,7 +14,7 @@ import { BuilderBlockHoverDirective } from './directives/builder-block-hover.dir
 import { DragDropZoneDirective } from './directives/drag-drop-zone.directive';
 import { DropZoneDirective } from './directives/drop-zone.directive';
 import { DraggableTemplateDirective } from './directives/draggable-template.directive';
-import { BuilderDropZoneDirective } from './directives/builder-drop-zone.directive';
+import { DropListDirective } from './directives/drop-list.directive';
 import { BuilderBlockTemplateDirective } from './directives/builder-block-template.directive';
 import { ClickOutsideDirective } from './directives/click-outside.directive';
 
@@ -44,7 +44,7 @@ import { BuilderBlockActionTemplateDirective } from './directives/builder-block-
     DragDropZoneDirective,
     DropZoneDirective,
     DraggableTemplateDirective,
-    BuilderDropZoneDirective,
+    DropListDirective,
     BuilderBlockTemplateDirective,
     BuilderBlockActionTemplateDirective,
     ClickOutsideDirective,
@@ -63,7 +63,7 @@ import { BuilderBlockActionTemplateDirective } from './directives/builder-block-
     DragDropZoneDirective,
     DropZoneDirective,
     DraggableTemplateDirective,
-    BuilderDropZoneDirective,
+    DropListDirective,
     BuilderBlockTemplateDirective,
     BuilderBlockActionTemplateDirective,
   ],

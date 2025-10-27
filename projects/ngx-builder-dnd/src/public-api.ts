@@ -16,7 +16,7 @@ export * from './lib/directives/builder-block-actions.directive';
 export * from './lib/directives/builder-block-drop-indicator.directive';
 export * from './lib/directives/builder-block-hover.directive';
 export * from './lib/directives/builder-block-template.directive';
-export * from './lib/directives/builder-drop-zone.directive';
+export * from './lib/directives/drop-list.directive';
 export * from './lib/directives/drag-drop-zone.directive';
 export * from './lib/directives/draggable-template.directive';
 export * from './lib/directives/drop-zone.directive';

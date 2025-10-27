@@ -5,7 +5,7 @@ import { DragDropZoneDirective } from './drag-drop-zone.directive';
 import { BlockTreeItem } from '../models/builder-blocks.model';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { DropZoneDirective } from './drop-zone.directive';
-import { BuilderDropZoneDirective } from './builder-drop-zone.directive';
+import { DropListDirective } from './drop-list.directive';
 import { TreeItem } from '../models/tree-state.model';
 
 @Directive({
@@ -16,7 +16,7 @@ export class BuilderBlockDropIndicatorDirective implements OnInit, OnChanges, On
   @Input() customElementContainer?: HTMLElement;
   @Input() customDropIndicatorClass?: string;
 
-  private zoneDirective: DragDropZoneDirective<BlockTreeItem> | DropZoneDirective<BlockTreeItem> | BuilderDropZoneDirective<TreeItem<any>>;
+  private zoneDirective: DragDropZoneDirective<BlockTreeItem> | DropZoneDirective<BlockTreeItem> | DropListDirective<TreeItem<any>>;
   private indicatorRef?: ComponentRef<DropIndicatorComponent>;
   private subs = new Subscription();
 
@@ -26,16 +26,16 @@ export class BuilderBlockDropIndicatorDirective implements OnInit, OnChanges, On
     private elementRef: ElementRef<HTMLElement>,
     private viewContainerRef: ViewContainerRef,
     private injector: EnvironmentInjector,
-    @Optional() @Self() private blockDirective?: DragDropZoneDirective<BlockTreeItem>,
+    @Optional() @Self() private dragDropZoneDirective?: DragDropZoneDirective<BlockTreeItem>,
     @Optional() @Self() private dropZoneDirective?: DropZoneDirective<BlockTreeItem>,
-    @Optional() @Self() private builderDropZoneDirective?: BuilderDropZoneDirective<TreeItem<any>>,
+    @Optional() @Self() private dropListDirective?: DropListDirective<TreeItem<any>>,
   ) {}
 
   ngOnInit(): void {
-    this.zoneDirective = this.blockDirective ?? this.dropZoneDirective ?? this.builderDropZoneDirective;
+    this.zoneDirective = this.dragDropZoneDirective ?? this.dropZoneDirective ?? this.dropListDirective;
 
     if (!this.zoneDirective) {
-      throw Error('BuilderBlockDropIndicatorDirective: No compatible directive found. (BuilderDropZoneDirective or blockDirective or DropZoneDirective)');
+      throw Error('BuilderBlockDropIndicatorDirective: No compatible directive found. (DropListDirective or DragDropZoneDirective or DropZoneDirective)');
     }
 
     this.elementRef.nativeElement.classList.add(this.dropIndicatorClass);

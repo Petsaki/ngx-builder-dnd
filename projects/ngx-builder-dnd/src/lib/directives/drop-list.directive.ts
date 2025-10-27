@@ -15,9 +15,9 @@ import { Edge, attachClosestEdge, extractClosestEdge } from '@atlaskit/pragmatic
 import { ClickOutsideDirective } from './click-outside.directive';
 
 @Directive({
-  selector: '[ngxBuilderDropZone]',
+  selector: '[ngxDropList]',
 })
-export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOutsideDirective implements OnInit, AfterViewInit, OnChanges {
+export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDirective implements OnInit, AfterViewInit, OnChanges {
   @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
   @Input() allowedBlocks: Array<string | number> | undefined;
@@ -55,7 +55,7 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOuts
 
   ngOnInit(): void {
     if (!this.list) {
-      throw new Error(`[ngxBuilderDropZone] Missing required Input: 'list'`);
+      throw new Error(`[ngxDropList] Missing required Input: 'list'`);
     }
 
     this.builderBlocksSandbox.setList(this.list);
@@ -148,7 +148,7 @@ export class BuilderDropZoneDirective<T extends TreeItem<any>> extends ClickOuts
     // Dropped a new item from the settings bar
     if (isDraggableData(source.data)) {
       if (!this.createItem) {
-        throw new Error(`[ngxBuilderDropZone] Missing required Input: 'createItem'`);
+        throw new Error(`[ngxDropList] Missing required Input: 'createItem'`);
       }
 
       const newBlock = this.createItem(source);
