@@ -7,7 +7,7 @@
           <h2 class="font-bold w-24 min-w-24">Structures:</h2>
           <div>
             <ngx-draggable-items [draggableItemList]="structures">
-              <ng-template [ngxDraggableTemplate]="structures" let-item>
+              <ng-template [ngxDragSourceTemplate]="structures" let-item>
                 <div>{{ item.tooltip }}</div>
               </ng-template>
             </ngx-draggable-items>
@@ -18,7 +18,7 @@
           <h2 class="font-bold w-24 min-w-24">Blocks:</h2>
           <div>
             <ngx-draggable-items [draggableItemList]="blocks">
-              <ng-template [ngxDraggableTemplate]="blocks" let-item>
+              <ng-template [ngxDragSourceTemplate]="blocks" let-item>
                 <div>{{ item.tooltip }}</div>
               </ng-template>
             </ngx-draggable-items>
@@ -30,7 +30,7 @@
       <h1 class="text-xl pb-4 font-bold text-center md:text-3xl">Builder</h1>
       <div class="w-auto min-w-full min-h-40">
         <ngx-builder-drop-zone class="w-full min-h-40 h-full flex flex-col" [list]="builderService.list" [createItem]="builderService.createBlocks" [allowedBlocks]="allowedBlocks">
-          <ng-template [ngxBuilderBlockTemplate]="builderService.list" let-block>
+          <ng-template [ngxDropListTemplate]="builderService.list" let-block>
             <app-structure class="structure" [structure]="block"></app-structure>
             <!-- For Testing - I have to check how it plays without component -->
             <!-- <div
@@ -40,7 +40,7 @@
               [allowedBlocks]="allowedBlocks"
               ngxHoverIndicator
               ngxDropIndicator
-              ngxBuilderBlockActions>
+              ngxActionMenu>
               eimai ena block ID: {{ block.id }}
             </div> -->
           </ng-template>
@@ -62,7 +62,7 @@
 
 <!-- Simple List -->
 <!-- <ngx-builder-drop-zone [list]="demoList">
-  <ng-template [ngxBuilderBlockTemplate]="demoList" let-block>
+  <ng-template [ngxDropListTemplate]="demoList" let-block>
     <div [ngxDragDropZone]="block" useBrowserPreview ngxHoverIndicator ngxDropIndicator>
       <div>{{ 'Block ID: ' + block.id }}</div>
     </div>

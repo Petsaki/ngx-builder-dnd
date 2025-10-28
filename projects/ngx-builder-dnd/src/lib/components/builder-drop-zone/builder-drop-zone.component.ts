@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, ContentChild, ElementRef, Input, Te
 import { TreeItem } from '../../models/tree-state.model';
 import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
 import { BuilderBlocksSandbox } from '../../sandboxes/builder-blocks.sandbox';
-import { BuilderBlockTemplateContext, BuilderBlockTemplateDirective } from '../../directives/builder-block-template.directive';
+import { DropListTemplateContext, DropListTemplateDirective } from '../../template-guards/drop-list-template.directive';
 import { BlockTreeItem } from '../../models/builder-blocks.model';
 
 /**
@@ -19,7 +19,7 @@ import { BlockTreeItem } from '../../models/builder-blocks.model';
  *
  * Usage:
  * You can project a custom template for rendering each block using an `<ng-template>`
- * with the structural directive `ngxBuilderBlockTemplate`. This directive provides the list context
+ * with the structural directive `ngxDropListTemplate`. This directive provides the list context
  * as `$implicit` and allows for type-safe access to the list items.
  *
  * Example:
@@ -30,7 +30,7 @@ import { BlockTreeItem } from '../../models/builder-blocks.model';
  *   [contentTemplate]="blockTemplate"
  *   [emptyTemplate]="emptyStateTemplate">
  *
- *   <ng-template [ngxBuilderBlockTemplate]="blockList$ | async" let-blocks>
+ *   <ng-template [ngxDropListTemplate]="blockList$ | async" let-blocks>
  *     <div *ngFor="let block of blocks">{{ block.id }}</div>
  *   </ng-template>
  *
@@ -40,7 +40,7 @@ import { BlockTreeItem } from '../../models/builder-blocks.model';
  * </ngx-builder-drop-zone>
  * ```
  *
- * The `ngxBuilderBlockTemplate` directive is required to register the projected template,
+ * The `ngxDropListTemplate` directive is required to register the projected template,
  * and enables contextual typing within the template for each block.
  */
 @Component({
@@ -53,10 +53,10 @@ export class BuilderDropZoneComponent<T extends BlockTreeItem> {
   @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
   @Input() allowedBlocks: Array<string | number> | undefined;
-  @Input() contentTemplate!: TemplateRef<BuilderBlockTemplateContext<T>>;
+  @Input() contentTemplate!: TemplateRef<DropListTemplateContext<T>>;
   @Input() emptyTemplate: TemplateRef<any>;
 
-  @ContentChild(BuilderBlockTemplateDirective, { read: TemplateRef }) builderBlockTemplate?: TemplateRef<BuilderBlockTemplateContext<T>>;
+  @ContentChild(DropListTemplateDirective, { read: TemplateRef }) builderBlockTemplate?: TemplateRef<DropListTemplateContext<T>>;
 
   @ViewChild('dropzoneWrapper') dropzoneWrapper?: ElementRef<HTMLElement>;
 

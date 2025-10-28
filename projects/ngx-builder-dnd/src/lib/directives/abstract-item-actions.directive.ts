@@ -7,7 +7,7 @@ import { BuilderBlockSelectionService } from '../services/builder-block-selectio
 import { Subject, takeUntil } from 'rxjs';
 
 @Directive()
-export abstract class BaseBlockActionsDirective implements OnInit, OnDestroy {
+export abstract class AbstractItemActionsDirective implements OnInit, OnDestroy {
   protected _disabledDbClick = false;
 
   @Input('disabledDbClick')
@@ -42,7 +42,7 @@ export abstract class BaseBlockActionsDirective implements OnInit, OnDestroy {
     this.zoneDirective = this.dragDropZoneDirective ?? this.dropZoneDirective;
 
     if (!this.zoneDirective) {
-      throw Error('BuilderBlockActionsDirective: No compatible directive found. (DragDropZoneDirective or DropZoneDirective)');
+      throw Error('AbstractItemActionsDirective: No compatible directive found. (DragDropZoneDirective or DropZoneDirective)');
     }
 
     if (!this.hoverIndicatorDirective) {

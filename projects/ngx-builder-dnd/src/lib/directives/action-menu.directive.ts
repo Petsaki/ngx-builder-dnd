@@ -22,14 +22,14 @@ import { BuilderBlockSelectionService } from '../services/builder-block-selectio
 import { DragDropZoneDirective } from './drag-drop-zone.directive';
 import { BlockTreeItem } from '../models/builder-blocks.model';
 import { DropZoneDirective } from './drop-zone.directive';
-import { BaseBlockActionsDirective } from './base-block-actions.directive';
+import { AbstractItemActionsDirective } from './abstract-item-actions.directive';
 import { BlockAction, defaultActions, DefaultActionType } from '../models/block_action_model';
-import { BuilderBlockActionTemplateContext } from './builder-block-action-template.directive';
+import { ItemActionTemplateContext } from '../template-guards/item-action-template.directive';
 
 @Directive({
-  selector: '[ngxBuilderBlockActions]',
+  selector: '[ngxActionMenu]',
 })
-export class BuilderBlockActionsDirective<TActionId extends string = DefaultActionType> extends BaseBlockActionsDirective implements OnInit, AfterViewInit, OnDestroy {
+export class ActionMenuDirective<TActionId extends string = DefaultActionType> extends AbstractItemActionsDirective implements OnInit, AfterViewInit, OnDestroy {
   private _inlineActionsInput = true;
 
   @Input('inlineActionsInput')
@@ -57,7 +57,7 @@ export class BuilderBlockActionsDirective<TActionId extends string = DefaultActi
   @Input() actionButtons: BlockAction<TActionId>[];
   @Input() dragButtonTemplate?: TemplateRef<any>;
   @Input() settingsButtonTemplate?: TemplateRef<any>;
-  @Input() actionButtonTemplate?: TemplateRef<BuilderBlockActionTemplateContext<TActionId>>;
+  @Input() actionButtonTemplate?: TemplateRef<ItemActionTemplateContext<TActionId>>;
 
   @Output() actionTriggered = new EventEmitter<TActionId>();
 

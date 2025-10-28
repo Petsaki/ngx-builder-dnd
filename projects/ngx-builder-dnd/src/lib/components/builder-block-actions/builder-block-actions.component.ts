@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, TemplateRef, ViewChild } from '@angular/core';
 import { BlockActionsAnimation } from '../../animations/builder-block-actions.animation';
 import { BlockAction } from '../../models/block_action_model';
-import { BuilderBlockActionTemplateContext } from '../../directives/builder-block-action-template.directive';
+import { ItemActionTemplateContext } from '../../template-guards/item-action-template.directive';
 
 @Component({
   selector: 'ngx-builder-block-actions',
@@ -18,7 +18,7 @@ export class BuilderBlockActionsComponent<TActionId extends string> implements O
   @Input() actionButtons: BlockAction<TActionId>[];
   @Input() dragButtonTemplate?: TemplateRef<any>;
   @Input() settingsButtonTemplate?: TemplateRef<any>;
-  @Input() actionButtonTemplate?: TemplateRef<BuilderBlockActionTemplateContext<TActionId>>;
+  @Input() actionButtonTemplate?: TemplateRef<ItemActionTemplateContext<TActionId>>;
 
   @Output() actionTriggered = new EventEmitter<TActionId>();
 

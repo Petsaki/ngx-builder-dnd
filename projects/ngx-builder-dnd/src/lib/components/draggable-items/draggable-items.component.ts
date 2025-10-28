@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ContentChild, Input, TemplateRef, Type } from '@angular/core';
 import { TDraggableData } from '../../models/draggable-item.model';
-import { DraggableTemplateDirective } from '../../directives/draggable-template.directive';
+import { DragSourceTemplateDirective } from '../../template-guards/drag-source-template.directive';
 import { PreviewComponent } from '../../models/preview_component.model';
 
 /**
@@ -10,19 +10,19 @@ import { PreviewComponent } from '../../models/preview_component.model';
  *
  * Usage:
  * You can project a custom template for each draggable item using an `<ng-template>`
- * with the structural directive `ngxDraggableTemplate`. The directive provides the item
+ * with the structural directive `ngxDragSourceTemplate`. The directive provides the item
  * context as `$implicit`.
  *
  * Example:
  * ```
  * <ngx-draggable-items [draggableItemList]="items">
- *   <ng-template [ngxDraggableTemplate]="items" let-item>
+ *   <ng-template [ngxDragSourceTemplate]="items" let-item>
  *     <div>{{ item.label }}</div>
  *   </ng-template>
  * </ngx-draggable-items>
  * ```
  *
- * The `ngxDraggableTemplate` directive is required to register the template and allows
+ * The `ngxDragSourceTemplate` directive is required to register the template and allows
  * type-safe contextual access to each draggable item.
  */
 @Component({
@@ -47,7 +47,7 @@ export class DraggableItemsComponent<TType> {
   }
 
   @ContentChild('dragItem', { static: false }) customDraggableTemplate?: TemplateRef<TDraggableData<TType>>;
-  @ContentChild(DraggableTemplateDirective, { read: TemplateRef }) DraggableItemRefTemplate?: TemplateRef<{ $implicit: TDraggableData<TType> }>;
+  @ContentChild(DragSourceTemplateDirective, { read: TemplateRef }) DraggableItemRefTemplate?: TemplateRef<{ $implicit: TDraggableData<TType> }>;
 
   draggableItemTrackBy(index: number, _item: TDraggableData<TType>): number {
     return index;
