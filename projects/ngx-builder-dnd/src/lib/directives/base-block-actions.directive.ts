@@ -1,5 +1,5 @@
 import { Directive, ElementRef, Input, OnDestroy, OnInit, Optional, Renderer2, Self } from '@angular/core';
-import { BuilderBlockHoverDirective } from './builder-block-hover.directive';
+import { HoverIndicatorDirective } from './hover-indicator.directive';
 import { DragDropZoneDirective } from './drag-drop-zone.directive';
 import { BlockTreeItem } from '../models/builder-blocks.model';
 import { DropZoneDirective } from './drop-zone.directive';
@@ -35,7 +35,7 @@ export abstract class BaseBlockActionsDirective implements OnInit, OnDestroy {
     protected el: ElementRef<HTMLElement>,
     protected renderer: Renderer2,
     protected builderBlockSelectionService: BuilderBlockSelectionService,
-    @Optional() @Self() protected hostHover: BuilderBlockHoverDirective,
+    @Optional() @Self() protected hoverIndicatorDirective: HoverIndicatorDirective,
     @Optional() @Self() protected dragDropZoneDirective: DragDropZoneDirective<BlockTreeItem>,
     @Optional() @Self() protected dropZoneDirective?: DropZoneDirective<BlockTreeItem>,
   ) {
@@ -45,15 +45,15 @@ export abstract class BaseBlockActionsDirective implements OnInit, OnDestroy {
       throw Error('BuilderBlockActionsDirective: No compatible directive found. (DragDropZoneDirective or DropZoneDirective)');
     }
 
-    if (!this.hostHover) {
-      throw Error('No provider found for BuilderBlockHoverDirective.');
+    if (!this.hoverIndicatorDirective) {
+      throw Error('No provider found for HoverIndicatorDirective.');
     }
 
     this.setDbClickListener();
   }
 
   ngOnInit(): void {
-    this.hostHover.isHovered$.pipe(takeUntil(this._destroy$)).subscribe((isHovered) => {
+    this.hoverIndicatorDirective.isHovered$.pipe(takeUntil(this._destroy$)).subscribe((isHovered) => {
       if (isHovered) {
         this.showComponent();
       } else {

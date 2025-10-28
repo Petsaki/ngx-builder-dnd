@@ -9,8 +9,8 @@ import { BuilderBlocksSandbox } from './sandboxes/builder-blocks.sandbox';
 
 // Directives
 import { BuilderBlockActionsDirective } from './directives/builder-block-actions.directive';
-import { BuilderBlockDropIndicatorDirective } from './directives/builder-block-drop-indicator.directive';
-import { BuilderBlockHoverDirective } from './directives/builder-block-hover.directive';
+import { DropIndicatorDirective } from './directives/drop-indicator.directive';
+import { HoverIndicatorDirective } from './directives/hover-indicator.directive';
 import { DragDropZoneDirective } from './directives/drag-drop-zone.directive';
 import { DropZoneDirective } from './directives/drop-zone.directive';
 import { DraggableTemplateDirective } from './directives/draggable-template.directive';
@@ -39,8 +39,8 @@ import { BuilderBlockActionTemplateDirective } from './directives/builder-block-
     DraggableItemsComponent,
     BuilderBlockActionButtonComponent,
     BuilderBlockActionsDirective,
-    BuilderBlockDropIndicatorDirective,
-    BuilderBlockHoverDirective,
+    DropIndicatorDirective,
+    HoverIndicatorDirective,
     DragDropZoneDirective,
     DropZoneDirective,
     DraggableTemplateDirective,
@@ -58,8 +58,8 @@ import { BuilderBlockActionTemplateDirective } from './directives/builder-block-
     DraggableItemsComponent,
     BuilderBlockActionButtonComponent,
     BuilderBlockActionsDirective,
-    BuilderBlockDropIndicatorDirective,
-    BuilderBlockHoverDirective,
+    DropIndicatorDirective,
+    HoverIndicatorDirective,
     DragDropZoneDirective,
     DropZoneDirective,
     DraggableTemplateDirective,

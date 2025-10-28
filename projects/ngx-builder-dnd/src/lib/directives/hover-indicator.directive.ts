@@ -7,9 +7,9 @@ import { BuilderBlockHoverService } from '../services/builder-block-hover.servic
 import { DropZoneDirective } from './drop-zone.directive';
 
 @Directive({
-  selector: '[ngxBuilderBlockHover]',
+  selector: '[ngxHoverIndicator]',
 })
-export class BuilderBlockHoverDirective implements OnInit, OnDestroy {
+export class HoverIndicatorDirective implements OnInit, OnDestroy {
   private readonly element: HTMLElement;
   private readonly hoverClass = 'ngx-builder-drop-zone--block__is-hovered';
   private readonly activeClass = 'ngx-builder-drop-zone--block__is-active';
@@ -39,7 +39,7 @@ export class BuilderBlockHoverDirective implements OnInit, OnDestroy {
     this.zoneDirective = this.dragDropZoneDirective ?? this.dropZoneDirective;
 
     if (!this.zoneDirective) {
-      throw Error('BuilderBlockHoverDirective: No compatible directive found. (DragDropZoneDirective or DropZoneDirective)');
+      throw Error('HoverIndicatorDirective: No compatible directive found. (DragDropZoneDirective or DropZoneDirective)');
     }
 
     this.el.nativeElement.setAttribute(this.hoverService.BUILDER_BLOCK_ATTR, '');

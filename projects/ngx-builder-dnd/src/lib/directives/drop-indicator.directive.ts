@@ -9,9 +9,9 @@ import { DropListDirective } from './drop-list.directive';
 import { TreeItem } from '../models/tree-state.model';
 
 @Directive({
-  selector: '[ngxBuilderBlockDropIndicator]',
+  selector: '[ngxDropIndicator]',
 })
-export class BuilderBlockDropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
+export class DropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
   @Input() customContainer?: ViewContainerRef;
   @Input() customElementContainer?: HTMLElement;
   @Input() customDropIndicatorClass?: string;
@@ -35,7 +35,7 @@ export class BuilderBlockDropIndicatorDirective implements OnInit, OnChanges, On
     this.zoneDirective = this.dragDropZoneDirective ?? this.dropZoneDirective ?? this.dropListDirective;
 
     if (!this.zoneDirective) {
-      throw Error('BuilderBlockDropIndicatorDirective: No compatible directive found. (DropListDirective or DragDropZoneDirective or DropZoneDirective)');
+      throw Error('DropIndicatorDirective: No compatible directive found. (DropListDirective or DragDropZoneDirective or DropZoneDirective)');
     }
 
     this.elementRef.nativeElement.classList.add(this.dropIndicatorClass);

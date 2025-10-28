@@ -15,7 +15,7 @@ import {
   TemplateRef,
   ViewContainerRef,
 } from '@angular/core';
-import { BuilderBlockHoverDirective } from './builder-block-hover.directive';
+import { HoverIndicatorDirective } from './hover-indicator.directive';
 import { BuilderBlockActionsComponent } from '../components/builder-block-actions/builder-block-actions.component';
 import { takeUntil } from 'rxjs';
 import { BuilderBlockSelectionService } from '../services/builder-block-selection.service';
@@ -69,11 +69,11 @@ export class BuilderBlockActionsDirective<TActionId extends string = DefaultActi
     protected override el: ElementRef<HTMLElement>,
     protected override renderer: Renderer2,
     protected override builderBlockSelectionService: BuilderBlockSelectionService,
-    @Optional() @Self() protected override hostHover: BuilderBlockHoverDirective,
+    @Optional() @Self() protected override hoverIndicatorDirective: HoverIndicatorDirective,
     @Optional() @Self() protected override dragDropZoneDirective: DragDropZoneDirective<BlockTreeItem>,
     @Optional() @Self() protected override dropZoneDirective?: DropZoneDirective<BlockTreeItem>,
   ) {
-    super(el, renderer, builderBlockSelectionService, hostHover, dragDropZoneDirective, dropZoneDirective);
+    super(el, renderer, builderBlockSelectionService, hoverIndicatorDirective, dragDropZoneDirective, dropZoneDirective);
   }
 
   override onInit(): void {

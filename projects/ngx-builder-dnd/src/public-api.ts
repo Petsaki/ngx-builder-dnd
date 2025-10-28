@@ -13,8 +13,8 @@ export * from './lib/components/drop-indicator/drop-indicator.component';
 export * from './lib/components/builder-block-action-button/builder-block-action-button.component';
 
 export * from './lib/directives/builder-block-actions.directive';
-export * from './lib/directives/builder-block-drop-indicator.directive';
-export * from './lib/directives/builder-block-hover.directive';
+export * from './lib/directives/drop-indicator.directive';
+export * from './lib/directives/hover-indicator.directive';
 export * from './lib/directives/builder-block-template.directive';
 export * from './lib/directives/drop-list.directive';
 export * from './lib/directives/drag-drop-zone.directive';

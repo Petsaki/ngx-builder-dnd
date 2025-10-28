@@ -38,8 +38,8 @@
               inlineActionsInput
               [ngxDragDropZone]="block"
               [allowedBlocks]="allowedBlocks"
-              ngxBuilderBlockHover
-              ngxBuilderBlockDropIndicator
+              ngxHoverIndicator
+              ngxDropIndicator
               ngxBuilderBlockActions>
               eimai ena block ID: {{ block.id }}
             </div> -->
@@ -63,7 +63,7 @@
 <!-- Simple List -->
 <!-- <ngx-builder-drop-zone [list]="demoList">
   <ng-template [ngxBuilderBlockTemplate]="demoList" let-block>
-    <div [ngxDragDropZone]="block" useBrowserPreview ngxBuilderBlockHover ngxBuilderBlockDropIndicator>
+    <div [ngxDragDropZone]="block" useBrowserPreview ngxHoverIndicator ngxDropIndicator>
       <div>{{ 'Block ID: ' + block.id }}</div>
     </div>
   </ng-template>
