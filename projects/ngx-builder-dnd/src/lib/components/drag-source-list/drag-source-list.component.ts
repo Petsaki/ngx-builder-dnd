@@ -4,7 +4,7 @@ import { DragSourceTemplateDirective } from '../../template-guards/drag-source-t
 import { PreviewComponent } from '../../models/preview-component.model';
 
 /**
- * DraggableItemsComponent
+ * DragSourceListComponent
  *
  * This component renders a list of draggable items.
  *
@@ -15,24 +15,24 @@ import { PreviewComponent } from '../../models/preview-component.model';
  *
  * Example:
  * ```
- * <ngx-draggable-items [draggableItemList]="items">
+ * <ngx-drag-source-list [dragSourceList]="items">
  *   <ng-template [ngxDragSourceTemplate]="items" let-item>
  *     <div>{{ item.label }}</div>
  *   </ng-template>
- * </ngx-draggable-items>
+ * </ngx-drag-source-list>
  * ```
  *
  * The `ngxDragSourceTemplate` directive is required to register the template and allows
  * type-safe contextual access to each draggable item.
  */
 @Component({
-  selector: 'ngx-draggable-items',
-  templateUrl: './draggable-items.component.html',
-  styleUrls: ['./draggable-items.component.sass'],
+  selector: 'ngx-drag-source-list',
+  templateUrl: './drag-source-list.component.html',
+  styleUrls: ['./drag-source-list.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DraggableItemsComponent<TType> {
-  @Input() draggableItemList: DragSourceData<TType>[];
+export class DragSourceListComponent<TType> {
+  @Input() dragSourceList: DragSourceData<TType>[];
   @Input() customPreviewComponent?: Type<PreviewComponent<DragSourceData<TType>>>;
 
   private _useBrowserPreview = false;
@@ -46,10 +46,9 @@ export class DraggableItemsComponent<TType> {
     this._useBrowserPreview = '' + value !== 'false';
   }
 
-  @ContentChild('dragItem', { static: false }) customDraggableTemplate?: TemplateRef<DragSourceData<TType>>;
-  @ContentChild(DragSourceTemplateDirective, { read: TemplateRef }) DraggableItemRefTemplate?: TemplateRef<{ $implicit: DragSourceData<TType> }>;
+  @ContentChild(DragSourceTemplateDirective, { read: TemplateRef }) customTemplate?: TemplateRef<{ $implicit: DragSourceData<TType> }>;
 
-  draggableItemTrackBy(index: number, _item: DragSourceData<TType>): number {
+  dragSourceTrackBy(index: number, _item: DragSourceData<TType>): number {
     return index;
   }
 

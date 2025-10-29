@@ -23,14 +23,14 @@ import { DropOperations } from '../../models/drop-operations.model';
 import { PreviewComponent } from '../../models/preview-component.model';
 
 @Component({
-  selector: 'ngx-draggable-item',
-  templateUrl: './draggable-item.component.html',
-  styleUrls: ['./draggable-item.component.sass'],
+  selector: 'ngx-drag-source',
+  templateUrl: './drag-source.component.html',
+  styleUrls: ['./drag-source.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DraggableItemComponent<TType> implements OnChanges, OnDestroy {
-  @Input() draggableItem!: DragSourceData<TType>;
-  @Input() customDraggableTemplate: TemplateRef<{ $implicit: DragSourceData<TType> }>;
+export class DragSourceComponent<TType> implements OnChanges, OnDestroy {
+  @Input() dragSource!: DragSourceData<TType>;
+  @Input() customTemplate: TemplateRef<{ $implicit: DragSourceData<TType> }>;
   @Input() customPreviewComponent?: Type<PreviewComponent<DragSourceData<TType>>>;
 
   private _useBrowserPreview = false;
@@ -44,7 +44,7 @@ export class DraggableItemComponent<TType> implements OnChanges, OnDestroy {
     this._useBrowserPreview = '' + value !== 'false';
   }
 
-  @ViewChild('draggableItemRef', { static: true }) draggableItemRef!: ElementRef;
+  @ViewChild('dragSourceRef', { static: true }) dragSourceRef!: ElementRef;
 
   state = new BehaviorSubject<DragState>('idle');
 
@@ -63,20 +63,20 @@ export class DraggableItemComponent<TType> implements OnChanges, OnDestroy {
   constructor(private viewContainerRef: ViewContainerRef) {}
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['draggableItem']?.currentValue) {
+    if (changes['dragSource']?.currentValue) {
       this.onItemStateChanges();
     }
   }
 
   onItemStateChanges(): void {
-    const element = this.draggableItemRef.nativeElement;
+    const element = this.dragSourceRef.nativeElement;
 
     if (!element) return;
 
     this.cleanup = combine(
       draggable({
         element,
-        getInitialData: () => getDragSourceItem(this.draggableItem),
+        getInitialData: () => getDragSourceItem(this.dragSource),
         onDragStart: () => this.state.next('is-dragging'),
         onDrop: () => {
           this.state.next('idle');
@@ -95,13 +95,13 @@ export class DraggableItemComponent<TType> implements OnChanges, OnDestroy {
                 if (this.customPreviewComponent) {
                   const cmpRef = this.viewContainerRef.createComponent(this.customPreviewComponent);
 
-                  cmpRef.setInput('data', this.draggableItem);
+                  cmpRef.setInput('data', this.dragSource);
                   container.appendChild(cmpRef.location.nativeElement);
                   this.previewComponentRef = cmpRef;
                 } else {
                   const cmpRef = this.viewContainerRef.createComponent(DragItemPreviewComponent);
 
-                  cmpRef.setInput('icon', this.draggableItem.icon);
+                  cmpRef.setInput('icon', this.dragSource.icon);
                   container.appendChild(cmpRef.location.nativeElement);
                   this.previewComponentRef = cmpRef;
                 }
@@ -113,7 +113,7 @@ export class DraggableItemComponent<TType> implements OnChanges, OnDestroy {
       dropTargetForElements({
         element,
         getData: ({ input, element }) => {
-          const data = { id: this.draggableItem.type };
+          const data = { id: this.dragSource.type };
 
           return attachInstruction(data, {
             input,

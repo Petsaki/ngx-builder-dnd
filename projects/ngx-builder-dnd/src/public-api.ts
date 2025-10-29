@@ -7,8 +7,8 @@ export * from './lib/dnd.module';
 export * from './lib/components/builder-block-actions/builder-block-actions.component';
 export * from './lib/components/builder-drop-zone/builder-drop-zone.component';
 export * from './lib/components/drag-item-preview/drag-item-preview.component';
-export * from './lib/components/draggable-item/draggable-item.component';
-export * from './lib/components/draggable-items/draggable-items.component';
+export * from './lib/components/drag-source/drag-source.component';
+export * from './lib/components/drag-source-list/drag-source-list.component';
 export * from './lib/components/drop-indicator/drop-indicator.component';
 export * from './lib/components/builder-block-action-button/builder-block-action-button.component';
 

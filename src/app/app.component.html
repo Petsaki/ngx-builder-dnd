@@ -6,22 +6,22 @@
         <div class="flex flex-col justify-start items-start gap-3">
           <h2 class="font-bold w-24 min-w-24">Structures:</h2>
           <div>
-            <ngx-draggable-items [draggableItemList]="structures">
+            <ngx-drag-source-list [dragSourceList]="structures">
               <ng-template [ngxDragSourceTemplate]="structures" let-item>
                 <div>{{ item.tooltip }}</div>
               </ng-template>
-            </ngx-draggable-items>
+            </ngx-drag-source-list>
           </div>
         </div>
 
         <div class="flex flex-col justify-start items-start gap-3">
           <h2 class="font-bold w-24 min-w-24">Blocks:</h2>
           <div>
-            <ngx-draggable-items [draggableItemList]="blocks">
+            <ngx-drag-source-list [dragSourceList]="blocks">
               <ng-template [ngxDragSourceTemplate]="blocks" let-item>
                 <div>{{ item.tooltip }}</div>
               </ng-template>
-            </ngx-draggable-items>
+            </ngx-drag-source-list>
           </div>
         </div>
       </div>

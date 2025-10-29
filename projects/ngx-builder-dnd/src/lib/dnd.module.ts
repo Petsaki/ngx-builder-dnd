@@ -25,9 +25,9 @@ import { ItemActionTemplateDirective } from './template-guards/item-action-templ
 import { BuilderBlockActionsComponent } from './components/builder-block-actions/builder-block-actions.component';
 import { DragItemPreviewComponent } from './components/drag-item-preview/drag-item-preview.component';
 import { DropIndicatorComponent } from './components/drop-indicator/drop-indicator.component';
-import { DraggableItemComponent } from './components/draggable-item/draggable-item.component';
+import { DragSourceComponent } from './components/drag-source/drag-source.component';
 import { BuilderDropZoneComponent } from './components/builder-drop-zone/builder-drop-zone.component';
-import { DraggableItemsComponent } from './components/draggable-items/draggable-items.component';
+import { DragSourceListComponent } from './components/drag-source-list/drag-source-list.component';
 import { BuilderBlockActionButtonComponent } from './components/builder-block-action-button/builder-block-action-button.component';
 
 @NgModule({
@@ -36,9 +36,9 @@ import { BuilderBlockActionButtonComponent } from './components/builder-block-ac
     BuilderBlockActionsComponent,
     DragItemPreviewComponent,
     DropIndicatorComponent,
-    DraggableItemComponent,
+    DragSourceComponent,
     BuilderDropZoneComponent,
-    DraggableItemsComponent,
+    DragSourceListComponent,
     BuilderBlockActionButtonComponent,
     ActionMenuDirective,
     DropIndicatorDirective,
@@ -55,9 +55,9 @@ import { BuilderBlockActionButtonComponent } from './components/builder-block-ac
     BuilderBlockActionsComponent,
     DragItemPreviewComponent,
     DropIndicatorComponent,
-    DraggableItemComponent,
+    DragSourceComponent,
     BuilderDropZoneComponent,
-    DraggableItemsComponent,
+    DragSourceListComponent,
     BuilderBlockActionButtonComponent,
     ActionMenuDirective,
     DropIndicatorDirective,

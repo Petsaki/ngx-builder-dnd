@@ -1,0 +1,6 @@
+<div [attr.data-structure-id]="dragSource.type" #dragSourceRef #dropContainer class="ngx-drag-source" [ngClass]="draggingClass">
+  <ng-container *ngTemplateOutlet="customTemplate || defaultItem; context: { $implicit: dragSource }"></ng-container>
+  <ng-template #defaultItem>
+    <span class="ngx-drag-source--content">{{ dragSource.icon }}</span>
+  </ng-template>
+</div>
