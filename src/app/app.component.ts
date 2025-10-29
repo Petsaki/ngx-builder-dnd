@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TDraggableData } from '../../projects/ngx-builder-dnd/src/lib/models/draggable-item.model';
-import { BuilderBlockSelectionService } from '../../projects/ngx-builder-dnd/src/lib/services/builder-block-selection.service';
+import { ItemSelectionService } from '../../projects/ngx-builder-dnd/src/lib/services/item-selection.service';
 import { BuilderService } from './services/builder.service';
 import { BlockTreeItem, TBlockData } from '../../projects/ngx-builder-dnd/src/lib/models/builder-blocks.model';
 
@@ -26,7 +26,7 @@ export class AppComponent {
   ];
 
   constructor(
-    public builderBlockSelectionService: BuilderBlockSelectionService,
+    public builderBlockSelectionService: ItemSelectionService,
     public builderService: BuilderService,
   ) {}
 }

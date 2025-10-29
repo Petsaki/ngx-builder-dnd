@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable()
-export class BuilderBlockSelectionService {
+export class ItemSelectionService {
   private _selectedItem$ = new BehaviorSubject<SelectedItem>(null);
 
   get selectedItem$(): Observable<SelectedItem> {

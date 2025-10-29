@@ -7,8 +7,8 @@ import { TreeItem } from '../models/tree-state.model';
 import { BehaviorSubject } from 'rxjs';
 import { DropOperations } from '../models/drop-operations.model';
 import { DragState, isDraggableData } from '../models/draggable-item.model';
-import { BuilderBlocksSandbox } from '../sandboxes/builder-blocks.sandbox';
-import { BuilderBlockHoverService } from '../services/builder-block-hover.service';
+import { TreeStateService } from '../services/tree-state.service';
+import { ItemHoverService } from '../services/item-hover.service';
 import { parentDropZone } from '../utils/builder-blocks.util';
 import { isBlockData } from '../models/builder-blocks.model';
 import { Edge, attachClosestEdge, extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
@@ -31,12 +31,12 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
     if (this.isTouchDevice) return;
     const hoveredBlock = this.findBuilderBlock(event.target as HTMLElement);
 
-    this.hoverService.setHoveredBlock(hoveredBlock);
+    this.hoverService.setHoveredItem(hoveredBlock);
   }
 
   @HostListener('mouseleave')
   onMouseLeave(): void {
-    this.hoverService.setHoveredBlock(null);
+    this.hoverService.setHoveredItem(null);
   }
 
   dropTarget$ = new BehaviorSubject<DragState>('idle');
@@ -47,8 +47,8 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
   constructor(
     private hostRef: ElementRef<HTMLElement>,
     protected override el: ElementRef,
-    private hoverService: BuilderBlockHoverService,
-    public builderBlocksSandbox: BuilderBlocksSandbox,
+    private hoverService: ItemHoverService,
+    public builderBlocksSandbox: TreeStateService,
   ) {
     super(el);
   }
@@ -128,13 +128,13 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
   }
 
   override emitClickOutside(): void {
-    this.hoverService.setHoveredBlock(null);
+    this.hoverService.setHoveredItem(null);
   }
 
   override emitClickInside(): void {
     const hoveredBlock = this.findBuilderBlock(event.target as HTMLElement);
 
-    this.hoverService.setHoveredBlock(hoveredBlock);
+    this.hoverService.setHoveredItem(hoveredBlock);
   }
 
   private onDropItem(args: BaseEventPayload<ElementDragType>): void {
@@ -192,7 +192,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
   }
 
   private findBuilderBlock(target: HTMLElement): HTMLElement | null {
-    return target.closest(`[${this.hoverService.BUILDER_BLOCK_ATTR}]`);
+    return target.closest(`[${this.hoverService.ITEM_HOVER_ATTR}]`);
   }
 
   private isValidDragData(data: Record<string, unknown>): boolean {

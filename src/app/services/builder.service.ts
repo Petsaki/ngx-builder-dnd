@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { find, getPathToItem, hasChildren, insertAfter, remove } from '../../../projects/ngx-builder-dnd/src/lib/utils/builder-blocks.util';
-import { BuilderBlockSelectionService } from '../../../projects/ngx-builder-dnd/src/lib/services/builder-block-selection.service';
+import { ItemSelectionService } from '../../../projects/ngx-builder-dnd/src/lib/services/item-selection.service';
 import { take } from 'rxjs';
 import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
 import { isDraggableData, TDraggableData } from '../../../projects/ngx-builder-dnd/src/lib/models/draggable-item.model';
@@ -15,7 +15,7 @@ export class BuilderService {
 
   list: StructureBlockItem[] = [];
 
-  constructor(private _builderBlockSelectionService: BuilderBlockSelectionService) {}
+  constructor(private _builderBlockSelectionService: ItemSelectionService) {}
 
   createBlocks = (source: ElementDragPayload): StructureBlockItem | ContentBlockItem | undefined => {
     if (this.isDemoTDraggableData<DemoTDraggableData<EmailDropItem, any>>(source.data)) {

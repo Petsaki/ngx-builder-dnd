@@ -5,7 +5,7 @@ import { TreeAction, TreeItem, TreeState } from '../models/tree-state.model';
 import type { Instruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 
 @Injectable()
-export class BuilderBlocksSandbox {
+export class TreeStateService {
   private _tree$ = new BehaviorSubject<TreeState>({
     data: [],
     lastAction: null,
@@ -18,9 +18,6 @@ export class BuilderBlocksSandbox {
   get tree(): TreeState {
     return this._tree$.getValue();
   }
-
-  previousPathItemId: string = undefined;
-  previousPath: string[] = undefined;
 
   setList(list: TreeItem[]): void {
     this._tree$.next({ data: list, lastAction: null });

@@ -18,7 +18,7 @@ import {
 import { HoverIndicatorDirective } from './hover-indicator.directive';
 import { BuilderBlockActionsComponent } from '../components/builder-block-actions/builder-block-actions.component';
 import { takeUntil } from 'rxjs';
-import { BuilderBlockSelectionService } from '../services/builder-block-selection.service';
+import { ItemSelectionService } from '../services/item-selection.service';
 import { DragDropZoneDirective } from './drag-drop-zone.directive';
 import { BlockTreeItem } from '../models/builder-blocks.model';
 import { DropZoneDirective } from './drop-zone.directive';
@@ -68,7 +68,7 @@ export class ActionMenuDirective<TActionId extends string = DefaultActionType> e
     private injector: EnvironmentInjector,
     protected override el: ElementRef<HTMLElement>,
     protected override renderer: Renderer2,
-    protected override builderBlockSelectionService: BuilderBlockSelectionService,
+    protected override builderBlockSelectionService: ItemSelectionService,
     @Optional() @Self() protected override hoverIndicatorDirective: HoverIndicatorDirective,
     @Optional() @Self() protected override dragDropZoneDirective: DragDropZoneDirective<BlockTreeItem>,
     @Optional() @Self() protected override dropZoneDirective?: DropZoneDirective<BlockTreeItem>,

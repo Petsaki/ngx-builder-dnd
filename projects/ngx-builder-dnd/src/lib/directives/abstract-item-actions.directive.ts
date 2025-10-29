@@ -3,7 +3,7 @@ import { HoverIndicatorDirective } from './hover-indicator.directive';
 import { DragDropZoneDirective } from './drag-drop-zone.directive';
 import { BlockTreeItem } from '../models/builder-blocks.model';
 import { DropZoneDirective } from './drop-zone.directive';
-import { BuilderBlockSelectionService } from '../services/builder-block-selection.service';
+import { ItemSelectionService } from '../services/item-selection.service';
 import { Subject, takeUntil } from 'rxjs';
 
 @Directive()
@@ -34,7 +34,7 @@ export abstract class AbstractItemActionsDirective implements OnInit, OnDestroy 
   constructor(
     protected el: ElementRef<HTMLElement>,
     protected renderer: Renderer2,
-    protected builderBlockSelectionService: BuilderBlockSelectionService,
+    protected builderBlockSelectionService: ItemSelectionService,
     @Optional() @Self() protected hoverIndicatorDirective: HoverIndicatorDirective,
     @Optional() @Self() protected dragDropZoneDirective: DragDropZoneDirective<BlockTreeItem>,
     @Optional() @Self() protected dropZoneDirective?: DropZoneDirective<BlockTreeItem>,

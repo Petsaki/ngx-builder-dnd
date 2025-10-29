@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ContentChild, ElementRef, Input, TemplateRef, ViewChild } from '@angular/core';
 import { TreeItem } from '../../models/tree-state.model';
 import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
-import { BuilderBlocksSandbox } from '../../sandboxes/builder-blocks.sandbox';
+import { TreeStateService } from '../../services/tree-state.service';
 import { DropListTemplateContext, DropListTemplateDirective } from '../../template-guards/drop-list-template.directive';
 import { BlockTreeItem } from '../../models/builder-blocks.model';
 
@@ -60,7 +60,7 @@ export class BuilderDropZoneComponent<T extends BlockTreeItem> {
 
   @ViewChild('dropzoneWrapper') dropzoneWrapper?: ElementRef<HTMLElement>;
 
-  constructor(public builderBlocksSandbox: BuilderBlocksSandbox) {}
+  constructor(public builderBlocksSandbox: TreeStateService) {}
 
   blockTrackBy(index: number, item: TreeItem<any>): string {
     return item.id;

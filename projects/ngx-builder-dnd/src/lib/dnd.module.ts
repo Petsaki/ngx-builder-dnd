@@ -3,9 +3,9 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 // Services
-import { BuilderBlockSelectionService } from './services/builder-block-selection.service';
-import { BuilderBlockHoverService } from './services/builder-block-hover.service';
-import { BuilderBlocksSandbox } from './sandboxes/builder-blocks.sandbox';
+import { ItemSelectionService } from './services/item-selection.service';
+import { ItemHoverService } from './services/item-hover.service';
+import { TreeStateService } from './services/tree-state.service';
 
 // Directives
 import { ActionMenuDirective } from './directives/action-menu.directive';
@@ -69,6 +69,6 @@ import { BuilderBlockActionButtonComponent } from './components/builder-block-ac
     DropListTemplateDirective,
     ItemActionTemplateDirective,
   ],
-  providers: [BuilderBlockSelectionService, BuilderBlockHoverService, BuilderBlocksSandbox],
+  providers: [ItemSelectionService, ItemHoverService, TreeStateService],
 })
 export class DndModule {}

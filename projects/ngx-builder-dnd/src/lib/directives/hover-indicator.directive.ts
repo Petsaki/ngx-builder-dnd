@@ -1,9 +1,9 @@
 import { Directive, ElementRef, Self, OnDestroy, OnInit, Optional, Renderer2 } from '@angular/core';
 import { BehaviorSubject, Observable, Subject, takeUntil } from 'rxjs';
-import { BuilderBlockSelectionService } from '../services/builder-block-selection.service';
+import { ItemSelectionService } from '../services/item-selection.service';
 import { DragDropZoneDirective } from './drag-drop-zone.directive';
 import { BlockTreeItem } from '../models/builder-blocks.model';
-import { BuilderBlockHoverService } from '../services/builder-block-hover.service';
+import { ItemHoverService } from '../services/item-hover.service';
 import { DropZoneDirective } from './drop-zone.directive';
 
 @Directive({
@@ -27,8 +27,8 @@ export class HoverIndicatorDirective implements OnInit, OnDestroy {
   constructor(
     private el: ElementRef,
     private renderer: Renderer2,
-    private builderBlockSelectionService: BuilderBlockSelectionService,
-    private hoverService: BuilderBlockHoverService,
+    private builderBlockSelectionService: ItemSelectionService,
+    private hoverService: ItemHoverService,
     @Optional() @Self() private dragDropZoneDirective?: DragDropZoneDirective<BlockTreeItem>,
     @Optional() @Self() private dropZoneDirective?: DropZoneDirective<BlockTreeItem>,
   ) {
@@ -42,7 +42,7 @@ export class HoverIndicatorDirective implements OnInit, OnDestroy {
       throw Error('HoverIndicatorDirective: No compatible directive found. (DragDropZoneDirective or DropZoneDirective)');
     }
 
-    this.el.nativeElement.setAttribute(this.hoverService.BUILDER_BLOCK_ATTR, '');
+    this.el.nativeElement.setAttribute(this.hoverService.ITEM_HOVER_ATTR, '');
 
     this.subscribeToBlockSelection();
 
