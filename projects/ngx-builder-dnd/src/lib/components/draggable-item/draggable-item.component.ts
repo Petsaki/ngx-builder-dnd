@@ -14,13 +14,13 @@ import {
 } from '@angular/core';
 import { draggable, dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { BehaviorSubject } from 'rxjs';
-import { DragState, getDraggableData, TDraggableData } from '../../models/draggable-item.model';
+import { DragState, getDragSourceItem, DragSourceData } from '../../models/drag-source.model';
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { attachInstruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
 import { DragItemPreviewComponent } from '../drag-item-preview/drag-item-preview.component';
 import { DropOperations } from '../../models/drop-operations.model';
-import { PreviewComponent } from '../../models/preview_component.model';
+import { PreviewComponent } from '../../models/preview-component.model';
 
 @Component({
   selector: 'ngx-draggable-item',
@@ -29,9 +29,9 @@ import { PreviewComponent } from '../../models/preview_component.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DraggableItemComponent<TType> implements OnChanges, OnDestroy {
-  @Input() draggableItem!: TDraggableData<TType>;
-  @Input() customDraggableTemplate: TemplateRef<{ $implicit: TDraggableData<TType> }>;
-  @Input() customPreviewComponent?: Type<PreviewComponent<TDraggableData<TType>>>;
+  @Input() draggableItem!: DragSourceData<TType>;
+  @Input() customDraggableTemplate: TemplateRef<{ $implicit: DragSourceData<TType> }>;
+  @Input() customPreviewComponent?: Type<PreviewComponent<DragSourceData<TType>>>;
 
   private _useBrowserPreview = false;
 
@@ -76,7 +76,7 @@ export class DraggableItemComponent<TType> implements OnChanges, OnDestroy {
     this.cleanup = combine(
       draggable({
         element,
-        getInitialData: () => getDraggableData(this.draggableItem),
+        getInitialData: () => getDragSourceItem(this.draggableItem),
         onDragStart: () => this.state.next('is-dragging'),
         onDrop: () => {
           this.state.next('idle');

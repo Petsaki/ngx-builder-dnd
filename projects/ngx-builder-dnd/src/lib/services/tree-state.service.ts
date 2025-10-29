@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { find, hasChildren, insertAfter, insertBefore, insertChild, remove } from '../utils/builder-blocks.util';
+import { find, hasChildren, insertAfter, insertBefore, insertChild, remove } from '../utils/tree.utils';
 import { TreeAction, TreeItem, TreeState } from '../models/tree-state.model';
 import type { Instruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 

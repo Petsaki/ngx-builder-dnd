@@ -1,11 +1,11 @@
 import { Directive, Input, TemplateRef } from '@angular/core';
-import { BlockAction, DefaultActionType } from '../models/block_action_model';
+import { ItemAction, DefaultItemActionType } from '../models/item-action.model';
 
 @Directive({
   selector: 'ng-template[ngxItemActionTemplate]',
 })
-export class ItemActionTemplateDirective<TActionId extends string = DefaultActionType> {
-  @Input('ngxItemActionTemplate') blocks!: BlockAction<TActionId>[];
+export class ItemActionTemplateDirective<TActionId extends string = DefaultItemActionType> {
+  @Input('ngxItemActionTemplate') blocks!: ItemAction<TActionId>[];
 
   constructor(public templateRef: TemplateRef<ItemActionTemplateContext<TActionId>>) {}
 
@@ -15,5 +15,5 @@ export class ItemActionTemplateDirective<TActionId extends string = DefaultActio
 }
 
 export interface ItemActionTemplateContext<TActionId extends string> {
-  $implicit: BlockAction<TActionId>;
+  $implicit: ItemAction<TActionId>;
 }

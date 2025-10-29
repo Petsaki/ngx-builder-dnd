@@ -1,11 +1,11 @@
 import { AfterViewInit, Directive, ElementRef, Input, OnDestroy, OnInit } from '@angular/core';
-import { BlockTreeItem } from '../models/builder-blocks.model';
+import { DndTreeItem } from '../models/dnd-item.model';
 import { DropZone } from '../core/drop-zone';
 
 @Directive({
   selector: '[ngxDropZone]',
 })
-export class DropZoneDirective<T extends BlockTreeItem> extends DropZone<T> implements OnInit, AfterViewInit, OnDestroy {
+export class DropZoneDirective<T extends DndTreeItem> extends DropZone<T> implements OnInit, AfterViewInit, OnDestroy {
   @Input('ngxDropZone') block!: T;
   @Input() allowedBlocks!: Array<string | number> | undefined;
 

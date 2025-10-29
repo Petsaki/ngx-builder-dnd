@@ -3,7 +3,7 @@ import { TreeItem } from '../../models/tree-state.model';
 import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
 import { TreeStateService } from '../../services/tree-state.service';
 import { DropListTemplateContext, DropListTemplateDirective } from '../../template-guards/drop-list-template.directive';
-import { BlockTreeItem } from '../../models/builder-blocks.model';
+import { DndTreeItem } from '../../models/dnd-item.model';
 
 /**
  * BuilderDropZoneComponent
@@ -49,7 +49,7 @@ import { BlockTreeItem } from '../../models/builder-blocks.model';
   styleUrls: ['./builder-drop-zone.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BuilderDropZoneComponent<T extends BlockTreeItem> {
+export class BuilderDropZoneComponent<T extends DndTreeItem> {
   @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
   @Input() allowedBlocks: Array<string | number> | undefined;

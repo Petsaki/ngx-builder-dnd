@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
-import { find, getPathToItem, hasChildren, insertAfter, remove } from '../../../projects/ngx-builder-dnd/src/lib/utils/builder-blocks.util';
+import { find, getPathToItem, hasChildren, insertAfter, remove } from '../../../projects/ngx-builder-dnd/src/lib/utils/tree.utils';
 import { ItemSelectionService } from '../../../projects/ngx-builder-dnd/src/lib/services/item-selection.service';
 import { take } from 'rxjs';
 import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
-import { isDraggableData, TDraggableData } from '../../../projects/ngx-builder-dnd/src/lib/models/draggable-item.model';
+import { isDragSourceItem, DragSourceData } from '../../../projects/ngx-builder-dnd/src/lib/models/drag-source.model';
 import { DemoTDraggableData, EmailDropItem } from '../app.component';
 import { structureConfigMap } from '../models/structure.model';
 import { ContentBlockItem, StructureBlockItem, SubStructureBlockItem } from '../models/block.model';
-import { BlockTreeItem } from '../../../projects/ngx-builder-dnd/src/lib/models/builder-blocks.model';
+import { DndTreeItem } from '../../../projects/ngx-builder-dnd/src/lib/models/dnd-item.model';
 
 @Injectable()
 export class BuilderService {
@@ -61,7 +61,7 @@ export class BuilderService {
   };
 
   isDemoTDraggableData<T extends DemoTDraggableData<any, any> = DemoTDraggableData<any, any>>(data: Record<string | symbol, unknown>): data is T {
-    return data?.['id'] !== undefined && !!isDraggableData<TDraggableData<EmailDropItem>>(data);
+    return data?.['id'] !== undefined && !!isDragSourceItem<DragSourceData<EmailDropItem>>(data);
   }
 
   removeBlock(id: string): void {
@@ -99,7 +99,7 @@ export class BuilderService {
     return parentStructure.children.length >= 5;
   }
 
-  private assignIds<T extends BlockTreeItem>(item: T): void {
+  private assignIds<T extends DndTreeItem>(item: T): void {
     const newId = this.blockId++;
 
     item.id = newId.toString();

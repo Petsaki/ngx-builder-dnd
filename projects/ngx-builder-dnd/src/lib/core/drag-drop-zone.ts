@@ -1,4 +1,4 @@
-import { BlockTreeItem, getBlockData } from '../models/builder-blocks.model';
+import { DndTreeItem, getDndItem } from '../models/dnd-item.model';
 import { draggable } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
@@ -7,9 +7,9 @@ import { ComponentRef, Type, ViewContainerRef } from '@angular/core';
 import { DragItemPreviewComponent } from '../components/drag-item-preview/drag-item-preview.component';
 import { BaseDropZone } from './base-drop-zone';
 import { DropOperations } from '../models/drop-operations.model';
-import { PreviewComponent } from '../models/preview_component.model';
+import { PreviewComponent } from '../models/preview-component.model';
 
-export abstract class DragDropZone<T extends BlockTreeItem> extends BaseDropZone<T> {
+export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T> {
   abstract containerRef: ViewContainerRef;
   abstract customDragHandleElement: HTMLElement;
   abstract override allowedBlocks: Array<string | number> | undefined;
@@ -21,7 +21,7 @@ export abstract class DragDropZone<T extends BlockTreeItem> extends BaseDropZone
   protected setupDraggable(handle?: HTMLElement): ReturnType<typeof draggable> {
     return draggable({
       element: handle ?? this.customDragHandleElement ?? this.element,
-      getInitialData: () => getBlockData(this.block),
+      getInitialData: () => getDndItem(this.block),
       ...(!this.useBrowserPreview && {
         onGenerateDragPreview: ({ nativeSetDragImage }) => {
           setCustomNativeDragPreview({

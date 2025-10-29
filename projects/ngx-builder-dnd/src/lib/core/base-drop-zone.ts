@@ -1,13 +1,13 @@
 import { BehaviorSubject, Observable } from 'rxjs';
-import { BlockTreeItem, isBlockData } from '../models/builder-blocks.model';
+import { DndTreeItem, isDndItem } from '../models/dnd-item.model';
 import { dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { attachInstruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 import { attachClosestEdge, Edge, extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
-import { DragState, isDraggableData, TDraggableData } from '../models/draggable-item.model';
+import { DragState, isDragSourceItem, DragSourceData } from '../models/drag-source.model';
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { DropOperations } from '../models/drop-operations.model';
 
-export abstract class BaseDropZone<T extends BlockTreeItem> {
+export abstract class BaseDropZone<T extends DndTreeItem> {
   abstract element: HTMLElement;
   abstract block: T;
   abstract allowedBlocks: Array<string | number> | undefined;
@@ -52,11 +52,11 @@ export abstract class BaseDropZone<T extends BlockTreeItem> {
 
     let isAllowedItem = false;
 
-    if (isDraggableData<TDraggableData<any>>(data)) {
+    if (isDragSourceItem<DragSourceData<any>>(data)) {
       isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
     }
 
-    if (isBlockData(data)) {
+    if (isDndItem(data)) {
       isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
     }
 

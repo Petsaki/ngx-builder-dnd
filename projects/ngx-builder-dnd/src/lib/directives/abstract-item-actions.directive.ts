@@ -1,7 +1,7 @@
 import { Directive, ElementRef, Input, OnDestroy, OnInit, Optional, Renderer2, Self } from '@angular/core';
 import { HoverIndicatorDirective } from './hover-indicator.directive';
 import { DragDropZoneDirective } from './drag-drop-zone.directive';
-import { BlockTreeItem } from '../models/builder-blocks.model';
+import { DndTreeItem } from '../models/dnd-item.model';
 import { DropZoneDirective } from './drop-zone.directive';
 import { ItemSelectionService } from '../services/item-selection.service';
 import { Subject, takeUntil } from 'rxjs';
@@ -27,7 +27,7 @@ export abstract class AbstractItemActionsDirective implements OnInit, OnDestroy 
   }
 
   protected removeDblClickListener?: () => void;
-  protected zoneDirective: DragDropZoneDirective<BlockTreeItem> | DropZoneDirective<BlockTreeItem>;
+  protected zoneDirective: DragDropZoneDirective<DndTreeItem> | DropZoneDirective<DndTreeItem>;
 
   protected readonly _destroy$ = new Subject<void>();
 
@@ -36,8 +36,8 @@ export abstract class AbstractItemActionsDirective implements OnInit, OnDestroy 
     protected renderer: Renderer2,
     protected builderBlockSelectionService: ItemSelectionService,
     @Optional() @Self() protected hoverIndicatorDirective: HoverIndicatorDirective,
-    @Optional() @Self() protected dragDropZoneDirective: DragDropZoneDirective<BlockTreeItem>,
-    @Optional() @Self() protected dropZoneDirective?: DropZoneDirective<BlockTreeItem>,
+    @Optional() @Self() protected dragDropZoneDirective: DragDropZoneDirective<DndTreeItem>,
+    @Optional() @Self() protected dropZoneDirective?: DropZoneDirective<DndTreeItem>,
   ) {
     this.zoneDirective = this.dragDropZoneDirective ?? this.dropZoneDirective;
 

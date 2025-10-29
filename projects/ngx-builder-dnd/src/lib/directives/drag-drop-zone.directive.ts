@@ -1,13 +1,13 @@
 import { AfterViewInit, Directive, ElementRef, Input, OnDestroy, OnInit, Renderer2, Type, ViewContainerRef } from '@angular/core';
-import { BlockTreeItem } from '../models/builder-blocks.model';
+import { DndTreeItem } from '../models/dnd-item.model';
 import { Subscription } from 'rxjs';
 import { DragDropZone } from '../core/drag-drop-zone';
-import { PreviewComponent } from '../models/preview_component.model';
+import { PreviewComponent } from '../models/preview-component.model';
 
 @Directive({
   selector: '[ngxDragDropZone]',
 })
-export class DragDropZoneDirective<T extends BlockTreeItem> extends DragDropZone<T> implements OnInit, AfterViewInit, OnDestroy {
+export class DragDropZoneDirective<T extends DndTreeItem> extends DragDropZone<T> implements OnInit, AfterViewInit, OnDestroy {
   @Input('ngxDragDropZone') block!: T;
   @Input() allowedBlocks!: Array<string | number> | undefined;
   @Input() customDragHandleElement: HTMLElement;

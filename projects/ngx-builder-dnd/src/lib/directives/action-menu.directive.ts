@@ -20,16 +20,16 @@ import { BuilderBlockActionsComponent } from '../components/builder-block-action
 import { takeUntil } from 'rxjs';
 import { ItemSelectionService } from '../services/item-selection.service';
 import { DragDropZoneDirective } from './drag-drop-zone.directive';
-import { BlockTreeItem } from '../models/builder-blocks.model';
+import { DndTreeItem } from '../models/dnd-item.model';
 import { DropZoneDirective } from './drop-zone.directive';
 import { AbstractItemActionsDirective } from './abstract-item-actions.directive';
-import { BlockAction, defaultActions, DefaultActionType } from '../models/block_action_model';
+import { ItemAction, defaultItemActions, DefaultItemActionType } from '../models/item-action.model';
 import { ItemActionTemplateContext } from '../template-guards/item-action-template.directive';
 
 @Directive({
   selector: '[ngxActionMenu]',
 })
-export class ActionMenuDirective<TActionId extends string = DefaultActionType> extends AbstractItemActionsDirective implements OnInit, AfterViewInit, OnDestroy {
+export class ActionMenuDirective<TActionId extends string = DefaultItemActionType> extends AbstractItemActionsDirective implements OnInit, AfterViewInit, OnDestroy {
   private _inlineActionsInput = true;
 
   @Input('inlineActionsInput')
@@ -54,7 +54,7 @@ export class ActionMenuDirective<TActionId extends string = DefaultActionType> e
 
   @Input() showDragHandle = true;
   @Input() showSettingsButton = true;
-  @Input() actionButtons: BlockAction<TActionId>[];
+  @Input() actionButtons: ItemAction<TActionId>[];
   @Input() dragButtonTemplate?: TemplateRef<any>;
   @Input() settingsButtonTemplate?: TemplateRef<any>;
   @Input() actionButtonTemplate?: TemplateRef<ItemActionTemplateContext<TActionId>>;
@@ -70,8 +70,8 @@ export class ActionMenuDirective<TActionId extends string = DefaultActionType> e
     protected override renderer: Renderer2,
     protected override builderBlockSelectionService: ItemSelectionService,
     @Optional() @Self() protected override hoverIndicatorDirective: HoverIndicatorDirective,
-    @Optional() @Self() protected override dragDropZoneDirective: DragDropZoneDirective<BlockTreeItem>,
-    @Optional() @Self() protected override dropZoneDirective?: DropZoneDirective<BlockTreeItem>,
+    @Optional() @Self() protected override dragDropZoneDirective: DragDropZoneDirective<DndTreeItem>,
+    @Optional() @Self() protected override dropZoneDirective?: DropZoneDirective<DndTreeItem>,
   ) {
     super(el, renderer, builderBlockSelectionService, hoverIndicatorDirective, dragDropZoneDirective, dropZoneDirective);
   }
@@ -91,7 +91,7 @@ export class ActionMenuDirective<TActionId extends string = DefaultActionType> e
   addActionListener(): void {
     this.componentRef.instance.actionTriggered.pipe(takeUntil(this._destroy$)).subscribe((actionType) => {
       if (!this.actionButtons) {
-        const defaultAction = actionType as DefaultActionType;
+        const defaultAction = actionType as DefaultItemActionType;
 
         if (defaultAction === 'edit') this.builderBlockSelectionService.selectItem(this.zoneDirective.block.id, this.el.nativeElement);
       }
@@ -114,7 +114,7 @@ export class ActionMenuDirective<TActionId extends string = DefaultActionType> e
     this.componentRef.setInput('dragButtonTemplate', this.dragButtonTemplate);
     this.componentRef.setInput('settingsButtonTemplate', this.settingsButtonTemplate);
     this.componentRef.setInput('actionButtonTemplate', this.actionButtonTemplate);
-    this.componentRef.setInput('actionButtons', this.actionButtons ?? defaultActions);
+    this.componentRef.setInput('actionButtons', this.actionButtons ?? defaultItemActions);
     this.componentRef.setInput('inlineActionsInput', this.inlineActionsInput);
   }
 

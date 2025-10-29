@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, TemplateRef, ViewChild } from '@angular/core';
 import { BlockActionsAnimation } from '../../animations/builder-block-actions.animation';
-import { BlockAction } from '../../models/block_action_model';
+import { ItemAction } from '../../models/item-action.model';
 import { ItemActionTemplateContext } from '../../template-guards/item-action-template.directive';
 
 @Component({
@@ -15,7 +15,7 @@ export class BuilderBlockActionsComponent<TActionId extends string> implements O
   @Input() inlineActionsInput = false;
   @Input() showDragHandle = true;
   @Input() showSettingsButton = true;
-  @Input() actionButtons: BlockAction<TActionId>[];
+  @Input() actionButtons: ItemAction<TActionId>[];
   @Input() dragButtonTemplate?: TemplateRef<any>;
   @Input() settingsButtonTemplate?: TemplateRef<any>;
   @Input() actionButtonTemplate?: TemplateRef<ItemActionTemplateContext<TActionId>>;

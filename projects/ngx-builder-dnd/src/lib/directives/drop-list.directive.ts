@@ -6,11 +6,11 @@ import { extractInstruction, type Instruction, attachInstruction } from '@atlask
 import { TreeItem } from '../models/tree-state.model';
 import { BehaviorSubject } from 'rxjs';
 import { DropOperations } from '../models/drop-operations.model';
-import { DragState, isDraggableData } from '../models/draggable-item.model';
+import { DragState, isDragSourceItem } from '../models/drag-source.model';
 import { TreeStateService } from '../services/tree-state.service';
 import { ItemHoverService } from '../services/item-hover.service';
-import { parentDropZone } from '../utils/builder-blocks.util';
-import { isBlockData } from '../models/builder-blocks.model';
+import { parentDropZone } from '../utils/tree.utils';
+import { isDndItem } from '../models/dnd-item.model';
 import { Edge, attachClosestEdge, extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { ClickOutsideDirective } from './click-outside.directive';
 
@@ -146,7 +146,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
     }
 
     // Dropped a new item from the settings bar
-    if (isDraggableData(source.data)) {
+    if (isDragSourceItem(source.data)) {
       if (!this.createItem) {
         throw new Error(`[ngxDropList] Missing required Input: 'createItem'`);
       }
@@ -172,7 +172,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
     }
 
     // Moved an existing block
-    if (isBlockData(source.data)) {
+    if (isDndItem(source.data)) {
       const itemId = source.data.id as string;
 
       const target = location.current.dropTargets[0];
@@ -196,7 +196,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
   }
 
   private isValidDragData(data: Record<string, unknown>): boolean {
-    return isDraggableData(data) || isBlockData(data);
+    return isDragSourceItem(data) || isDndItem(data);
   }
 
   private canDrop(data: Record<string, unknown>): boolean {
@@ -204,11 +204,11 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
 
     let isAllowedItem = false;
 
-    if (isDraggableData(data)) {
+    if (isDragSourceItem(data)) {
       isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
     }
 
-    if (isBlockData(data)) {
+    if (isDndItem(data)) {
       isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
     }
 

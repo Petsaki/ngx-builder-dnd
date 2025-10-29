@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ContentChild, Input, TemplateRef, Type } from '@angular/core';
-import { TDraggableData } from '../../models/draggable-item.model';
+import { DragSourceData } from '../../models/drag-source.model';
 import { DragSourceTemplateDirective } from '../../template-guards/drag-source-template.directive';
-import { PreviewComponent } from '../../models/preview_component.model';
+import { PreviewComponent } from '../../models/preview-component.model';
 
 /**
  * DraggableItemsComponent
@@ -32,8 +32,8 @@ import { PreviewComponent } from '../../models/preview_component.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DraggableItemsComponent<TType> {
-  @Input() draggableItemList: TDraggableData<TType>[];
-  @Input() customPreviewComponent?: Type<PreviewComponent<TDraggableData<TType>>>;
+  @Input() draggableItemList: DragSourceData<TType>[];
+  @Input() customPreviewComponent?: Type<PreviewComponent<DragSourceData<TType>>>;
 
   private _useBrowserPreview = false;
 
@@ -46,10 +46,10 @@ export class DraggableItemsComponent<TType> {
     this._useBrowserPreview = '' + value !== 'false';
   }
 
-  @ContentChild('dragItem', { static: false }) customDraggableTemplate?: TemplateRef<TDraggableData<TType>>;
-  @ContentChild(DragSourceTemplateDirective, { read: TemplateRef }) DraggableItemRefTemplate?: TemplateRef<{ $implicit: TDraggableData<TType> }>;
+  @ContentChild('dragItem', { static: false }) customDraggableTemplate?: TemplateRef<DragSourceData<TType>>;
+  @ContentChild(DragSourceTemplateDirective, { read: TemplateRef }) DraggableItemRefTemplate?: TemplateRef<{ $implicit: DragSourceData<TType> }>;
 
-  draggableItemTrackBy(index: number, _item: TDraggableData<TType>): number {
+  draggableItemTrackBy(index: number, _item: DragSourceData<TType>): number {
     return index;
   }
 

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { EmailDropItem } from '../../app.component';
 import { BuilderService } from '../../services/builder.service';
-import { DefaultActionType } from '../../../../projects/ngx-builder-dnd/src/lib/models/block_action_model';
+import { DefaultItemActionType } from '../../../../projects/ngx-builder-dnd/src/lib/models/item-action.model';
 import { ContentBlockItem } from '../../models/block.model';
 
 @Component({
@@ -16,7 +16,7 @@ export class BlockComponent {
 
   constructor(private _builderService: BuilderService) {}
 
-  onAction(actionType: DefaultActionType): void {
+  onAction(actionType: DefaultItemActionType): void {
     switch (actionType) {
       case 'edit':
         break;

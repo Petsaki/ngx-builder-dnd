@@ -2,7 +2,7 @@ import { Directive, ElementRef, Self, OnDestroy, OnInit, Optional, Renderer2 } f
 import { BehaviorSubject, Observable, Subject, takeUntil } from 'rxjs';
 import { ItemSelectionService } from '../services/item-selection.service';
 import { DragDropZoneDirective } from './drag-drop-zone.directive';
-import { BlockTreeItem } from '../models/builder-blocks.model';
+import { DndTreeItem } from '../models/dnd-item.model';
 import { ItemHoverService } from '../services/item-hover.service';
 import { DropZoneDirective } from './drop-zone.directive';
 
@@ -18,7 +18,7 @@ export class HoverIndicatorDirective implements OnInit, OnDestroy {
   private readonly _destroy$ = new Subject<void>();
 
   private isSelected = false;
-  private zoneDirective: DragDropZoneDirective<BlockTreeItem> | DropZoneDirective<BlockTreeItem>;
+  private zoneDirective: DragDropZoneDirective<DndTreeItem> | DropZoneDirective<DndTreeItem>;
 
   get isHovered$(): Observable<boolean> {
     return this._isHovered$;
@@ -29,8 +29,8 @@ export class HoverIndicatorDirective implements OnInit, OnDestroy {
     private renderer: Renderer2,
     private builderBlockSelectionService: ItemSelectionService,
     private hoverService: ItemHoverService,
-    @Optional() @Self() private dragDropZoneDirective?: DragDropZoneDirective<BlockTreeItem>,
-    @Optional() @Self() private dropZoneDirective?: DropZoneDirective<BlockTreeItem>,
+    @Optional() @Self() private dragDropZoneDirective?: DragDropZoneDirective<DndTreeItem>,
+    @Optional() @Self() private dropZoneDirective?: DropZoneDirective<DndTreeItem>,
   ) {
     this.element = el.nativeElement;
   }

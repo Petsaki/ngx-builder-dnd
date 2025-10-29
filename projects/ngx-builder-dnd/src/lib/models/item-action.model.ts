@@ -1,13 +1,13 @@
-export interface BlockAction<TActionId> {
+export interface ItemAction<TActionId> {
   id: TActionId;
   icon: string;
   tooltip: string;
   ariaLabel: string;
 }
 
-export type DefaultActionType = 'edit' | 'clone' | 'delete';
+export type DefaultItemActionType = 'edit' | 'clone' | 'delete';
 
-export const defaultActions: BlockAction<DefaultActionType>[] = [
+export const defaultItemActions: ItemAction<DefaultItemActionType>[] = [
   {
     id: 'edit',
     icon: 'edit',

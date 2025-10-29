@@ -2,7 +2,7 @@ import { ComponentRef, Directive, ElementRef, EnvironmentInjector, Self, Input, 
 import { combineLatest, Subscription } from 'rxjs';
 import { DropIndicatorComponent } from '../components/drop-indicator/drop-indicator.component';
 import { DragDropZoneDirective } from './drag-drop-zone.directive';
-import { BlockTreeItem } from '../models/builder-blocks.model';
+import { DndTreeItem } from '../models/dnd-item.model';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { DropZoneDirective } from './drop-zone.directive';
 import { DropListDirective } from './drop-list.directive';
@@ -16,7 +16,7 @@ export class DropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
   @Input() customElementContainer?: HTMLElement;
   @Input() customDropIndicatorClass?: string;
 
-  private zoneDirective: DragDropZoneDirective<BlockTreeItem> | DropZoneDirective<BlockTreeItem> | DropListDirective<TreeItem<any>>;
+  private zoneDirective: DragDropZoneDirective<DndTreeItem> | DropZoneDirective<DndTreeItem> | DropListDirective<TreeItem<any>>;
   private indicatorRef?: ComponentRef<DropIndicatorComponent>;
   private subs = new Subscription();
 
@@ -26,8 +26,8 @@ export class DropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
     private elementRef: ElementRef<HTMLElement>,
     private viewContainerRef: ViewContainerRef,
     private injector: EnvironmentInjector,
-    @Optional() @Self() private dragDropZoneDirective?: DragDropZoneDirective<BlockTreeItem>,
-    @Optional() @Self() private dropZoneDirective?: DropZoneDirective<BlockTreeItem>,
+    @Optional() @Self() private dragDropZoneDirective?: DragDropZoneDirective<DndTreeItem>,
+    @Optional() @Self() private dropZoneDirective?: DropZoneDirective<DndTreeItem>,
     @Optional() @Self() private dropListDirective?: DropListDirective<TreeItem<any>>,
   ) {}
 
