@@ -23,7 +23,7 @@ import { ItemActionTemplateDirective } from './template-guards/item-action-templ
 
 // Components
 import { BuilderBlockActionsComponent } from './components/builder-block-actions/builder-block-actions.component';
-import { DragItemPreviewComponent } from './components/drag-item-preview/drag-item-preview.component';
+import { DragItemPreviewComponent } from './components/drag-preview/drag-preview.component';
 import { DropIndicatorComponent } from './components/drop-indicator/drop-indicator.component';
 import { DragSourceComponent } from './components/drag-source/drag-source.component';
 import { BuilderDropZoneComponent } from './components/builder-drop-zone/builder-drop-zone.component';

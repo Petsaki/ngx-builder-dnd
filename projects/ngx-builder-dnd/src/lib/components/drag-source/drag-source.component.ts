@@ -18,7 +18,7 @@ import { DragState, getDragSourceItem, DragSourceData } from '../../models/drag-
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { attachInstruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
-import { DragItemPreviewComponent } from '../drag-item-preview/drag-item-preview.component';
+import { DragItemPreviewComponent } from '../drag-preview/drag-preview.component';
 import { DropOperations } from '../../models/drop-operations.model';
 import { PreviewComponent } from '../../models/preview-component.model';
 

@@ -4,7 +4,7 @@ import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
 import { ComponentRef, Type, ViewContainerRef } from '@angular/core';
-import { DragItemPreviewComponent } from '../components/drag-item-preview/drag-item-preview.component';
+import { DragItemPreviewComponent } from '../components/drag-preview/drag-preview.component';
 import { BaseDropZone } from './base-drop-zone';
 import { DropOperations } from '../models/drop-operations.model';
 import { PreviewComponent } from '../models/preview-component.model';
