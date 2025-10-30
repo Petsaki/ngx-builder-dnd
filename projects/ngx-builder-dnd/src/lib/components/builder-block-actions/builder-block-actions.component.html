@@ -3,7 +3,7 @@
 
 <ng-template #moveButton>
   <div #dragButton *ngIf="showDragHandle" class="ngx-builder-block-actions--button">
-    <button *ngIf="!dragButtonTemplate" ngx-builder-block-action-button aria-label="Drag the block" [iconName]="'drag_indicator'" [title]="'Drag'"></button>
+    <button *ngIf="!dragButtonTemplate" ngx-item-action-button aria-label="Drag the block" [iconName]="'drag_indicator'" [title]="'Drag'"></button>
 
     <ng-container *ngIf="dragButtonTemplate" [ngTemplateOutlet]="dragButtonTemplate"></ng-container>
   </div>
@@ -15,14 +15,14 @@
 <ng-template #settingsButton>
   <div class="ngx-builder-block-actions--settings--wrapper" (click)="toggleSettingsMenu()" [title]="'Action Settings'" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
     <div #buttonSettings *ngIf="!showSettingsMenu || !actionButtons?.length" class="ngx-builder-block-actions--button">
-      <button *ngIf="!settingsButtonTemplate" ngx-builder-block-action-button aria-label="Block menu settings" [iconName]="'more_horiz'"></button>
+      <button *ngIf="!settingsButtonTemplate" ngx-item-action-button aria-label="Block menu settings" [iconName]="'more_horiz'"></button>
 
       <ng-container *ngIf="settingsButtonTemplate" [ngTemplateOutlet]="settingsButtonTemplate"></ng-container>
     </div>
 
     <div *ngIf="showSettingsMenu" class="ngx-builder-block-actions--settings--menu">
       <div *ngFor="let btn of actionButtons; let i = index" (mousedown)="cancelDragging($event)" (click)="onAction($event, btn.id, i)" class="ngx-builder-block-actions--button">
-        <button *ngIf="!actionButtonTemplate" ngx-builder-block-action-button [attr.aria-label]="btn.ariaLabel" [iconName]="btn.icon" [title]="btn.tooltip"></button>
+        <button *ngIf="!actionButtonTemplate" ngx-item-action-button [attr.aria-label]="btn.ariaLabel" [iconName]="btn.icon" [title]="btn.tooltip"></button>
 
         <ng-container *ngIf="actionButtonTemplate" [ngTemplateOutlet]="actionButtonTemplate" [ngTemplateOutletContext]="{ $implicit: btn }"></ng-container>
       </div>

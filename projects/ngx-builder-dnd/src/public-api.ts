@@ -10,7 +10,7 @@ export * from './lib/components/drag-preview/drag-preview.component';
 export * from './lib/components/drag-source/drag-source.component';
 export * from './lib/components/drag-source-list/drag-source-list.component';
 export * from './lib/components/drop-indicator/drop-indicator.component';
-export * from './lib/components/builder-block-action-button/builder-block-action-button.component';
+export * from './lib/components/item-action-button/item-action-button.component';
 
 export * from './lib/directives/action-menu.directive';
 export * from './lib/directives/drop-indicator.directive';

@@ -28,7 +28,7 @@ import { DropIndicatorComponent } from './components/drop-indicator/drop-indicat
 import { DragSourceComponent } from './components/drag-source/drag-source.component';
 import { DragListComponent } from './components/drag-list/drag-list.component';
 import { DragSourceListComponent } from './components/drag-source-list/drag-source-list.component';
-import { BuilderBlockActionButtonComponent } from './components/builder-block-action-button/builder-block-action-button.component';
+import { ItemActionButtonComponent } from './components/item-action-button/item-action-button.component';
 
 @NgModule({
   imports: [CommonModule],
@@ -39,7 +39,7 @@ import { BuilderBlockActionButtonComponent } from './components/builder-block-ac
     DragSourceComponent,
     DragListComponent,
     DragSourceListComponent,
-    BuilderBlockActionButtonComponent,
+    ItemActionButtonComponent,
     ActionMenuDirective,
     DropIndicatorDirective,
     HoverIndicatorDirective,
@@ -58,7 +58,7 @@ import { BuilderBlockActionButtonComponent } from './components/builder-block-ac
     DragSourceComponent,
     DragListComponent,
     DragSourceListComponent,
-    BuilderBlockActionButtonComponent,
+    ItemActionButtonComponent,
     ActionMenuDirective,
     DropIndicatorDirective,
     HoverIndicatorDirective,
