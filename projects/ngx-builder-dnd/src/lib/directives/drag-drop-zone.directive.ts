@@ -26,7 +26,7 @@ export class DragDropZoneDirective<T extends DndTreeItem> extends DragDropZone<T
 
   private subs = new Subscription();
 
-  private readonly draggingClass = 'ngx-builder-drop-zone__is-dragging';
+  private readonly draggingClass = 'ngx-drag-list__is-dragging';
   element: HTMLElement;
   containerRef: ViewContainerRef;
   handle: HTMLElement;

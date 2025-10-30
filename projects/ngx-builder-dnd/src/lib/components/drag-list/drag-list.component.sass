@@ -2,7 +2,7 @@
 
 $corner-radius: 2px
 
-.ngx-builder-drop-zone
+.ngx-drag-list
   position: relative
   display: block
   box-sizing: border-box
@@ -30,14 +30,14 @@ $corner-radius: 2px
 
   // Marios TODO - Move it to global style if it will become a library.
   ::ng-deep
-    .ngx-builder-drop-zone
+    .ngx-drag-list
       &__is-dragging
         > *:not(ngx-drop-indicator)
           opacity: 0.4
-        .ngx-builder-drop-zone--block
+        .ngx-drag-list--item
           pointer-events: none
 
-      &--block
+      &--item
         &::before
           content: " "
           position: absolute
@@ -50,7 +50,7 @@ $corner-radius: 2px
           border-radius: $corner-radius
           transition: box-shadow dnd.$block-border-transition-active
           z-index: 2
-        &.ngx-builder-drop-zone--block
+        &.ngx-drag-list--item
           &__is-hovered
             &::before
               box-shadow: 0 0 0 dnd.$block-border-width-active dnd.$block-border-color-hover

@@ -12,7 +12,7 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
   abstract block: T;
   abstract allowedBlocks: Array<string | number> | undefined;
 
-  private readonly blockClass = 'ngx-builder-drop-zone--block';
+  private readonly itemClass = 'ngx-drag-list--item';
 
   protected _dropTarget$ = new BehaviorSubject<DragState>('idle');
   protected _isDragging$ = new BehaviorSubject<boolean>(false);
@@ -31,7 +31,7 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
   }
 
   protected init(): void {
-    this.element.classList.add(this.blockClass);
+    this.element.classList.add(this.itemClass);
   }
 
   protected getDropEdges(): Edge[] {
@@ -49,6 +49,8 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
 
   protected canDrop(data: Record<string, unknown>): boolean {
     if (!this.allowedBlocks) return true;
+
+    if (!this.getDropEdges()?.length) return false;
 
     let isAllowedItem = false;
 

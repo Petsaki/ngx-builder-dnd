@@ -29,7 +29,7 @@
     <div class="flex-[3] flex items-center flex-col p-4 pt-4 lg:p-10 lg:pt-4 bg-white shadow-md rounded-sm">
       <h1 class="text-xl pb-4 font-bold text-center md:text-3xl">Builder</h1>
       <div class="w-auto min-w-full min-h-40">
-        <ngx-builder-drop-zone class="w-full min-h-40 h-full flex flex-col" [list]="builderService.list" [createItem]="builderService.createBlocks" [allowedBlocks]="allowedBlocks">
+        <ngx-drag-list class="w-full min-h-40 h-full flex flex-col" [list]="builderService.list" [createItem]="builderService.createBlocks" [allowedBlocks]="allowedBlocks">
           <ng-template [ngxDropListTemplate]="builderService.list" let-block>
             <app-structure class="structure" [structure]="block"></app-structure>
             <!-- For Testing - I have to check how it plays without component -->
@@ -44,7 +44,7 @@
               eimai ena block ID: {{ block.id }}
             </div> -->
           </ng-template>
-        </ngx-builder-drop-zone>
+        </ngx-drag-list>
       </div>
     </div>
   </div>
@@ -61,10 +61,10 @@
 </div>
 
 <!-- Simple List -->
-<!-- <ngx-builder-drop-zone [list]="demoList">
+<!-- <ngx-drag-list [list]="demoList">
   <ng-template [ngxDropListTemplate]="demoList" let-block>
     <div [ngxDragDropZone]="block" useBrowserPreview ngxHoverIndicator ngxDropIndicator>
       <div>{{ 'Block ID: ' + block.id }}</div>
     </div>
   </ng-template>
-</ngx-builder-drop-zone> -->
+</ngx-drag-list> -->

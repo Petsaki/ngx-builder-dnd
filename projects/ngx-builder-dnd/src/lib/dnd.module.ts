@@ -26,7 +26,7 @@ import { BuilderBlockActionsComponent } from './components/builder-block-actions
 import { DragItemPreviewComponent } from './components/drag-preview/drag-preview.component';
 import { DropIndicatorComponent } from './components/drop-indicator/drop-indicator.component';
 import { DragSourceComponent } from './components/drag-source/drag-source.component';
-import { BuilderDropZoneComponent } from './components/builder-drop-zone/builder-drop-zone.component';
+import { DragListComponent } from './components/drag-list/drag-list.component';
 import { DragSourceListComponent } from './components/drag-source-list/drag-source-list.component';
 import { BuilderBlockActionButtonComponent } from './components/builder-block-action-button/builder-block-action-button.component';
 
@@ -37,7 +37,7 @@ import { BuilderBlockActionButtonComponent } from './components/builder-block-ac
     DragItemPreviewComponent,
     DropIndicatorComponent,
     DragSourceComponent,
-    BuilderDropZoneComponent,
+    DragListComponent,
     DragSourceListComponent,
     BuilderBlockActionButtonComponent,
     ActionMenuDirective,
@@ -56,7 +56,7 @@ import { BuilderBlockActionButtonComponent } from './components/builder-block-ac
     DragItemPreviewComponent,
     DropIndicatorComponent,
     DragSourceComponent,
-    BuilderDropZoneComponent,
+    DragListComponent,
     DragSourceListComponent,
     BuilderBlockActionButtonComponent,
     ActionMenuDirective,

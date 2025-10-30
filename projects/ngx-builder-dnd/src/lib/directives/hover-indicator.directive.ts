@@ -11,8 +11,8 @@ import { DropZoneDirective } from './drop-zone.directive';
 })
 export class HoverIndicatorDirective implements OnInit, OnDestroy {
   private readonly element: HTMLElement;
-  private readonly hoverClass = 'ngx-builder-drop-zone--block__is-hovered';
-  private readonly activeClass = 'ngx-builder-drop-zone--block__is-active';
+  private readonly hoverClass = 'ngx-drag-list--item__is-hovered';
+  private readonly activeClass = 'ngx-drag-list--item__is-active';
 
   private _isHovered$ = new BehaviorSubject<boolean>(false);
   private readonly _destroy$ = new Subject<void>();

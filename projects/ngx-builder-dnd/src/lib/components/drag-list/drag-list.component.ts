@@ -6,7 +6,7 @@ import { DropListTemplateContext, DropListTemplateDirective } from '../../templa
 import { DndTreeItem } from '../../models/dnd-item.model';
 
 /**
- * BuilderDropZoneComponent
+ * DragListComponent
  *
  * This component renders a droppable zone that displays a list of builder blocks,
  * supports drag-and-drop functionality, and allows projection of a custom block template.
@@ -24,7 +24,7 @@ import { DndTreeItem } from '../../models/dnd-item.model';
  *
  * Example:
  * ```
- * <ngx-builder-drop-zone
+ * <ngx-drag-list
  *   [list]="blockList$"
  *   [createItem]="createBlock"
  *   [contentTemplate]="blockTemplate"
@@ -37,19 +37,19 @@ import { DndTreeItem } from '../../models/dnd-item.model';
  *   <ng-template #emptyStateTemplate>
  *     <div>No blocks available.</div>
  *   </ng-template>
- * </ngx-builder-drop-zone>
+ * </ngx-drag-list>
  * ```
  *
  * The `ngxDropListTemplate` directive is required to register the projected template,
  * and enables contextual typing within the template for each block.
  */
 @Component({
-  selector: 'ngx-builder-drop-zone',
-  templateUrl: './builder-drop-zone.component.html',
-  styleUrls: ['./builder-drop-zone.component.sass'],
+  selector: 'ngx-drag-list',
+  templateUrl: './drag-list.component.html',
+  styleUrls: ['./drag-list.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BuilderDropZoneComponent<T extends DndTreeItem> {
+export class DragListComponent<T extends DndTreeItem> {
   @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
   @Input() allowedBlocks: Array<string | number> | undefined;
