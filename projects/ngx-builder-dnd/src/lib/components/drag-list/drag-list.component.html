@@ -9,19 +9,19 @@
   [customElementContainer]="dropzoneWrapper">
   <!-- List content -->
   <div class="ngx-drag-list--wrapper" #dropzoneWrapper>
-    <ng-container *ngIf="(builderBlocksSandbox.tree$ | async)?.data?.length">
-      <ng-container *ngFor="let block of (builderBlocksSandbox.tree$ | async)?.data; trackBy: blockTrackBy">
-        <ng-container *ngTemplateOutlet="builderBlockTemplate; context: { $implicit: block }"></ng-container>
+    <ng-container *ngIf="(treeStateService.tree$ | async)?.data?.length">
+      <ng-container *ngFor="let item of (treeStateService.tree$ | async)?.data; trackBy: itemTrackBy">
+        <ng-container *ngTemplateOutlet="builderBlockTemplate; context: { $implicit: item }"></ng-container>
       </ng-container>
     </ng-container>
   </div>
 
-  <ng-container *ngIf="!(builderBlocksSandbox.tree$ | async)?.data?.length">
+  <ng-container *ngIf="!(treeStateService.tree$ | async)?.data?.length">
     <ng-container *ngTemplateOutlet="emptyTemplate || defaultEmpty"></ng-container>
   </ng-container>
 </div>
 
 <!-- Empty State -->
 <ng-template #defaultEmpty>
-  <span class="ngx-drag-list__empty">Drop a Block Here!</span>
+  <span class="ngx-drag-list__empty">Drop a Item Here!</span>
 </ng-template>

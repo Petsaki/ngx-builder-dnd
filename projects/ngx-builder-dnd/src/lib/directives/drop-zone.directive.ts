@@ -19,7 +19,7 @@ export class DropZoneDirective<T extends DndTreeItem> extends DropZone<T> implem
 
   ngOnInit(): void {
     if (!this.block) {
-      throw new Error('DropZoneDirective: No block input provided');
+      throw new Error('DropZoneDirective: No item input provided');
     }
 
     this.element = this.el.nativeElement;

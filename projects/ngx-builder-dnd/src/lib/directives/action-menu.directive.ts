@@ -16,7 +16,7 @@ import {
   ViewContainerRef,
 } from '@angular/core';
 import { HoverIndicatorDirective } from './hover-indicator.directive';
-import { BuilderBlockActionsComponent } from '../components/builder-block-actions/builder-block-actions.component';
+import { ItemActionsComponent } from '../components/item-actions/item-actions.component';
 import { takeUntil } from 'rxjs';
 import { ItemSelectionService } from '../services/item-selection.service';
 import { DragDropZoneDirective } from './drag-drop-zone.directive';
@@ -61,19 +61,19 @@ export class ActionMenuDirective<TActionId extends string = DefaultItemActionTyp
 
   @Output() actionTriggered = new EventEmitter<TActionId>();
 
-  private componentRef?: ComponentRef<BuilderBlockActionsComponent<TActionId>>;
+  private componentRef?: ComponentRef<ItemActionsComponent<TActionId>>;
 
   constructor(
     private viewContainerRef: ViewContainerRef,
     private injector: EnvironmentInjector,
     protected override el: ElementRef<HTMLElement>,
     protected override renderer: Renderer2,
-    protected override builderBlockSelectionService: ItemSelectionService,
+    protected override itemSelectionService: ItemSelectionService,
     @Optional() @Self() protected override hoverIndicatorDirective: HoverIndicatorDirective,
     @Optional() @Self() protected override dragDropZoneDirective: DragDropZoneDirective<DndTreeItem>,
     @Optional() @Self() protected override dropZoneDirective?: DropZoneDirective<DndTreeItem>,
   ) {
-    super(el, renderer, builderBlockSelectionService, hoverIndicatorDirective, dragDropZoneDirective, dropZoneDirective);
+    super(el, renderer, itemSelectionService, hoverIndicatorDirective, dragDropZoneDirective, dropZoneDirective);
   }
 
   override onInit(): void {
@@ -93,7 +93,7 @@ export class ActionMenuDirective<TActionId extends string = DefaultItemActionTyp
       if (!this.actionButtons) {
         const defaultAction = actionType as DefaultItemActionType;
 
-        if (defaultAction === 'edit') this.builderBlockSelectionService.selectItem(this.zoneDirective.block.id, this.el.nativeElement);
+        if (defaultAction === 'edit') this.itemSelectionService.selectItem(this.zoneDirective.block.id, this.el.nativeElement);
       }
 
       this.actionTriggered.emit(actionType);
@@ -102,7 +102,7 @@ export class ActionMenuDirective<TActionId extends string = DefaultItemActionTyp
 
   initBlockActionsComponent(): void {
     if (!this.componentRef) {
-      this.componentRef = this.viewContainerRef.createComponent(BuilderBlockActionsComponent<TActionId>, {
+      this.componentRef = this.viewContainerRef.createComponent(ItemActionsComponent<TActionId>, {
         environmentInjector: this.injector,
       });
 

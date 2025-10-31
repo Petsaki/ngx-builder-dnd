@@ -4,7 +4,7 @@
 
 export * from './lib/dnd.module';
 
-export * from './lib/components/builder-block-actions/builder-block-actions.component';
+export * from './lib/components/item-actions/item-actions.component';
 export * from './lib/components/drag-list/drag-list.component';
 export * from './lib/components/drag-preview/drag-preview.component';
 export * from './lib/components/drag-source/drag-source.component';

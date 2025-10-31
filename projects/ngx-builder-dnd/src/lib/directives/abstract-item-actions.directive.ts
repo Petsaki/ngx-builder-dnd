@@ -34,7 +34,7 @@ export abstract class AbstractItemActionsDirective implements OnInit, OnDestroy 
   constructor(
     protected el: ElementRef<HTMLElement>,
     protected renderer: Renderer2,
-    protected builderBlockSelectionService: ItemSelectionService,
+    protected itemSelectionService: ItemSelectionService,
     @Optional() @Self() protected hoverIndicatorDirective: HoverIndicatorDirective,
     @Optional() @Self() protected dragDropZoneDirective: DragDropZoneDirective<DndTreeItem>,
     @Optional() @Self() protected dropZoneDirective?: DropZoneDirective<DndTreeItem>,
@@ -67,7 +67,7 @@ export abstract class AbstractItemActionsDirective implements OnInit, OnDestroy 
   setDbClickListener(): void {
     this.removeDblClickListener = this.renderer.listen(this.el.nativeElement, 'dblclick', (event: MouseEvent) => {
       event.stopPropagation();
-      this.builderBlockSelectionService.selectItem(this.zoneDirective.block.id, this.el.nativeElement);
+      this.itemSelectionService.selectItem(this.zoneDirective.block.id, this.el.nativeElement);
     });
   }
 

@@ -4,13 +4,13 @@ import { ItemAction } from '../../models/item-action.model';
 import { ItemActionTemplateContext } from '../../template-guards/item-action-template.directive';
 
 @Component({
-  selector: 'ngx-builder-block-actions',
-  templateUrl: './builder-block-actions.component.html',
-  styleUrls: ['./builder-block-actions.component.sass'],
+  selector: 'ngx-item-actions',
+  templateUrl: './item-actions.component.html',
+  styleUrls: ['./item-actions.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [BlockActionsAnimation],
 })
-export class BuilderBlockActionsComponent<TActionId extends string> implements OnChanges {
+export class ItemActionsComponent<TActionId extends string> implements OnChanges {
   @Input() show = false;
   @Input() inlineActionsInput = false;
   @Input() showDragHandle = true;

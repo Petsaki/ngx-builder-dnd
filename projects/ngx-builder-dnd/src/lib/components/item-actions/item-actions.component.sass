@@ -2,7 +2,7 @@
 
 $button-size: 34px
 
-.ngx-builder-block-actions
+.ngx-item-actions
   &--wrapper
     display: block
     z-index: 10
@@ -26,13 +26,12 @@ $button-size: 34px
     border-radius: 12px
     width: $button-size
     height: $button-size
-    // background-color: dnd.$block-action-button-bg-color
     pointer-events: all
 
   // Move Button
   &--move
     right: 100%
-    .ngx-builder-block-actions
+    .ngx-item-actions
       &--shadow
         right: 0
       &--button
@@ -43,7 +42,7 @@ $button-size: 34px
   // Settings Button
   &--settings
     left: 100%
-    .ngx-builder-block-actions
+    .ngx-item-actions
       &--shadow
         left: 0
       &--button
@@ -66,7 +65,7 @@ $button-size: 34px
       &:active
         box-shadow: 0px 7px 8px -4px rgba(0, 0, 0, 0.2), 0px 12px 17px 2px rgba(0, 0, 0, 0.14), 0px 5px 22px 4px rgba(0, 0, 0, 0.12)
         outline: none
-      .ngx-builder-block-actions
+      .ngx-item-actions
         &--button
           transform: none
           button[ngx-item-action-button]
@@ -76,7 +75,7 @@ $button-size: 34px
   // Hide Actions
   &__hidden
     pointer-events: none
-    .ngx-builder-block-actions
+    .ngx-item-actions
       &--shadow
         pointer-events: none
       &--button
@@ -85,17 +84,17 @@ $button-size: 34px
   // Inline Actions
   &__inline
     // Move Button
-    &.ngx-builder-block-actions--move
+    &.ngx-item-actions--move
       right: calc(100% - 1px - $button-size)
-      .ngx-builder-block-actions
+      .ngx-item-actions
         &--shadow
           display: none
         &--button
           transform: translate(dnd.$block-border-width-active, dnd.$block-border-width-active)
     // Settings Button
-    &.ngx-builder-block-actions--settings
+    &.ngx-item-actions--settings
       left: calc(100% - 1px - $button-size)
-      .ngx-builder-block-actions
+      .ngx-item-actions
         &--shadow
           display: none
         &--button
@@ -105,6 +104,6 @@ $button-size: 34px
           position: absolute
           right: calc(-1 * $button-size)
           flex-direction: row-reverse
-          .ngx-builder-block-actions
+          .ngx-item-actions
             &--button
               transform: none

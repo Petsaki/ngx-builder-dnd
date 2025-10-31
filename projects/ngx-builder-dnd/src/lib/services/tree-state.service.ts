@@ -150,7 +150,7 @@ export class TreeStateService {
     const item = find(this.tree.data, itemId);
 
     if (!item) {
-      throw Error("Builder's block item does not exists.");
+      throw Error("Builder's item does not exists.");
     }
 
     return item.children;

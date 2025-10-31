@@ -48,7 +48,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
     private hostRef: ElementRef<HTMLElement>,
     protected override el: ElementRef,
     private hoverService: ItemHoverService,
-    public builderBlocksSandbox: TreeStateService,
+    public treeStateService: TreeStateService,
   ) {
     super(el);
   }
@@ -58,7 +58,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
       throw new Error(`[ngxDropList] Missing required Input: 'list'`);
     }
 
-    this.builderBlocksSandbox.setList(this.list);
+    this.treeStateService.setList(this.list);
   }
 
   ngAfterViewInit(): void {
@@ -123,7 +123,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['list']?.currentValue) {
-      this.builderBlocksSandbox.setList(this.list);
+      this.treeStateService.setList(this.list);
     }
   }
 
@@ -159,7 +159,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
       const instruction: Instruction | null = extractInstruction(target.data);
 
       if (instruction !== null) {
-        this.builderBlocksSandbox.dispatch({
+        this.treeStateService.dispatch({
           type: 'add',
           instruction,
           item: newBlock,
@@ -171,7 +171,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
       return;
     }
 
-    // Moved an existing block
+    // Moved an existing item
     if (isDndItem(source.data)) {
       const itemId = source.data.id as string;
 
@@ -181,7 +181,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
       const instruction: Instruction | null = extractInstruction(target.data);
 
       if (instruction !== null) {
-        this.builderBlocksSandbox.dispatch({
+        this.treeStateService.dispatch({
           type: 'instruction',
           instruction,
           itemId,

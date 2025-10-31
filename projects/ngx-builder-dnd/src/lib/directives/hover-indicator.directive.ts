@@ -27,7 +27,7 @@ export class HoverIndicatorDirective implements OnInit, OnDestroy {
   constructor(
     private el: ElementRef,
     private renderer: Renderer2,
-    private builderBlockSelectionService: ItemSelectionService,
+    private itemSelectionService: ItemSelectionService,
     private hoverService: ItemHoverService,
     @Optional() @Self() private dragDropZoneDirective?: DragDropZoneDirective<DndTreeItem>,
     @Optional() @Self() private dropZoneDirective?: DropZoneDirective<DndTreeItem>,
@@ -59,7 +59,7 @@ export class HoverIndicatorDirective implements OnInit, OnDestroy {
   }
 
   subscribeToBlockSelection(): void {
-    this.builderBlockSelectionService.selectedItem$.pipe(takeUntil(this._destroy$)).subscribe((selectedItem) => {
+    this.itemSelectionService.selectedItem$.pipe(takeUntil(this._destroy$)).subscribe((selectedItem) => {
       if (selectedItem?.itemId === this.zoneDirective.block.id) {
         this.isSelected = true;
         this.renderer.addClass(this.element, this.hoverClass);

@@ -3,11 +3,11 @@ import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable()
 export class ItemHoverService {
-  readonly ITEM_HOVER_ATTR = 'data-builder-block-hover';
+  readonly ITEM_HOVER_ATTR = 'data-ngx-item-hover';
   private _hoveredItem$ = new BehaviorSubject<HTMLElement | null>(null);
 
-  setHoveredItem(blockEl: HTMLElement | null): void {
-    this._hoveredItem$.next(blockEl);
+  setHoveredItem(itemElement: HTMLElement | null): void {
+    this._hoveredItem$.next(itemElement);
   }
 
   get hovered$(): Observable<HTMLElement | null> {

@@ -22,7 +22,7 @@ import { DropListTemplateDirective } from './template-guards/drop-list-template.
 import { ItemActionTemplateDirective } from './template-guards/item-action-template.directive';
 
 // Components
-import { BuilderBlockActionsComponent } from './components/builder-block-actions/builder-block-actions.component';
+import { ItemActionsComponent } from './components/item-actions/item-actions.component';
 import { DragItemPreviewComponent } from './components/drag-preview/drag-preview.component';
 import { DropIndicatorComponent } from './components/drop-indicator/drop-indicator.component';
 import { DragSourceComponent } from './components/drag-source/drag-source.component';
@@ -33,7 +33,7 @@ import { ItemActionButtonComponent } from './components/item-action-button/item-
 @NgModule({
   imports: [CommonModule],
   declarations: [
-    BuilderBlockActionsComponent,
+    ItemActionsComponent,
     DragItemPreviewComponent,
     DropIndicatorComponent,
     DragSourceComponent,
@@ -52,7 +52,7 @@ import { ItemActionButtonComponent } from './components/item-action-button/item-
     ClickOutsideDirective,
   ],
   exports: [
-    BuilderBlockActionsComponent,
+    ItemActionsComponent,
     DragItemPreviewComponent,
     DropIndicatorComponent,
     DragSourceComponent,
