@@ -1,6 +1,6 @@
 <div
   [ngxDropZone]="subStructure"
-  [allowedBlocks]="allowedBlocksForSubStructure"
+  [allowedItems]="allowedItemsForSubStructure"
   [customContainer]="dropIndicatorContainerRef"
   ngxHoverIndicator
   ngxActionMenu
@@ -15,7 +15,7 @@
   <div class="app-sub-structure--block-wrapper flex flex-col" *ngIf="subStructure.children?.length; else defaultEmpty">
     <ng-container *ngFor="let block of subStructure.children; trackBy: blockTrackBy">
       <app-block class="block" [block]="block"></app-block>
-      <!-- <div class="block" [ngxDragDropZone]="block" [allowedBlocks]="allowedBlocks" ngxHoverIndicator ngxDropIndicator ngxActionMenu>
+      <!-- <div class="block" [ngxDragDropZone]="block" [allowedItems]="allowedItems" ngxHoverIndicator ngxDropIndicator ngxActionMenu>
         <div class="w-full min-h-11 relative">
           <div class="pb-3">
             <span class="font-bold">{{ block.name }}</span>

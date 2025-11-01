@@ -9,8 +9,8 @@ import { DropOperations } from '../models/drop-operations.model';
 
 export abstract class BaseDropZone<T extends DndTreeItem> {
   abstract element: HTMLElement;
-  abstract block: T;
-  abstract allowedBlocks: Array<string | number> | undefined;
+  abstract item: T;
+  abstract allowedItems: Array<string | number> | undefined;
 
   private readonly itemClass = 'ngx-drag-list--item';
 
@@ -48,18 +48,18 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
   protected abstract shouldHandleDrag(): boolean;
 
   protected canDrop(data: Record<string, unknown>): boolean {
-    if (!this.allowedBlocks) return true;
+    if (!this.allowedItems) return true;
 
     if (!this.getDropEdges()?.length) return false;
 
     let isAllowedItem = false;
 
     if (isDragSourceItem<DragSourceData<any>>(data)) {
-      isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
+      isAllowedItem = this.allowedItems.some((allowedItem) => allowedItem === data.type);
     }
 
     if (isDndItem(data)) {
-      isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
+      isAllowedItem = this.allowedItems.some((allowedItem) => allowedItem === data.type);
     }
 
     return isAllowedItem;
@@ -71,7 +71,7 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
 
       getData: ({ input, element }) => {
         const edge = attachClosestEdge(
-          { id: this.block.type },
+          { id: this.item.type },
           {
             element: this.element,
             input,
@@ -80,7 +80,7 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
         );
 
         const instruction = attachInstruction(
-          { id: this.block.id },
+          { id: this.item.id },
           {
             input,
             element,

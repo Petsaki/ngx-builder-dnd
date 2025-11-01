@@ -20,7 +20,7 @@ import { ClickOutsideDirective } from './click-outside.directive';
 export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDirective implements OnInit, AfterViewInit, OnChanges {
   @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
-  @Input() allowedBlocks: Array<string | number> | undefined;
+  @Input() allowedItems: Array<string | number> | undefined;
   @Input() dropIndicatorHostRef: HTMLElement;
   @Input() operations: DropOperations = {
     'reorder-after': 'available',
@@ -29,9 +29,9 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
   @HostListener('mouseover', ['$event'])
   onMouseOver(event: MouseEvent): void {
     if (this.isTouchDevice) return;
-    const hoveredBlock = this.findBuilderBlock(event.target as HTMLElement);
+    const hoveredItem = this.findClosestItem(event.target as HTMLElement);
 
-    this.hoverService.setHoveredItem(hoveredBlock);
+    this.hoverService.setHoveredItem(hoveredItem);
   }
 
   @HostListener('mouseleave')
@@ -132,9 +132,9 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
   }
 
   override emitClickInside(): void {
-    const hoveredBlock = this.findBuilderBlock(event.target as HTMLElement);
+    const hoveredItem = this.findClosestItem(event.target as HTMLElement);
 
-    this.hoverService.setHoveredItem(hoveredBlock);
+    this.hoverService.setHoveredItem(hoveredItem);
   }
 
   private onDropItem(args: BaseEventPayload<ElementDragType>): void {
@@ -151,7 +151,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
         throw new Error(`[ngxDropList] Missing required Input: 'createItem'`);
       }
 
-      const newBlock = this.createItem(source);
+      const newItem = this.createItem(source);
 
       const target = location.current.dropTargets[0];
       const targetId = target.data['id'] as string;
@@ -162,8 +162,8 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
         this.treeStateService.dispatch({
           type: 'add',
           instruction,
-          item: newBlock,
-          itemId: newBlock.id,
+          item: newItem,
+          itemId: newItem.id,
           targetId,
         });
       }
@@ -191,7 +191,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
     }
   }
 
-  private findBuilderBlock(target: HTMLElement): HTMLElement | null {
+  private findClosestItem(target: HTMLElement): HTMLElement | null {
     return target.closest(`[${this.hoverService.ITEM_HOVER_ATTR}]`);
   }
 
@@ -200,16 +200,16 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
   }
 
   private canDrop(data: Record<string, unknown>): boolean {
-    if (!this.allowedBlocks) return true;
+    if (!this.allowedItems) return true;
 
     let isAllowedItem = false;
 
     if (isDragSourceItem(data)) {
-      isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
+      isAllowedItem = this.allowedItems.some((allowedItem) => allowedItem === data.type);
     }
 
     if (isDndItem(data)) {
-      isAllowedItem = this.allowedBlocks.some((allowedBlock) => allowedBlock === data.type);
+      isAllowedItem = this.allowedItems.some((allowedItem) => allowedItem === data.type);
     }
 
     return isAllowedItem;

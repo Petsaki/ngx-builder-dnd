@@ -5,7 +5,7 @@ import { ItemAction, DefaultItemActionType } from '../models/item-action.model';
   selector: 'ng-template[ngxItemActionTemplate]',
 })
 export class ItemActionTemplateDirective<TActionId extends string = DefaultItemActionType> {
-  @Input('ngxItemActionTemplate') blocks!: ItemAction<TActionId>[];
+  @Input('ngxItemActionTemplate') itemActions!: ItemAction<TActionId>[];
 
   constructor(public templateRef: TemplateRef<ItemActionTemplateContext<TActionId>>) {}
 

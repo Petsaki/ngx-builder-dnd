@@ -6,8 +6,8 @@ import { DropZone } from '../core/drop-zone';
   selector: '[ngxDropZone]',
 })
 export class DropZoneDirective<T extends DndTreeItem> extends DropZone<T> implements OnInit, AfterViewInit, OnDestroy {
-  @Input('ngxDropZone') block!: T;
-  @Input() allowedBlocks!: Array<string | number> | undefined;
+  @Input('ngxDropZone') item!: T;
+  @Input() allowedItems!: Array<string | number> | undefined;
 
   element!: HTMLElement;
 
@@ -18,7 +18,7 @@ export class DropZoneDirective<T extends DndTreeItem> extends DropZone<T> implem
   }
 
   ngOnInit(): void {
-    if (!this.block) {
+    if (!this.item) {
       throw new Error('DropZoneDirective: No item input provided');
     }
 

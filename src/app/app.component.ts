@@ -13,7 +13,7 @@ import { DndTreeItem, DndItemData } from '../../projects/ngx-builder-dnd/src/lib
 export class AppComponent {
   structures = draggableItemsStructures;
   blocks = draggableItemsBlocks;
-  allowedBlocks: EmailDropItem[] = [EmailDropItem.Structure];
+  allowedItems: EmailDropItem[] = [EmailDropItem.Structure];
   demoList: DndTreeItem<SimpleBlock>[] = [
     { id: '1', type: 'block' },
     { id: '2', type: 'block' },
@@ -26,7 +26,7 @@ export class AppComponent {
   ];
 
   constructor(
-    public builderBlockSelectionService: ItemSelectionService,
+    public itemSelectionService: ItemSelectionService,
     public builderService: BuilderService,
   ) {}
 }

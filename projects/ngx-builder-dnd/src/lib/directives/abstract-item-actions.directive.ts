@@ -67,7 +67,7 @@ export abstract class AbstractItemActionsDirective implements OnInit, OnDestroy 
   setDbClickListener(): void {
     this.removeDblClickListener = this.renderer.listen(this.el.nativeElement, 'dblclick', (event: MouseEvent) => {
       event.stopPropagation();
-      this.itemSelectionService.selectItem(this.zoneDirective.block.id, this.el.nativeElement);
+      this.itemSelectionService.selectItem(this.zoneDirective.item.id, this.el.nativeElement);
     });
   }
 

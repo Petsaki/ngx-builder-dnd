@@ -48,16 +48,16 @@ $corner-radius: 2px
           box-shadow: none
           pointer-events: none
           border-radius: $corner-radius
-          transition: box-shadow dnd.$block-border-transition-active
+          transition: box-shadow dnd.$item-border-transition-active
           z-index: 2
         &.ngx-drag-list--item
           &__is-hovered
             &::before
-              box-shadow: 0 0 0 dnd.$block-border-width-active dnd.$block-border-color-hover
+              box-shadow: 0 0 0 dnd.$item-border-width-active dnd.$item-border-color-hover
           &__is-active
             &::before
               z-index: 10
-              box-shadow: 0 0 0 dnd.$block-border-width-active dnd.$block-border-color-active
+              box-shadow: 0 0 0 dnd.$item-border-width-active dnd.$item-border-color-active
 
 ::ng-deep
   .ngx-builder-item--drop-indicator

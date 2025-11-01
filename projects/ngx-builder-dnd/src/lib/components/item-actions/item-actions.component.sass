@@ -35,7 +35,7 @@ $button-size: 34px
       &--shadow
         right: 0
       &--button
-        transform: translateX(calc(-1 * (1px + dnd.$block-border-width-active)))
+        transform: translateX(calc(-1 * (1px + dnd.$item-border-width-active)))
         button[ngx-item-action-button]
           cursor: grab
 
@@ -46,16 +46,16 @@ $button-size: 34px
       &--shadow
         left: 0
       &--button
-        transform: translateX(calc(1px + dnd.$block-border-width-active))
+        transform: translateX(calc(1px + dnd.$item-border-width-active))
 
     &--menu
       pointer-events: auto
       display: flex
-      background-color: dnd.$block-action-button-bg-color
+      background-color: dnd.$item-action-button-bg-color
       border-radius: 12px
       height: $button-size
       overflow: hidden
-      transform: translateX(calc(1px + dnd.$block-border-width-active))
+      transform: translateX(calc(1px + dnd.$item-border-width-active))
       box-shadow: 0px 3px 5px -1px rgba(0, 0, 0, 0.2), 0px 6px 10px 0px rgba(0, 0, 0, 0.14), 0px 1px 18px 0px rgba(0, 0, 0, 0.12)
       transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1), opacity 15ms linear 30ms, transform 270ms 0ms cubic-bezier(0, 0, 0.2, 1), background-color 280ms ease
 
@@ -90,7 +90,7 @@ $button-size: 34px
         &--shadow
           display: none
         &--button
-          transform: translate(dnd.$block-border-width-active, dnd.$block-border-width-active)
+          transform: translate(dnd.$item-border-width-active, dnd.$item-border-width-active)
     // Settings Button
     &.ngx-item-actions--settings
       left: calc(100% - 1px - $button-size)
@@ -98,9 +98,9 @@ $button-size: 34px
         &--shadow
           display: none
         &--button
-          transform: translate(calc(-1 * dnd.$block-border-width-active), dnd.$block-border-width-active)
+          transform: translate(calc(-1 * dnd.$item-border-width-active), dnd.$item-border-width-active)
         &--settings--menu
-          transform: translate(calc(-1 * dnd.$block-border-width-active), dnd.$block-border-width-active)
+          transform: translate(calc(-1 * dnd.$item-border-width-active), dnd.$item-border-width-active)
           position: absolute
           right: calc(-1 * $button-size)
           flex-direction: row-reverse

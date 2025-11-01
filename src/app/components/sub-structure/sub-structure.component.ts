@@ -13,8 +13,8 @@ import { DndTreeItem } from '../../../../projects/ngx-builder-dnd/src/lib/models
 })
 export class SubStructureComponent {
   @Input() subStructure!: SubStructureBlockItem;
-  allowedBlocksForSubStructure: EmailDropItem[] = [EmailDropItem.Content];
-  allowedBlocks: EmailDropItem[] = [EmailDropItem.Content];
+  allowedItemsForSubStructure: EmailDropItem[] = [EmailDropItem.Content];
+  allowedItems: EmailDropItem[] = [EmailDropItem.Content];
 
   @ViewChild('dropIndicatorContainer', { read: ViewContainerRef }) dropIndicatorContainerRef: ViewContainerRef;
 

@@ -44,7 +44,7 @@ export class HoverIndicatorDirective implements OnInit, OnDestroy {
 
     this.el.nativeElement.setAttribute(this.hoverService.ITEM_HOVER_ATTR, '');
 
-    this.subscribeToBlockSelection();
+    this.subscribeToItemSelection();
 
     this.hoverService.hovered$.pipe(takeUntil(this._destroy$)).subscribe((hoveredEl) => {
       const isHovered = hoveredEl === this.el.nativeElement;
@@ -58,9 +58,9 @@ export class HoverIndicatorDirective implements OnInit, OnDestroy {
     });
   }
 
-  subscribeToBlockSelection(): void {
+  subscribeToItemSelection(): void {
     this.itemSelectionService.selectedItem$.pipe(takeUntil(this._destroy$)).subscribe((selectedItem) => {
-      if (selectedItem?.itemId === this.zoneDirective.block.id) {
+      if (selectedItem?.itemId === this.zoneDirective.item.id) {
         this.isSelected = true;
         this.renderer.addClass(this.element, this.hoverClass);
         this.renderer.addClass(this.element, this.activeClass);

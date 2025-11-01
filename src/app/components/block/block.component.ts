@@ -12,7 +12,7 @@ import { ContentBlockItem } from '../../models/block.model';
 })
 export class BlockComponent {
   @Input() block!: ContentBlockItem;
-  allowedBlocks: EmailDropItem[] = [EmailDropItem.Content];
+  allowedItems: EmailDropItem[] = [EmailDropItem.Content];
 
   constructor(private _builderService: BuilderService) {}
 

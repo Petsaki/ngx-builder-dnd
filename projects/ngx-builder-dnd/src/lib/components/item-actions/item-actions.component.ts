@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, TemplateRef, ViewChild } from '@angular/core';
-import { BlockActionsAnimation } from '../../animations/builder-block-actions.animation';
+import { ItemActionsAnimation } from '../../animations/item-actions.animation';
 import { ItemAction } from '../../models/item-action.model';
 import { ItemActionTemplateContext } from '../../template-guards/item-action-template.directive';
 
@@ -8,7 +8,7 @@ import { ItemActionTemplateContext } from '../../template-guards/item-action-tem
   templateUrl: './item-actions.component.html',
   styleUrls: ['./item-actions.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [BlockActionsAnimation],
+  animations: [ItemActionsAnimation],
 })
 export class ItemActionsComponent<TActionId extends string> implements OnChanges {
   @Input() show = false;

@@ -5,15 +5,15 @@ import { BaseDropZone } from './base-drop-zone';
 import { DropOperations } from '../models/drop-operations.model';
 
 export abstract class DropZone<T extends DndTreeItem> extends BaseDropZone<T> {
-  abstract override allowedBlocks: Array<string | number> | undefined;
+  abstract override allowedItems: Array<string | number> | undefined;
 
   protected override getDropEdges(): Edge[] {
-    return !this.block.children?.length ? ['top'] : [];
+    return !this.item.children?.length ? ['top'] : [];
   }
 
   protected override getDropOperations(): DropOperations {
     return {
-      ...(!this.block.children?.length && { combine: 'available' }),
+      ...(!this.item.children?.length && { combine: 'available' }),
     };
   }
 
@@ -24,6 +24,6 @@ export abstract class DropZone<T extends DndTreeItem> extends BaseDropZone<T> {
   }
 
   protected shouldHandleDrag(): boolean {
-    return !this.block.children?.length;
+    return !this.item.children?.length;
   }
 }

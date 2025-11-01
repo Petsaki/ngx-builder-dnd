@@ -12,7 +12,7 @@ import { PreviewComponent } from '../models/preview-component.model';
 export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T> {
   abstract containerRef: ViewContainerRef;
   abstract customDragHandleElement: HTMLElement;
-  abstract override allowedBlocks: Array<string | number> | undefined;
+  abstract override allowedItems: Array<string | number> | undefined;
   abstract useBrowserPreview: boolean;
   abstract customPreviewComponent?: Type<PreviewComponent<T>>;
 
@@ -21,7 +21,7 @@ export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T
   protected setupDraggable(handle?: HTMLElement): ReturnType<typeof draggable> {
     return draggable({
       element: handle ?? this.customDragHandleElement ?? this.element,
-      getInitialData: () => getDndItem(this.block),
+      getInitialData: () => getDndItem(this.item),
       ...(!this.useBrowserPreview && {
         onGenerateDragPreview: ({ nativeSetDragImage }) => {
           setCustomNativeDragPreview({
@@ -35,13 +35,13 @@ export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T
               if (this.customPreviewComponent) {
                 const cmpRef = this.containerRef.createComponent(this.customPreviewComponent);
 
-                cmpRef.setInput('data', this.block);
+                cmpRef.setInput('data', this.item);
                 container.appendChild(cmpRef.location.nativeElement);
                 this.previewComponentRef = cmpRef;
               } else {
                 const cmpRef: ComponentRef<DragItemPreviewComponent> = this.containerRef.createComponent(DragItemPreviewComponent);
 
-                cmpRef.setInput('icon', this.block.previewIcon);
+                cmpRef.setInput('icon', this.item.previewIcon);
                 container.appendChild(cmpRef.location.nativeElement);
                 this.previewComponentRef = cmpRef;
               }

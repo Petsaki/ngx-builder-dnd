@@ -52,11 +52,11 @@ import { DndTreeItem } from '../../models/dnd-item.model';
 export class DragListComponent<T extends DndTreeItem> {
   @Input() list: T[] = [];
   @Input() createItem: (source: ElementDragPayload) => T;
-  @Input() allowedBlocks: Array<string | number> | undefined;
+  @Input() allowedItems: Array<string | number> | undefined;
   @Input() contentTemplate!: TemplateRef<DropListTemplateContext<T>>;
   @Input() emptyTemplate: TemplateRef<any>;
 
-  @ContentChild(DropListTemplateDirective, { read: TemplateRef }) builderBlockTemplate?: TemplateRef<DropListTemplateContext<T>>;
+  @ContentChild(DropListTemplateDirective, { read: TemplateRef }) builderItemTemplate?: TemplateRef<DropListTemplateContext<T>>;
 
   @ViewChild('dropzoneWrapper') dropzoneWrapper?: ElementRef<HTMLElement>;
 

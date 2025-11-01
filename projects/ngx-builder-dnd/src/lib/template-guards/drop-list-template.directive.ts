@@ -5,11 +5,11 @@ import { DndTreeItem } from '../models/dnd-item.model';
   selector: 'ng-template[ngxDropListTemplate]',
 })
 export class DropListTemplateDirective<T extends DndTreeItem> {
-  @Input('ngxDropListTemplate') blocks!: T[];
+  @Input('ngxDropListTemplate') items!: T[];
 
   constructor(public templateRef: TemplateRef<DropListTemplateContext<T>>) {}
 
-  static ngTemplateContextGuard<TBlocks extends DndTreeItem>(dir: DropListTemplateDirective<TBlocks>, ctx: unknown): ctx is DropListTemplateContext<TBlocks> {
+  static ngTemplateContextGuard<TItems extends DndTreeItem>(dir: DropListTemplateDirective<TItems>, ctx: unknown): ctx is DropListTemplateContext<TItems> {
     return true;
   }
 }

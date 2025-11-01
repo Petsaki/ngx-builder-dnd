@@ -15,7 +15,7 @@ export class BuilderService {
 
   list: StructureBlockItem[] = [];
 
-  constructor(private _builderBlockSelectionService: ItemSelectionService) {}
+  constructor(private _itemSelectionService: ItemSelectionService) {}
 
   createBlocks = (source: ElementDragPayload): StructureBlockItem | ContentBlockItem | undefined => {
     if (this.isDemoTDraggableData<DemoTDraggableData<EmailDropItem, any>>(source.data)) {
@@ -71,12 +71,12 @@ export class BuilderService {
 
     this.list.push(...newList);
 
-    this._builderBlockSelectionService.selectedItem$.pipe(take(1)).subscribe((selectedItem) => {
+    this._itemSelectionService.selectedItem$.pipe(take(1)).subscribe((selectedItem) => {
       if (!selectedItem) return;
 
       const selectedItemExists = find(this.list, selectedItem.itemId);
 
-      if (!selectedItemExists) this._builderBlockSelectionService.clearSelection();
+      if (!selectedItemExists) this._itemSelectionService.clearSelection();
     });
   }
 

@@ -78,7 +78,7 @@ export class ActionMenuDirective<TActionId extends string = DefaultItemActionTyp
 
   override onInit(): void {
     if (this.dragDropZoneDirective && this._restrictDragToHandle) {
-      this.initBlockActionsComponent();
+      this.initItemActionsComponent();
     }
   }
 
@@ -93,14 +93,14 @@ export class ActionMenuDirective<TActionId extends string = DefaultItemActionTyp
       if (!this.actionButtons) {
         const defaultAction = actionType as DefaultItemActionType;
 
-        if (defaultAction === 'edit') this.itemSelectionService.selectItem(this.zoneDirective.block.id, this.el.nativeElement);
+        if (defaultAction === 'edit') this.itemSelectionService.selectItem(this.zoneDirective.item.id, this.el.nativeElement);
       }
 
       this.actionTriggered.emit(actionType);
     });
   }
 
-  initBlockActionsComponent(): void {
+  initItemActionsComponent(): void {
     if (!this.componentRef) {
       this.componentRef = this.viewContainerRef.createComponent(ItemActionsComponent<TActionId>, {
         environmentInjector: this.injector,
@@ -119,7 +119,7 @@ export class ActionMenuDirective<TActionId extends string = DefaultItemActionTyp
   }
 
   protected override showComponent(): void {
-    this.initBlockActionsComponent();
+    this.initItemActionsComponent();
 
     this.componentRef.setInput('show', true);
     this.componentRef.setInput('showDragHandle', this.dropZoneDirective ? false : this.showDragHandle);

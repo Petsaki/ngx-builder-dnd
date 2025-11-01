@@ -8,8 +8,8 @@ import { PreviewComponent } from '../models/preview-component.model';
   selector: '[ngxDragDropZone]',
 })
 export class DragDropZoneDirective<T extends DndTreeItem> extends DragDropZone<T> implements OnInit, AfterViewInit, OnDestroy {
-  @Input('ngxDragDropZone') block!: T;
-  @Input() allowedBlocks!: Array<string | number> | undefined;
+  @Input('ngxDragDropZone') item!: T;
+  @Input() allowedItems!: Array<string | number> | undefined;
   @Input() customDragHandleElement: HTMLElement;
   @Input() customPreviewComponent?: Type<PreviewComponent<T>>;
 
@@ -42,8 +42,8 @@ export class DragDropZoneDirective<T extends DndTreeItem> extends DragDropZone<T
   }
 
   ngOnInit(): void {
-    if (!this.block) {
-      throw Error('DraggableBlockDirective: No block provided.');
+    if (!this.item) {
+      throw Error('DragDropZoneDirective: No item provided.');
     }
 
     this.element = this.el.nativeElement;

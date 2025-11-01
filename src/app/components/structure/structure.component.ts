@@ -16,7 +16,7 @@ export class StructureComponent {
 
   @ViewChild('dropIndicatorContainer', { read: ViewContainerRef, static: true }) dropIndicatorContainerRef: ViewContainerRef;
 
-  allowedBlocksForStructure: EmailDropItem[] = [EmailDropItem.Structure];
+  allowedItemsForStructure: EmailDropItem[] = [EmailDropItem.Structure];
 
   constructor(private _builderService: BuilderService) {}
 

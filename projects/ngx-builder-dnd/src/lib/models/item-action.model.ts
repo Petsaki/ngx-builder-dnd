@@ -12,18 +12,18 @@ export const defaultItemActions: ItemAction<DefaultItemActionType>[] = [
     id: 'edit',
     icon: 'edit',
     tooltip: 'Edit',
-    ariaLabel: 'Edit Block',
+    ariaLabel: 'Edit Item',
   },
   {
     id: 'clone',
     icon: 'content_copy',
     tooltip: 'Clone',
-    ariaLabel: 'Clone Block',
+    ariaLabel: 'Clone Item',
   },
   {
     id: 'delete',
     icon: 'delete',
     tooltip: 'Delete',
-    ariaLabel: 'Delete Block',
+    ariaLabel: 'Delete Item',
   },
 ];
