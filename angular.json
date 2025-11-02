@@ -28,7 +28,7 @@
               "src/assets",
               {
                 "glob": "**/*",
-                "input": "projects/ngx-builder-dnd/assets",
+                "input": "projects/ngx-builder-dnd/src/assets",
                 "output": "/assets/"
               }
             ],
