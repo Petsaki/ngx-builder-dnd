@@ -22,3 +22,4 @@ export * from './lib/directives/abstract-item-actions.directive';
 
 export * from './lib/template-guards/drop-list-template.directive';
 export * from './lib/template-guards/drag-source-template.directive';
+export * from './lib/template-guards/item-action-template.directive';

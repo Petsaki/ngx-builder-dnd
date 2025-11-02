@@ -15,7 +15,8 @@
     transform: translate(-50%, -50%)
     text-align: center
     left: 50%
-    line-height: 1.125em
+    font-size: calc(1rem - 2px)
+    line-height: 1rem
 
 // Orientation styles
 .orientation-horizontal
@@ -24,7 +25,7 @@
   right: 0
 
   &::before
-    padding: 4px 6px
+    padding: 0.25rem 0.5rem
 
 .orientation-vertical
   width: var(--line-thickness)
@@ -33,7 +34,7 @@
 
   &::before
     top: 50%
-    padding: 10px 2px
+    padding: 0.5rem 0.25rem
 
 // Edge-specific alignment
 .edge-top

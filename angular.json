@@ -33,7 +33,12 @@
               }
             ],
             "styles": ["src/styles.sass"],
-            "scripts": []
+            "scripts": [],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "projects/ngx-builder-dnd/src/lib/styles"
+              ]
+            }
           },
           "configurations": {
             "production": {

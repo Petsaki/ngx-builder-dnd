@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ContentChild, ElementRef, Input, TemplateRef, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ContentChild, ElementRef, Input, TemplateRef, ViewChild, ViewEncapsulation } from '@angular/core';
 import { TreeItem } from '../../models/tree-state.model';
 import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
 import { TreeStateService } from '../../services/tree-state.service';
@@ -48,6 +48,7 @@ import { DndTreeItem } from '../../models/dnd-item.model';
   templateUrl: './drag-list.component.html',
   styleUrls: ['./drag-list.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
 })
 export class DragListComponent<T extends DndTreeItem> {
   @Input() list: T[] = [];

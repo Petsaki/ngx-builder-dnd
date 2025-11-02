@@ -1,0 +1,16 @@
+@use '../variables/_item' as *
+
+.ngx-drag-list
+  &--item
+    &::before
+      content: " "
+      position: absolute
+      bottom: 1px
+      left: 1px
+      right: 1px
+      top: 1px
+      box-shadow: none
+      pointer-events: none
+      border-radius: 2px
+      transition: box-shadow $item-border-transition-active
+      z-index: 2
