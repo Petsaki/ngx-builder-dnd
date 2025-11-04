@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "ng serve --host 0.0.0.0",
     "build:icons-old": "svg-sprite -s --symbol-dest projects/ngx-builder-dnd/src/assets/icons/sprite projects/ngx-builder-dnd/src/assets/icons/raw/*.svg",
     "build:icons": "svg-sprite --symbol --symbol-dest projects/ngx-builder-dnd/src/assets/icons/sprite --symbol-sprite sprite.svg projects/ngx-builder-dnd/src/assets/icons/raw/*.svg",
     "prebuild:lib": "npm run build:icons",

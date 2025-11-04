@@ -52,7 +52,6 @@ export class DropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
 
   private observeDropState(): void {
     if (!this.zoneDirective) return;
-    // this.showDropIndicator('top');
 
     combineLatest([this.zoneDirective.dropTarget$, this.zoneDirective.closestEdge$]).subscribe(([state, edge]) => {
       if (state === 'is-dragging-over' && edge) {

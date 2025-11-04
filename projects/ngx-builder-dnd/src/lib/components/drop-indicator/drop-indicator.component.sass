@@ -1,5 +1,7 @@
+@use "theme" as dnd
+
 .edge-line
-  background-color: black
+  background-color: dnd.$black
   position: absolute
   z-index: 20
   pointer-events: none
@@ -10,8 +12,8 @@
     position: absolute
     width: fit-content
     border-radius: 12px
-    background-color: black
-    color: white
+    background-color: dnd.$black
+    color: dnd.$white
     transform: translate(-50%, -50%)
     text-align: center
     left: 50%
