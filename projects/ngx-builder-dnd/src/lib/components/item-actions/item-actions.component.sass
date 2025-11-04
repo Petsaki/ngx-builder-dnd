@@ -25,6 +25,7 @@
     width: dnd.$action-button-size
     height: dnd.$action-button-size
     pointer-events: all
+    cursor: pointer
 
   // Move Button
   &--move
@@ -94,6 +95,7 @@
           transform: translate(calc(-1 * dnd.$item-border-width-active), dnd.$item-border-width-active)
           position: absolute
           right: calc(-1 * dnd.$action-button-size)
+          height: calc(0.1px + dnd.$action-button-size)
           flex-direction: row-reverse
           .ngx-item-actions
             &--button
