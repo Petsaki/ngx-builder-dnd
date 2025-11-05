@@ -13,14 +13,14 @@
 <ng-container *ngTemplateOutlet="actionButton; context: { $implicit: settingsButton, buttonClass: 'ngx-item-actions--settings' }"></ng-container>
 
 <ng-template #settingsButton>
-  <div class="ngx-item-actions--settings--wrapper" (click)="toggleSettingsMenu()" [title]="'Action Settings'" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
-    <div #buttonSettings *ngIf="!showSettingsMenu || !actionButtons?.length" class="ngx-item-actions--button">
+  <div class="ngx-item-actions--settings--wrapper" [title]="'Action Settings'" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
+    <div *ngIf="!showSettingsMenu || !actionButtons?.length" (click)="toggleSettingsMenu()" class="ngx-item-actions--button">
       <button *ngIf="!settingsButtonTemplate" ngx-item-action-button aria-label="Item menu settings" [iconName]="'more_horiz'"></button>
 
       <ng-container *ngIf="settingsButtonTemplate" [ngTemplateOutlet]="settingsButtonTemplate"></ng-container>
     </div>
 
-    <div *ngIf="showSettingsMenu" class="ngx-item-actions--settings--menu">
+    <div #settingsMenu *ngIf="showSettingsMenu" class="ngx-item-actions--settings--menu">
       <div *ngFor="let btn of actionButtons; let i = index" (mousedown)="cancelDragging($event)" (click)="onAction($event, btn.id, i)" class="ngx-item-actions--button">
         <button *ngIf="!actionButtonTemplate" ngx-item-action-button [attr.aria-label]="btn.ariaLabel" [iconName]="btn.icon" [title]="btn.tooltip"></button>
 

@@ -25,6 +25,8 @@ import { DropZoneDirective } from './drop-zone.directive';
 import { AbstractItemActionsDirective } from './abstract-item-actions.directive';
 import { ItemAction, defaultItemActions, DefaultItemActionType } from '../models/item-action.model';
 import { ItemActionTemplateContext } from '../template-guards/item-action-template.directive';
+import { ItemHoverService } from '../services/item-hover.service';
+import { isTouchDevice } from '../utils/device.utils';
 
 @Directive({
   selector: '[ngxActionMenu]',
@@ -69,6 +71,7 @@ export class ActionMenuDirective<TActionId extends string = DefaultItemActionTyp
     protected override el: ElementRef<HTMLElement>,
     protected override renderer: Renderer2,
     protected override itemSelectionService: ItemSelectionService,
+    private hoverService: ItemHoverService,
     @Optional() @Self() protected override hoverIndicatorDirective: HoverIndicatorDirective,
     @Optional() @Self() protected override dragDropZoneDirective: DragDropZoneDirective<DndTreeItem>,
     @Optional() @Self() protected override dropZoneDirective?: DropZoneDirective<DndTreeItem>,
@@ -101,15 +104,15 @@ export class ActionMenuDirective<TActionId extends string = DefaultItemActionTyp
   }
 
   initItemActionsComponent(): void {
-    if (!this.componentRef) {
-      this.componentRef = this.viewContainerRef.createComponent(ItemActionsComponent<TActionId>, {
-        environmentInjector: this.injector,
-      });
+    if (this.componentRef) return;
 
-      this.addActionListener();
+    this.componentRef = this.viewContainerRef.createComponent(ItemActionsComponent<TActionId>, {
+      environmentInjector: this.injector,
+    });
 
-      this.el.nativeElement.appendChild(this.componentRef.location.nativeElement);
-    }
+    this.addActionListener();
+
+    this.el.nativeElement.appendChild(this.componentRef.location.nativeElement);
 
     this.componentRef.setInput('dragButtonTemplate', this.dragButtonTemplate);
     this.componentRef.setInput('settingsButtonTemplate', this.settingsButtonTemplate);
@@ -120,6 +123,19 @@ export class ActionMenuDirective<TActionId extends string = DefaultItemActionTyp
 
   protected override showComponent(): void {
     this.initItemActionsComponent();
+
+    if (this.componentRef.instance.show) {
+      if (!isTouchDevice) return;
+
+      if (!this.componentRef.instance.settingsMenuRef?.nativeElement) return;
+
+      if (this.componentRef.instance.settingsMenuRef.nativeElement.contains(this.hoverService.hoveredElement)) return;
+
+      this.componentRef.instance.hideSettings();
+      this.componentRef.instance.toggleChangeDetection();
+
+      return;
+    }
 
     this.componentRef.setInput('show', true);
     this.componentRef.setInput('showDragHandle', this.dropZoneDirective ? false : this.showDragHandle);

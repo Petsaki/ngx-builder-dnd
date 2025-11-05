@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, TemplateRef, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, TemplateRef, ViewChild } from '@angular/core';
 import { ItemActionsAnimation } from '../../animations/item-actions.animation';
 import { ItemAction } from '../../models/item-action.model';
 import { ItemActionTemplateContext } from '../../template-guards/item-action-template.directive';
+import { isTouchDevice } from '../../utils/device.utils';
 
 @Component({
   selector: 'ngx-item-actions',
@@ -23,13 +24,13 @@ export class ItemActionsComponent<TActionId extends string> implements OnChanges
   @Output() actionTriggered = new EventEmitter<TActionId>();
 
   @ViewChild('dragButton', { static: false, read: ElementRef }) dragButtonRef: ElementRef<HTMLButtonElement>;
+  @ViewChild('settingsMenu', { static: false, read: ElementRef }) settingsMenuRef: ElementRef<HTMLDivElement>;
 
   readonly moveTooltip = 'Move';
 
   showSettingsMenu = false;
-  isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
-  constructor() {}
+  constructor(private _cdr: ChangeDetectorRef) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['show'] && !changes['show']?.currentValue) {
@@ -38,21 +39,25 @@ export class ItemActionsComponent<TActionId extends string> implements OnChanges
   }
 
   toggleSettingsMenu(): void {
-    if (!this.isTouchDevice) return;
+    if (!isTouchDevice) return;
 
     this.showSettingsMenu = true;
   }
 
   onMouseEnter(): void {
-    if (!this.isTouchDevice) {
+    if (!isTouchDevice) {
       this.showSettingsMenu = true;
     }
   }
 
   onMouseLeave(): void {
-    if (!this.isTouchDevice) {
+    if (!isTouchDevice) {
       this.hideSettings();
     }
+  }
+
+  toggleChangeDetection(): void {
+    this._cdr.detectChanges();
   }
 
   hideSettings(): void {
@@ -60,9 +65,9 @@ export class ItemActionsComponent<TActionId extends string> implements OnChanges
   }
 
   onAction(e: MouseEvent, actionType: TActionId, index: number): void {
-    e.stopPropagation();
+    e.stopImmediatePropagation();
 
-    if (index || this.isTouchDevice) this.hideSettings();
+    if (index || isTouchDevice) this.hideSettings();
 
     this.actionTriggered.emit(actionType);
   }

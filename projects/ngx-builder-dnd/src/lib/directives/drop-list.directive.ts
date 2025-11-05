@@ -13,6 +13,7 @@ import { parentDropZone } from '../utils/tree.utils';
 import { isDndItem } from '../models/dnd-item.model';
 import { Edge, attachClosestEdge, extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { ClickOutsideDirective } from './click-outside.directive';
+import { isTouchDevice } from '../utils/device.utils';
 
 @Directive({
   selector: '[ngxDropList]',
@@ -28,7 +29,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
 
   @HostListener('mouseover', ['$event'])
   onMouseOver(event: MouseEvent): void {
-    if (this.isTouchDevice) return;
+    if (isTouchDevice) return;
     const hoveredItem = this.findClosestItem(event.target as HTMLElement);
 
     this.hoverService.setHoveredItem(hoveredItem);
@@ -131,8 +132,9 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
     this.hoverService.setHoveredItem(null);
   }
 
-  override emitClickInside(): void {
-    const hoveredItem = this.findClosestItem(event.target as HTMLElement);
+  override emitClickInside(element: HTMLElement): void {
+    this.hoverService.hoveredElement = element;
+    const hoveredItem = this.findClosestItem(element);
 
     this.hoverService.setHoveredItem(hoveredItem);
   }
