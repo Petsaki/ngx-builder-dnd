@@ -1,0 +1,87 @@
+import { Directive, ElementRef, Self, OnDestroy, OnInit, Optional, Renderer2 } from '@angular/core';
+import { BehaviorSubject, Observable, Subject, takeUntil } from 'rxjs';
+import { ItemSelectionService } from '../services/item-selection.service';
+import { DragDropZoneDirective } from './drag-drop-zone.directive';
+import { DndTreeItem } from '../models/dnd-item.model';
+import { ItemHoverService } from '../services/item-hover.service';
+import { DropZoneDirective } from './drop-zone.directive';
+
+@Directive({
+  selector: '[ngxHoverIndicator]',
+})
+export class HoverIndicatorDirective implements OnInit, OnDestroy {
+  private readonly element: HTMLElement;
+  private readonly hoverClass = 'ngx-drag-list--item__is-hovered';
+  private readonly activeClass = 'ngx-drag-list--item__is-active';
+
+  private _isHovered$ = new BehaviorSubject<boolean>(false);
+  private readonly _destroy$ = new Subject<void>();
+
+  private isSelected = false;
+  private zoneDirective: DragDropZoneDirective<DndTreeItem> | DropZoneDirective<DndTreeItem>;
+
+  get isHovered$(): Observable<boolean> {
+    return this._isHovered$;
+  }
+
+  constructor(
+    private el: ElementRef,
+    private renderer: Renderer2,
+    private itemSelectionService: ItemSelectionService,
+    private hoverService: ItemHoverService,
+    @Optional() @Self() private dragDropZoneDirective?: DragDropZoneDirective<DndTreeItem>,
+    @Optional() @Self() private dropZoneDirective?: DropZoneDirective<DndTreeItem>,
+  ) {
+    this.element = el.nativeElement;
+  }
+
+  ngOnInit(): void {
+    this.zoneDirective = this.dragDropZoneDirective ?? this.dropZoneDirective;
+
+    if (!this.zoneDirective) {
+      throw Error('HoverIndicatorDirective: No compatible directive found. (DragDropZoneDirective or DropZoneDirective)');
+    }
+
+    this.el.nativeElement.setAttribute(this.hoverService.ITEM_HOVER_ATTR, '');
+
+    this.subscribeToItemSelection();
+
+    this.hoverService.hovered$.pipe(takeUntil(this._destroy$)).subscribe((hoveredEl) => {
+      const isHovered = hoveredEl === this.el.nativeElement;
+
+      if (isHovered) {
+        this.renderer.addClass(this.element, this.hoverClass);
+        this._isHovered$.next(true);
+      } else {
+        this.clearHoverState();
+      }
+    });
+  }
+
+  subscribeToItemSelection(): void {
+    this.itemSelectionService.selectedItem$.pipe(takeUntil(this._destroy$)).subscribe((selectedItem) => {
+      if (selectedItem?.itemId === this.zoneDirective.item.id) {
+        this.isSelected = true;
+        this.renderer.addClass(this.element, this.hoverClass);
+        this.renderer.addClass(this.element, this.activeClass);
+      } else {
+        this.isSelected = false;
+        this.clearHoverState();
+        this.renderer.removeClass(this.element, this.activeClass);
+      }
+    });
+  }
+
+  private clearHoverState(): void {
+    if (!this.isSelected) {
+      this.renderer.removeClass(this.element, this.hoverClass);
+    }
+
+    this._isHovered$.next(false);
+  }
+
+  ngOnDestroy(): void {
+    this._destroy$.next();
+    this._destroy$.complete();
+  }
+}

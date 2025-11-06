@@ -1,0 +1,19 @@
+@use "theme" as dnd
+
+$icon-size: 28px
+
+.ngx-drag-preview
+  width: calc($icon-size * 2)
+  height: calc($icon-size * 2)
+  background-color: dnd.$white
+  border: dnd.$item-border-width-active solid dnd.$blue
+  border-radius: 8px
+  color: dnd.$dark-grey
+  display: flex
+  justify-content: center
+  align-items: center
+  &--img
+    font-size: $icon-size
+    line-height: normal
+    width: $icon-size
+    height: $icon-size

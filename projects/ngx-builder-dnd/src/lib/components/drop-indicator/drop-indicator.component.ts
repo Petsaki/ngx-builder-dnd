@@ -22,7 +22,7 @@ export class DropIndicatorComponent implements OnChanges {
 
   cssVars: Record<string, string> = {};
 
-  ngOnChanges(changes: SimpleChanges): void {
+  ngOnChanges(_changes: SimpleChanges): void {
     this.updateStyles();
   }
 

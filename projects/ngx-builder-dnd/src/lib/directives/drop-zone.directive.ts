@@ -1,0 +1,35 @@
+import { AfterViewInit, Directive, ElementRef, Input, OnDestroy, OnInit } from '@angular/core';
+import { DndTreeItem } from '../models/dnd-item.model';
+import { DropZone } from '../core/drop-zone';
+
+@Directive({
+  selector: '[ngxDropZone]',
+})
+export class DropZoneDirective<T extends DndTreeItem> extends DropZone<T> implements OnInit, AfterViewInit, OnDestroy {
+  @Input('ngxDropZone') item!: T;
+  @Input() allowedItems!: Array<string | number> | undefined;
+
+  element!: HTMLElement;
+
+  private cleanup: (() => void) | null = null;
+
+  constructor(private el: ElementRef<HTMLElement>) {
+    super();
+  }
+
+  ngOnInit(): void {
+    if (!this.item) {
+      throw new Error('DropZoneDirective: No item input provided');
+    }
+
+    this.element = this.el.nativeElement;
+  }
+
+  ngAfterViewInit(): void {
+    this.cleanup = this.combineDragDrop();
+  }
+
+  ngOnDestroy(): void {
+    this.cleanup?.();
+  }
+}

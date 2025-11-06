@@ -1,0 +1,69 @@
+import { ChangeDetectionStrategy, Component, ContentChild, ElementRef, Input, TemplateRef, ViewChild, ViewEncapsulation } from '@angular/core';
+import { TreeItem } from '../../models/tree-state.model';
+import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
+import { TreeStateService } from '../../services/tree-state.service';
+import { DropListTemplateContext, DropListTemplateDirective } from '../../template-guards/drop-list-template.directive';
+import { DndTreeItem } from '../../models/dnd-item.model';
+
+/**
+ * DragListComponent
+ *
+ * This component renders a droppable zone that displays a list of builder items,
+ * supports drag-and-drop functionality, and allows projection of a custom item template.
+ *
+ * Inputs:
+ * - `list`: A `BehaviorSubject` that holds the list of `TreeItem`s.
+ * - `createItem`: A factory function to create a new `TreeItem` from a drag payload.
+ * - `contentTemplate`: A required `TemplateRef` used to render the list of items.
+ * - `emptyTemplate`: An optional template to render when the list is empty.
+ *
+ * Usage:
+ * You can project a custom template for rendering each item using an `<ng-template>`
+ * with the structural directive `ngxDropListTemplate`. This directive provides the list context
+ * as `$implicit` and allows for type-safe access to the list items.
+ *
+ * Example:
+ * ```
+ * <ngx-drag-list
+ *   [list]="itemList$"
+ *   [createItem]="createItem"
+ *   [contentTemplate]="itemTemplate"
+ *   [emptyTemplate]="emptyStateTemplate">
+ *
+ *   <ng-template [ngxDropListTemplate]="itemList$ | async" let-items>
+ *     <div *ngFor="let item of items">{{ item.id }}</div>
+ *   </ng-template>
+ *
+ *   <ng-template #emptyStateTemplate>
+ *     <div>No items available.</div>
+ *   </ng-template>
+ * </ngx-drag-list>
+ * ```
+ *
+ * The `ngxDropListTemplate` directive is required to register the projected template,
+ * and enables contextual typing within the template for each item.
+ */
+@Component({
+  selector: 'ngx-drag-list',
+  templateUrl: './drag-list.component.html',
+  styleUrls: ['./drag-list.component.sass'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+})
+export class DragListComponent<T extends DndTreeItem> {
+  @Input() list: T[] = [];
+  @Input() createItem: (source: ElementDragPayload) => T;
+  @Input() allowedItems: Array<string | number> | undefined;
+  @Input() contentTemplate!: TemplateRef<DropListTemplateContext<T>>;
+  @Input() emptyTemplate: TemplateRef<any>;
+
+  @ContentChild(DropListTemplateDirective, { read: TemplateRef }) builderItemTemplate?: TemplateRef<DropListTemplateContext<T>>;
+
+  @ViewChild('dropzoneWrapper') dropzoneWrapper?: ElementRef<HTMLElement>;
+
+  constructor(public treeStateService: TreeStateService) {}
+
+  itemTrackBy(_index: number, item: TreeItem<any>): string {
+    return item.id;
+  }
+}

@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input, ViewChild, ViewContainerRef } from '@angular/core';
 import { EmailDropItem } from '../../app.component';
 import { BuilderService } from '../../services/builder.service';
-import { DefaultActionType } from '../../../../projects/ngx-builder-dnd/src/lib/models/block_action_model';
+import { DefaultItemActionType } from '../../../../projects/ngx-builder-dnd/src/lib/models/item-action.model';
 import { StructureBlockItem } from '../../models/block.model';
-import { BlockTreeItem } from '../../../../projects/ngx-builder-dnd/src/lib/models/builder-blocks.model';
+import { DndTreeItem } from '../../../../projects/ngx-builder-dnd/src/lib/models/dnd-item.model';
 
 @Component({
   selector: 'app-structure',
@@ -16,15 +16,15 @@ export class StructureComponent {
 
   @ViewChild('dropIndicatorContainer', { read: ViewContainerRef, static: true }) dropIndicatorContainerRef: ViewContainerRef;
 
-  allowedBlocksForStructure: EmailDropItem[] = [EmailDropItem.Structure];
+  allowedItemsForStructure: EmailDropItem[] = [EmailDropItem.Structure];
 
   constructor(private _builderService: BuilderService) {}
 
-  blockTrackBy(index: number, item: BlockTreeItem): string {
+  blockTrackBy(index: number, item: DndTreeItem): string {
     return item.id;
   }
 
-  onAction(actionType: DefaultActionType): void {
+  onAction(actionType: DefaultItemActionType): void {
     switch (actionType) {
       case 'edit':
         break;

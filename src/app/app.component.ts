@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TDraggableData } from '../../projects/ngx-builder-dnd/src/lib/models/draggable-item.model';
-import { BuilderBlockSelectionService } from '../../projects/ngx-builder-dnd/src/lib/services/builder-block-selection.service';
+import { DragSourceData } from '../../projects/ngx-builder-dnd/src/lib/models/drag-source.model';
+import { ItemSelectionService } from '../../projects/ngx-builder-dnd/src/lib/services/item-selection.service';
 import { BuilderService } from './services/builder.service';
-import { BlockTreeItem, TBlockData } from '../../projects/ngx-builder-dnd/src/lib/models/builder-blocks.model';
+import { DndTreeItem, DndItemData } from '../../projects/ngx-builder-dnd/src/lib/models/dnd-item.model';
 
 @Component({
   selector: 'app-root',
@@ -13,8 +13,8 @@ import { BlockTreeItem, TBlockData } from '../../projects/ngx-builder-dnd/src/li
 export class AppComponent {
   structures = draggableItemsStructures;
   blocks = draggableItemsBlocks;
-  allowedBlocks: EmailDropItem[] = [EmailDropItem.Structure];
-  demoList: BlockTreeItem<SimpleBlock>[] = [
+  allowedItems: EmailDropItem[] = [EmailDropItem.Structure];
+  demoList: DndTreeItem<SimpleBlock>[] = [
     { id: '1', type: 'block' },
     { id: '2', type: 'block' },
     { id: '3', type: 'block' },
@@ -26,7 +26,7 @@ export class AppComponent {
   ];
 
   constructor(
-    public builderBlockSelectionService: BuilderBlockSelectionService,
+    public itemSelectionService: ItemSelectionService,
     public builderService: BuilderService,
   ) {}
 }
@@ -67,6 +67,6 @@ export const draggableItemsBlocks: DemoTDraggableData<EmailDropItem.Content, Con
 export type DemoTDraggableData<T, F> = {
   id: F;
   tooltip?: string;
-} & TDraggableData<T>;
+} & DragSourceData<T>;
 
-type SimpleBlock = TBlockData<'block'>;
+type SimpleBlock = DndItemData<'block'>;

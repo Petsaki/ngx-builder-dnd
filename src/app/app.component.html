@@ -6,22 +6,22 @@
         <div class="flex flex-col justify-start items-start gap-3">
           <h2 class="font-bold w-24 min-w-24">Structures:</h2>
           <div>
-            <ngx-draggable-items [draggableItemList]="structures">
-              <ng-template [ngxDraggableTemplate]="structures" let-item>
+            <ngx-drag-source-list [dragSourceList]="structures">
+              <ng-template [ngxDragSourceTemplate]="structures" let-item>
                 <div>{{ item.tooltip }}</div>
               </ng-template>
-            </ngx-draggable-items>
+            </ngx-drag-source-list>
           </div>
         </div>
 
         <div class="flex flex-col justify-start items-start gap-3">
           <h2 class="font-bold w-24 min-w-24">Blocks:</h2>
           <div>
-            <ngx-draggable-items [draggableItemList]="blocks">
-              <ng-template [ngxDraggableTemplate]="blocks" let-item>
+            <ngx-drag-source-list [dragSourceList]="blocks">
+              <ng-template [ngxDragSourceTemplate]="blocks" let-item>
                 <div>{{ item.tooltip }}</div>
               </ng-template>
-            </ngx-draggable-items>
+            </ngx-drag-source-list>
           </div>
         </div>
       </div>
@@ -29,29 +29,29 @@
     <div class="flex-[3] flex items-center flex-col p-4 pt-4 lg:p-10 lg:pt-4 bg-white shadow-md rounded-sm">
       <h1 class="text-xl pb-4 font-bold text-center md:text-3xl">Builder</h1>
       <div class="w-auto min-w-full min-h-40">
-        <ngx-builder-drop-zone class="w-full min-h-40 h-full flex flex-col" [list]="builderService.list" [createItem]="builderService.createBlocks" [allowedBlocks]="allowedBlocks">
-          <ng-template [ngxBuilderBlockTemplate]="builderService.list" let-block>
+        <ngx-drag-list class="w-full min-h-40 h-full flex flex-col" [list]="builderService.list" [createItem]="builderService.createBlocks" [allowedItems]="allowedItems">
+          <ng-template [ngxDropListTemplate]="builderService.list" let-block>
             <app-structure class="structure" [structure]="block"></app-structure>
             <!-- For Testing - I have to check how it plays without component -->
             <!-- <div
               class="w-full min-h-11 relative"
               inlineActionsInput
-              [ngxDraggableDropBlock]="block"
-              [allowedBlocks]="allowedBlocks"
-              ngxBuilderBlockHover
-              ngxBuilderBlockDropIndicator
-              ngxBuilderBlockActions>
+              [ngxDragDropZone]="block"
+              [allowedItems]="allowedItems"
+              ngxHoverIndicator
+              ngxDropIndicator
+              ngxActionMenu>
               eimai ena block ID: {{ block.id }}
             </div> -->
           </ng-template>
-        </ngx-builder-drop-zone>
+        </ngx-drag-list>
       </div>
     </div>
   </div>
   <div class="flex justify-between gap-8 mt-4 mb-12 mx-3 flex-col sm:flex-row max-h-[700px] overflow-y-auto">
     <div class="flex-1 min-h-32 overflow-x-auto">
       <h3 class="font-bold">Selected Item:</h3>
-      <pre class="pl-6"><code>{{ builderBlockSelectionService.selectedItem$ | async | json }}</code></pre>
+      <pre class="pl-6"><code>{{ itemSelectionService.selectedItem$ | async | json }}</code></pre>
     </div>
     <div class="flex-[3] overflow-x-auto">
       <h3 class="font-bold">List:</h3>
@@ -61,10 +61,10 @@
 </div>
 
 <!-- Simple List -->
-<!-- <ngx-builder-drop-zone [list]="demoList">
-  <ng-template [ngxBuilderBlockTemplate]="demoList" let-block>
-    <div [ngxDraggableDropBlock]="block" useBrowserPreview ngxBuilderBlockHover ngxBuilderBlockDropIndicator>
+<!-- <ngx-drag-list [list]="demoList">
+  <ng-template [ngxDropListTemplate]="demoList" let-block>
+    <div [ngxDragDropZone]="block" useBrowserPreview ngxHoverIndicator ngxDropIndicator>
       <div>{{ 'Block ID: ' + block.id }}</div>
     </div>
   </ng-template>
-</ngx-builder-drop-zone> -->
+</ngx-drag-list> -->

@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
-import { find, getPathToItem, hasChildren, insertAfter, remove } from '../../../projects/ngx-builder-dnd/src/lib/utils/builder-blocks.util';
-import { BuilderBlockSelectionService } from '../../../projects/ngx-builder-dnd/src/lib/services/builder-block-selection.service';
+import { find, getPathToItem, hasChildren, insertAfter, remove } from '../../../projects/ngx-builder-dnd/src/lib/utils/tree.utils';
+import { ItemSelectionService } from '../../../projects/ngx-builder-dnd/src/lib/services/item-selection.service';
 import { take } from 'rxjs';
 import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
-import { isDraggableData, TDraggableData } from '../../../projects/ngx-builder-dnd/src/lib/models/draggable-item.model';
+import { isDragSourceItem, DragSourceData } from '../../../projects/ngx-builder-dnd/src/lib/models/drag-source.model';
 import { DemoTDraggableData, EmailDropItem } from '../app.component';
 import { structureConfigMap } from '../models/structure.model';
 import { ContentBlockItem, StructureBlockItem, SubStructureBlockItem } from '../models/block.model';
-import { BlockTreeItem } from '../../../projects/ngx-builder-dnd/src/lib/models/builder-blocks.model';
+import { DndTreeItem } from '../../../projects/ngx-builder-dnd/src/lib/models/dnd-item.model';
 
 @Injectable()
 export class BuilderService {
@@ -15,7 +15,7 @@ export class BuilderService {
 
   list: StructureBlockItem[] = [];
 
-  constructor(private _builderBlockSelectionService: BuilderBlockSelectionService) {}
+  constructor(private _itemSelectionService: ItemSelectionService) {}
 
   createBlocks = (source: ElementDragPayload): StructureBlockItem | ContentBlockItem | undefined => {
     if (this.isDemoTDraggableData<DemoTDraggableData<EmailDropItem, any>>(source.data)) {
@@ -61,7 +61,7 @@ export class BuilderService {
   };
 
   isDemoTDraggableData<T extends DemoTDraggableData<any, any> = DemoTDraggableData<any, any>>(data: Record<string | symbol, unknown>): data is T {
-    return data?.['id'] !== undefined && !!isDraggableData<TDraggableData<EmailDropItem>>(data);
+    return data?.['id'] !== undefined && !!isDragSourceItem<DragSourceData<EmailDropItem>>(data);
   }
 
   removeBlock(id: string): void {
@@ -71,12 +71,12 @@ export class BuilderService {
 
     this.list.push(...newList);
 
-    this._builderBlockSelectionService.selectedItem$.pipe(take(1)).subscribe((selectedItem) => {
+    this._itemSelectionService.selectedItem$.pipe(take(1)).subscribe((selectedItem) => {
       if (!selectedItem) return;
 
       const selectedItemExists = find(this.list, selectedItem.itemId);
 
-      if (!selectedItemExists) this._builderBlockSelectionService.clearSelection();
+      if (!selectedItemExists) this._itemSelectionService.clearSelection();
     });
   }
 
@@ -99,7 +99,7 @@ export class BuilderService {
     return parentStructure.children.length >= 5;
   }
 
-  private assignIds<T extends BlockTreeItem>(item: T): void {
+  private assignIds<T extends DndTreeItem>(item: T): void {
     const newId = this.blockId++;
 
     item.id = newId.toString();

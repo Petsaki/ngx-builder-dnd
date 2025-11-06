@@ -1,0 +1,47 @@
+<!-- Move Button -->
+<ng-container *ngTemplateOutlet="actionButton; context: { $implicit: moveButton, buttonClass: 'ngx-item-actions--move' }"></ng-container>
+
+<ng-template #moveButton>
+  <div #dragButton *ngIf="showDragHandle" class="ngx-item-actions--button">
+    <button *ngIf="!dragButtonTemplate" ngx-item-action-button aria-label="Drag the item" [iconName]="'drag_indicator'" [title]="'Drag'"></button>
+
+    <ng-container *ngIf="dragButtonTemplate" [ngTemplateOutlet]="dragButtonTemplate"></ng-container>
+  </div>
+</ng-template>
+
+<!-- Settings Button -->
+<ng-container *ngTemplateOutlet="actionButton; context: { $implicit: settingsButton, buttonClass: 'ngx-item-actions--settings' }"></ng-container>
+
+<ng-template #settingsButton>
+  <div class="ngx-item-actions--settings--wrapper" (click)="toggleSettingsMenu()" [title]="'Action Settings'" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
+    <div #buttonSettings *ngIf="!showSettingsMenu || !actionButtons?.length" class="ngx-item-actions--button">
+      <button *ngIf="!settingsButtonTemplate" ngx-item-action-button aria-label="Item menu settings" [iconName]="'more_horiz'"></button>
+
+      <ng-container *ngIf="settingsButtonTemplate" [ngTemplateOutlet]="settingsButtonTemplate"></ng-container>
+    </div>
+
+    <div *ngIf="showSettingsMenu" class="ngx-item-actions--settings--menu">
+      <div *ngFor="let btn of actionButtons; let i = index" (mousedown)="cancelDragging($event)" (click)="onAction($event, btn.id, i)" class="ngx-item-actions--button">
+        <button *ngIf="!actionButtonTemplate" ngx-item-action-button [attr.aria-label]="btn.ariaLabel" [iconName]="btn.icon" [title]="btn.tooltip"></button>
+
+        <ng-container *ngIf="actionButtonTemplate" [ngTemplateOutlet]="actionButtonTemplate" [ngTemplateOutletContext]="{ $implicit: btn }"></ng-container>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Action Button -->
+<ng-template #actionButton let-content let-buttonClass="buttonClass">
+  <div
+    *ngIf="showSettingsButton"
+    class="ngx-item-actions--wrapper"
+    [class.ngx-item-actions__inline]="inlineActionsInput"
+    [ngClass]="buttonClass"
+    [class.ngx-item-actions__hidden]="!show"
+    [@fadeInOut]="show ? 'show' : 'hide'">
+    <div class="ngx-item-actions--sticky">
+      <div class="ngx-item-actions--shadow"></div>
+      <ng-container *ngTemplateOutlet="content"></ng-container>
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,8 @@
+<div class="ngx-drag-source-list">
+  <ngx-drag-source
+    *ngFor="let item of dragSourceList; trackBy: dragSourceTrackBy"
+    [dragSource]="item"
+    [useBrowserPreview]="useBrowserPreview"
+    [customTemplate]="customTemplate"
+    [customPreviewComponent]="customPreviewComponent"></ngx-drag-source>
+</div>
