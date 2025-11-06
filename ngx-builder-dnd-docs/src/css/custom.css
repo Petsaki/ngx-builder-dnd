@@ -66,10 +66,6 @@ hr {
   margin: 3rem 0 1.5rem 0;
 }
 
-code {
-  margin: 0 .125rem
-}
-
 .footer {
   border-top: 1px solid var(--ifm-toc-border-color);
 }

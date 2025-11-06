@@ -1,0 +1,84 @@
+---
+sidebar_position: 3
+title: "Item Action"
+---
+
+import Usage from '@site/src/components/Usage';
+
+# Item Action Template
+
+## Overview
+
+The `ngxItemActionTemplate` directive is a **type-safe helper for Angular templates**.
+It does **not add any runtime logic** — instead, it allows Angular''s type system to correctly infer the `$implicit` variable type inside an `ng-template` that represents an **item action**.
+
+This improves **developer experience** by enabling autocompletion and type checking when working with item actions.
+
+<Usage selector="ngxItemActionTemplate" />
+
+---
+
+## API Reference
+
+### Type Parameters
+
+| Name | Description |
+|------|--------------|
+| `TActionId extends string = DefaultItemActionType` | Defines the type of the action identifier. Defaults to `DefaultItemActionType`. |
+
+---
+
+### Inputs
+
+| Name | Type | Default | Description |
+|------|------|----------|--------------|
+| `ngxItemActionTemplate` | `ItemAction<TActionId>[]` | – | The list of item actions made available to the template. |
+
+---
+
+### Template Context
+
+Within the `ng-template`, Angular will infer the following context type:
+
+```ts
+interface ItemActionTemplateContext<TActionId extends string> {
+  $implicit: ItemAction<TActionId>;
+}
+```
+
+### Example
+
+```html
+
+<div
+  [ngxDragDropZone]="item"
+  [allowedItems]="allowedItems"
+  ngxHoverIndicator
+  ngxDropIndicator
+  ngxActionMenu
+  // highlight-next-line
+  [actionButtons]="actions"
+  // highlight-next-line
+  // highlight-next-line
+  [settingsButtonTemplate]="actionButton"
+  (actionTriggered)="onAction($event)">
+  <div>item</div>
+</div>
+
+// highlight-next-line
+<ng-template
+  // highlight-next-line
+  #actionButton
+  // highlight-next-line
+  ngxBuilderBlockActionTemplate
+  // highlight-next-line
+  [ngxBuilderBlockActionTemplate]="actions"
+  // highlight-next-line
+  let-action
+  // highlight-next-line
+>
+  // highlight-next-line
+  <button>{{ action.label }}</button>
+// highlight-next-line
+</ng-template>
+```
