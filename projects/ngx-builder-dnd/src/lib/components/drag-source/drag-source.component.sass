@@ -1,0 +1,28 @@
+@use "theme" as dnd
+
+.ngx-drag-source
+  display: flex
+  justify-content: center
+  align-items: center
+  text-align: center
+  width: 52px
+  height: 52px
+  font-size: 0.875rem
+  background: dnd.$white
+  background-color: dnd.$grey-ultra-light
+  border: 1px solid dnd.$grey
+  border-radius: dnd.$item-border-width-active
+  padding: 0.5rem
+  user-select: none
+  cursor: grab
+  transition: border-color 0.2s ease
+
+  &:hover
+    border-color: dnd.$blue-light
+
+  &--content
+    flex-grow: 1
+    flex-shrink: 1
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap

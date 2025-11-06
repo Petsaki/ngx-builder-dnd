@@ -4,20 +4,22 @@
 
 export * from './lib/dnd.module';
 
-export * from './lib/components/builder-block-actions/builder-block-actions.component';
-export * from './lib/components/builder-drop-zone/builder-drop-zone.component';
-export * from './lib/components/drag-item-preview/drag-item-preview.component';
-export * from './lib/components/draggable-item/draggable-item.component';
-export * from './lib/components/draggable-items/draggable-items.component';
+export * from './lib/components/item-actions/item-actions.component';
+export * from './lib/components/drag-list/drag-list.component';
+export * from './lib/components/drag-preview/drag-preview.component';
+export * from './lib/components/drag-source/drag-source.component';
+export * from './lib/components/drag-source-list/drag-source-list.component';
 export * from './lib/components/drop-indicator/drop-indicator.component';
-export * from './lib/components/builder-block-action-button/builder-block-action-button.component';
+export * from './lib/components/item-action-button/item-action-button.component';
 
-export * from './lib/directives/builder-block-actions.directive';
-export * from './lib/directives/builder-block-drop-indicator.directive';
-export * from './lib/directives/builder-block-hover.directive';
-export * from './lib/directives/builder-block-template.directive';
-export * from './lib/directives/builder-drop-zone.directive';
-export * from './lib/directives/draggable-drop-block.directive';
-export * from './lib/directives/draggable-template.directive';
-export * from './lib/directives/drop-target-block.directive';
-export * from './lib/directives/base-block-actions.directive';
+export * from './lib/directives/action-menu.directive';
+export * from './lib/directives/drop-indicator.directive';
+export * from './lib/directives/hover-indicator.directive';
+export * from './lib/directives/drop-list.directive';
+export * from './lib/directives/drag-drop-zone.directive';
+export * from './lib/directives/drop-zone.directive';
+export * from './lib/directives/abstract-item-actions.directive';
+
+export * from './lib/template-guards/drop-list-template.directive';
+export * from './lib/template-guards/drag-source-template.directive';
+export * from './lib/template-guards/item-action-template.directive';

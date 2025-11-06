@@ -1,4 +1,5 @@
 import { Directive, ElementRef, OnDestroy } from '@angular/core';
+import { isTouchDevice } from '../utils/device.utils';
 
 @Directive({
   selector: '[ngxClickOutside]',
@@ -6,10 +7,8 @@ import { Directive, ElementRef, OnDestroy } from '@angular/core';
 export class ClickOutsideDirective implements OnDestroy {
   private listener = (event: MouseEvent): void => this.onClick(event);
 
-  protected isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-
   constructor(protected el: ElementRef) {
-    if (this.isTouchDevice) {
+    if (isTouchDevice) {
       this.listener = (event: MouseEvent) => this.onClick(event);
       document.addEventListener('click', this.listener, true);
     }
@@ -19,13 +18,13 @@ export class ClickOutsideDirective implements OnDestroy {
     if (!this.el.nativeElement.contains(event.target)) {
       this.emitClickOutside();
     } else {
-      this.emitClickInside();
+      this.emitClickInside(event.target as HTMLElement);
     }
   }
 
   protected emitClickOutside(): void {}
 
-  protected emitClickInside(): void {}
+  protected emitClickInside(element: HTMLElement): void {}
 
   protected onDestroy(): void {}
 

@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, ViewChild, ViewContainerRef } from '@angular/core';
 import { EmailDropItem } from '../../app.component';
 import { BuilderService } from '../../services/builder.service';
-import { DefaultActionType } from '../../../../projects/ngx-builder-dnd/src/lib/models/block_action_model';
+import { DefaultItemActionType } from '../../../../projects/ngx-builder-dnd/src/lib/models/item-action.model';
+import { SubStructureBlockItem } from '../../models/block.model';
+import { DndTreeItem } from '../../../../projects/ngx-builder-dnd/src/lib/models/dnd-item.model';
 
 @Component({
   selector: 'app-sub-structure',
@@ -9,10 +11,10 @@ import { DefaultActionType } from '../../../../projects/ngx-builder-dnd/src/lib/
   styleUrls: ['./sub-structure.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SubStructureComponent implements OnInit {
-  @Input() subStructure!: any;
-  allowedBlocksForSubStructure: EmailDropItem[] = [EmailDropItem.Content];
-  allowedBlocks: EmailDropItem[] = [EmailDropItem.Content];
+export class SubStructureComponent {
+  @Input() subStructure!: SubStructureBlockItem;
+  allowedItemsForSubStructure: EmailDropItem[] = [EmailDropItem.Content];
+  allowedItems: EmailDropItem[] = [EmailDropItem.Content];
 
   @ViewChild('dropIndicatorContainer', { read: ViewContainerRef }) dropIndicatorContainerRef: ViewContainerRef;
 
@@ -21,13 +23,11 @@ export class SubStructureComponent implements OnInit {
     private _builderService: BuilderService,
   ) {}
 
-  ngOnInit() {}
-
-  blockTrackBy(index: number, item: any): string {
+  blockTrackBy(index: number, item: DndTreeItem): string {
     return item.id;
   }
 
-  onAction(actionType: DefaultActionType): void {
+  onAction(actionType: DefaultItemActionType): void {
     switch (actionType) {
       case 'edit':
         break;

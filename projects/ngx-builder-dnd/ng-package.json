@@ -2,9 +2,12 @@
   "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
   "dest": "../../dist/ngx-builder-dnd",
   "lib": {
-    "entryFile": "src/public-api.ts"
+    "entryFile": "src/public-api.ts",
+    "styleIncludePaths": [
+      "./src/lib/styles"
+    ]
   },
   "assets": [
-    "assets"
+    "src/assets/icons/sprite"
   ]
 }

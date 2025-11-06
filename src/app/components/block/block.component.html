@@ -1,11 +1,4 @@
-<div
-  class="w-full min-h-11"
-  [ngxDraggableDropBlock]="block"
-  [allowedBlocks]="allowedBlocks"
-  ngxBuilderBlockHover
-  ngxBuilderBlockDropIndicator
-  ngxBuilderBlockActions
-  (actionTriggered)="onAction($event)">
+<div class="w-full min-h-11" [ngxDragDropZone]="block" [allowedItems]="allowedItems" ngxHoverIndicator ngxDropIndicator ngxActionMenu (actionTriggered)="onAction($event)">
   <div class="pb-3">
     <span class="font-bold">{{ block.name }}</span>
     {{ ' with ID: ' + block.id }}

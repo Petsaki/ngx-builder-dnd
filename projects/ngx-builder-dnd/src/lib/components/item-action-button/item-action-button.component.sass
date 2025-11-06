@@ -1,0 +1,34 @@
+@use "theme" as dnd
+
+$base-bg-color: rgba(51, 51, 51, 0.9019607843)
+
+$image-size: 24px
+
+:host
+  width: dnd.$action-button-size
+  height: dnd.$action-button-size
+  background-color: $base-bg-color
+  pointer-events: all
+  color: dnd.$white
+  border-radius: dnd.$action-button-rounded
+  display: inline-flex
+  position: relative
+  align-items: center
+  justify-content: center
+  box-sizing: border-box
+  padding: 0
+  border: none
+  text-decoration: none
+  user-select: none
+  overflow: visible
+  cursor: pointer
+  @include dnd.action-button-states
+
+  svg
+    fill: currentColor
+    user-select: none
+    background-repeat: no-repeat
+    pointer-events: none
+    display: inline-block
+    height: $image-size
+    width: $image-size

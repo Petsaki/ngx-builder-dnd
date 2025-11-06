@@ -1,0 +1,11 @@
+@use '../variables/_item' as *
+
+.ngx-drag-list--item
+  &.ngx-drag-list--item
+    &__is-hovered
+      &::before
+        box-shadow: 0 0 0 $item-border-width-active $item-border-color-hover
+    &__is-active
+      &::before
+        z-index: 10
+        box-shadow: 0 0 0 $item-border-width-active $item-border-color-active
