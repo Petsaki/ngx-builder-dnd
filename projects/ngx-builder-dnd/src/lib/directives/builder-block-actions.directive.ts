@@ -70,8 +70,8 @@ export class BuilderBlockActionsDirective<TActionId extends string = DefaultActi
     protected override renderer: Renderer2,
     protected override builderBlockSelectionService: BuilderBlockSelectionService,
     @Optional() @Self() protected override hostHover: BuilderBlockHoverDirective,
-    @Optional() @Self() protected override builderBlock: DraggableDropBlockDirective<BlockTreeItem<any, any>>,
-    @Optional() @Self() protected override dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem<any, any>>,
+    @Optional() @Self() protected override builderBlock: DraggableDropBlockDirective<BlockTreeItem>,
+    @Optional() @Self() protected override dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem>,
   ) {
     super(el, renderer, builderBlockSelectionService, hostHover, builderBlock, dropTargetBlockDirective);
   }

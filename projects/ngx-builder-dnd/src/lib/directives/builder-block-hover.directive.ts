@@ -18,7 +18,7 @@ export class BuilderBlockHoverDirective implements OnInit, OnDestroy {
   private readonly _destroy$ = new Subject<void>();
 
   private isSelected = false;
-  private dropDirective: DraggableDropBlockDirective<BlockTreeItem<any, any>> | DropTargetBlockDirective<BlockTreeItem<any, any>>;
+  private dropDirective: DraggableDropBlockDirective<BlockTreeItem> | DropTargetBlockDirective<BlockTreeItem>;
 
   get isHovered$(): Observable<boolean> {
     return this._isHovered$;
@@ -29,8 +29,8 @@ export class BuilderBlockHoverDirective implements OnInit, OnDestroy {
     private renderer: Renderer2,
     private builderBlockSelectionService: BuilderBlockSelectionService,
     private hoverService: BuilderBlockHoverService,
-    @Optional() @Self() private builderBlock?: DraggableDropBlockDirective<BlockTreeItem<any, any>>,
-    @Optional() @Self() private dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem<any, any>>,
+    @Optional() @Self() private builderBlock?: DraggableDropBlockDirective<BlockTreeItem>,
+    @Optional() @Self() private dropTargetBlockDirective?: DropTargetBlockDirective<BlockTreeItem>,
   ) {
     this.element = el.nativeElement;
   }

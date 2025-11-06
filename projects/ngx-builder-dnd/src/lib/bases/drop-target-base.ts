@@ -4,7 +4,7 @@ import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { BaseDropBlock } from './base-drop-block';
 import { DropOperations } from '../models/drop-operations.model';
 
-export abstract class DropTargetBase<T extends BlockTreeItem<any, any>> extends BaseDropBlock<T> {
+export abstract class DropTargetBase<T extends BlockTreeItem> extends BaseDropBlock<T> {
   abstract override allowedBlocks: Array<string | number> | undefined;
 
   protected override getDropEdges(): Edge[] {

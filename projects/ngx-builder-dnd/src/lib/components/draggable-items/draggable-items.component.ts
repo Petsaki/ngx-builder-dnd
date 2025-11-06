@@ -49,7 +49,7 @@ export class DraggableItemsComponent<TType> {
   @ContentChild('dragItem', { static: false }) customDraggableTemplate?: TemplateRef<TDraggableData<TType>>;
   @ContentChild(DraggableTemplateDirective, { read: TemplateRef }) DraggableItemRefTemplate?: TemplateRef<{ $implicit: TDraggableData<TType> }>;
 
-  draggableItemTrackBy(index: number, item: TDraggableData<TType>): number {
+  draggableItemTrackBy(index: number, _item: TDraggableData<TType>): number {
     return index;
   }
 

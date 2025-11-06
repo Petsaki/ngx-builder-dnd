@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, ViewChild, ViewContainerRef } from '@angular/core';
 import { EmailDropItem } from '../../app.component';
 import { BuilderService } from '../../services/builder.service';
 import { DefaultActionType } from '../../../../projects/ngx-builder-dnd/src/lib/models/block_action_model';
+import { StructureBlockItem } from '../../models/block.model';
+import { BlockTreeItem } from '../../../../projects/ngx-builder-dnd/src/lib/models/builder-blocks.model';
 
 @Component({
   selector: 'app-structure',
@@ -9,8 +11,8 @@ import { DefaultActionType } from '../../../../projects/ngx-builder-dnd/src/lib/
   styleUrls: ['./structure.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class StructureComponent implements OnInit {
-  @Input() structure!: any;
+export class StructureComponent {
+  @Input() structure!: StructureBlockItem;
 
   @ViewChild('dropIndicatorContainer', { read: ViewContainerRef, static: true }) dropIndicatorContainerRef: ViewContainerRef;
 
@@ -18,9 +20,7 @@ export class StructureComponent implements OnInit {
 
   constructor(private _builderService: BuilderService) {}
 
-  ngOnInit() {}
-
-  blockTrackBy(index: number, item: any): string {
+  blockTrackBy(index: number, item: BlockTreeItem): string {
     return item.id;
   }
 

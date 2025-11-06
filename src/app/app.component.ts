@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TDraggableData } from '../../projects/ngx-builder-dnd/src/lib/models/draggable-item.model';
 import { BuilderBlockSelectionService } from '../../projects/ngx-builder-dnd/src/lib/services/builder-block-selection.service';
 import { BuilderService } from './services/builder.service';
-import { BlockTreeItem } from '../../projects/ngx-builder-dnd/src/lib/models/builder-blocks.model';
+import { BlockTreeItem, TBlockData } from '../../projects/ngx-builder-dnd/src/lib/models/builder-blocks.model';
 
 @Component({
   selector: 'app-root',
@@ -14,7 +14,7 @@ export class AppComponent {
   structures = draggableItemsStructures;
   blocks = draggableItemsBlocks;
   allowedBlocks: EmailDropItem[] = [EmailDropItem.Structure];
-  demoList: BlockTreeItem<any>[] = [
+  demoList: BlockTreeItem<SimpleBlock>[] = [
     { id: '1', type: 'block' },
     { id: '2', type: 'block' },
     { id: '3', type: 'block' },
@@ -45,13 +45,13 @@ export const draggableItemsStructures: DemoTDraggableData<EmailDropItem.Structur
     id: 'Col-1',
     type: EmailDropItem.Structure,
     tooltip: '100%',
-    icon: 'border_clear',
+    icon: './assets/icons/ngx_builder_dnd_logo.svg',
   },
   {
     id: 'Col-2',
     type: EmailDropItem.Structure,
     tooltip: '50% | 50%',
-    icon: 'border_clear',
+    icon: './assets/icons/ngx_builder_dnd_logo.svg',
   },
 ];
 
@@ -60,7 +60,7 @@ export const draggableItemsBlocks: DemoTDraggableData<EmailDropItem.Content, Con
     id: 'button',
     type: EmailDropItem.Content,
     tooltip: 'button',
-    icon: 'border_clear',
+    icon: './assets/icons/ngx_builder_dnd_logo.svg',
   },
 ];
 
@@ -68,3 +68,5 @@ export type DemoTDraggableData<T, F> = {
   id: F;
   tooltip?: string;
 } & TDraggableData<T>;
+
+type SimpleBlock = TBlockData<'block'>;

@@ -2,7 +2,7 @@ import { TreeItem } from '../models/tree-state.model';
 
 export const parentDropZone = '__root__';
 
-export const remove = (data: TreeItem[], id: string): TreeItem[] => {
+export const remove = <T extends TreeItem>(data: T[], id: string): T[] => {
   return data
     .filter((item) => item.id !== id)
     .map((item) => {
@@ -17,7 +17,7 @@ export const remove = (data: TreeItem[], id: string): TreeItem[] => {
     });
 };
 
-export const insertBefore = (data: TreeItem[], targetId: string, newItem: TreeItem): TreeItem[] => {
+export const insertBefore = <T extends TreeItem>(data: T[], targetId: string, newItem: T): T[] => {
   return data.flatMap((item) => {
     if (item.id === targetId) {
       return [newItem, item];
@@ -34,7 +34,7 @@ export const insertBefore = (data: TreeItem[], targetId: string, newItem: TreeIt
   });
 };
 
-export const insertAfter = (data: TreeItem[], targetId: string, newItem: TreeItem): TreeItem[] => {
+export const insertAfter = <T extends TreeItem>(data: T[], targetId: string, newItem: T): T[] => {
   // If item dropped inside parent
   if (targetId === parentDropZone) return [...data, newItem];
 
@@ -54,7 +54,7 @@ export const insertAfter = (data: TreeItem[], targetId: string, newItem: TreeIte
   });
 };
 
-export const insertChild = (data: TreeItem[], targetId: string, newItem: TreeItem): TreeItem[] => {
+export const insertChild = <T extends TreeItem>(data: T[], targetId: string, newItem: T): T[] => {
   return data.flatMap((item) => {
     if (item.id === targetId) {
       return {
@@ -75,7 +75,7 @@ export const insertChild = (data: TreeItem[], targetId: string, newItem: TreeIte
   });
 };
 
-export const find = (data: TreeItem[], itemId: string): TreeItem | undefined => {
+export const find = <T extends TreeItem<any>>(data: T[], itemId: string): T | undefined => {
   for (const item of data) {
     if (item.id === itemId) {
       return item;
@@ -91,7 +91,7 @@ export const find = (data: TreeItem[], itemId: string): TreeItem | undefined => 
   return undefined;
 };
 
-export const getPathToItem = ({ current, targetId, parentIds = [] }: { current: TreeItem[]; targetId: string; parentIds?: string[] }): string[] | undefined => {
+export const getPathToItem = <T extends TreeItem>({ current, targetId, parentIds = [] }: { current: T[]; targetId: string; parentIds?: string[] }): string[] | undefined => {
   for (const item of current) {
     if (item.id === targetId) {
       return parentIds;
@@ -111,6 +111,6 @@ export const getPathToItem = ({ current, targetId, parentIds = [] }: { current: 
   return undefined;
 };
 
-export const hasChildren = (item: TreeItem): boolean => {
+export const hasChildren = <T extends TreeItem>(item: T): boolean => {
   return Array.isArray(item.children) && item.children.length > 0;
 };

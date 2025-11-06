@@ -42,7 +42,7 @@ export class BuilderBlocksSandbox {
     });
   }
 
-  private applyTreeAction(treeItems: TreeItem[], treeAction: TreeAction): TreeItem[] {
+  protected applyTreeAction(treeItems: TreeItem[], treeAction: TreeAction): TreeItem[] {
     if (treeAction.type === 'add') {
       const newItem = treeAction.item;
       const { instruction } = treeAction;

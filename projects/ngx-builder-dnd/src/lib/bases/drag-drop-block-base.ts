@@ -9,7 +9,7 @@ import { BaseDropBlock } from './base-drop-block';
 import { DropOperations } from '../models/drop-operations.model';
 import { PreviewComponent } from '../models/preview_component.model';
 
-export abstract class DragDropBlockBase<T extends BlockTreeItem<any, any>> extends BaseDropBlock<T> {
+export abstract class DragDropBlockBase<T extends BlockTreeItem> extends BaseDropBlock<T> {
   abstract containerRef: ViewContainerRef;
   abstract customDragHandleElement: HTMLElement;
   abstract override allowedBlocks: Array<string | number> | undefined;
