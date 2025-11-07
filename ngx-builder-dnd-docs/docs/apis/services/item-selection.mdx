@@ -1,18 +1,17 @@
 ---
 sidebar_position: 3
-title: "Builder Block Selection"
 ---
 
 import Usage from '@site/src/components/Usage';
 
-# BuilderBlockSelection
+# Item Selection
 
 ## Overview
 
-The `BuilderBlockSelectionService` keeps track of the currently selected builder block in the tree.
-It is used when blocks are selected, either via click, double-click, or programmatically by the library.
+The `ItemSelectionService` keeps track of the **currently selected item** in the tree.
+It is used when items are selected, either via click, double-click, or programmatically by the library.
 
-<Usage selector="BuilderBlockSelectionService"/>
+<Usage selector="ItemSelectionService"/>
 
 ---
 
@@ -29,10 +28,10 @@ It is used when blocks are selected, either via click, double-click, or programm
 
 | Name                 | Parameters                               | Returns                       | Description                                                   |
 | ---------------------- | ---------------------------------------- | ----------------------------- | ------------------------------------------------------------- |
-| `selectedItem$`        | -                                        | `Observable<SelectedItem \| null>` | Observable emitting the currently selected block item.       |
-| `selectItem`           | `itemId: string, element?: HTMLElement`  | `void`                        | Marks a block as selected.                                    |
+| `selectedItem$`        | -                                        | `Observable<SelectedItem \| null>` | Observable emitting the currently selected item.       |
+| `selectItem`           | `itemId: string, element?: HTMLElement`  | `void`                        | Marks an item as selected.                                    |
 | `clearSelection`       | -                                        | `void`                        | Clears the current selection.                                 |
-| `getCurrentSelection`  | -                                        | `SelectedItem \| null`        | Returns the currently selected block item synchronously.     |
+| `getCurrentSelection`  | -                                        | `SelectedItem \| null`        | Returns the currently selected item synchronously.     |
 
 
 ### Types

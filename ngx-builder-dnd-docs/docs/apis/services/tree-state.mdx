@@ -1,22 +1,21 @@
 ---
 sidebar_position: 1
-title: "Builder Block"
 ---
 
 import Usage from '@site/src/components/Usage';
 
-# BuilderBlock
+# Tree State
 
 :::tip For advanced usage
 This service is mainly for **advanced customization**.
-Developers **can extend it** to override the `applyTreeAction` method and define custom behavior when a `TreeAction` is applied.
+Developers **can extend it** to override the `applyTreeAction` method and define custom behavior when a [`TreeAction`](../models/tree-state.mdx) is applied.
 :::
 
 ## Overview
 
-The `BuilderBlocksSandbox` is the **core service that manages the tree state** of blocks and tracks the last action performed. It is used internally by the library to handle drag-and-drop updates, tree modifications, and instruction applications.
+The `TreeStateService` is the **core service that manages the tree state** of items and tracks the last action performed. It is used internally by the library to handle **drag-and-drop updates**, **tree modifications**, and **instruction applications**.
 
-<Usage selector="BuilderBlocksSandbox"/>
+<Usage selector="TreeStateService"/>
 
 ---
 
@@ -53,7 +52,7 @@ The service relies on the following types:
 
 ```ts
 import type { Instruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
-import { TreeItem, TreeState, TreeAction } from '../models/tree-state.model';
+import { TreeItem, TreeState, TreeAction } from '@ngx-builder-dnd/models';
 ```
 
 ---
@@ -61,17 +60,25 @@ import { TreeItem, TreeState, TreeAction } from '../models/tree-state.model';
 ## Example
 
 ```ts
+import { Injectable } from '@angular/core';
+import { TreeStateService } from '@ngx-builder-dnd/services';
+import { TreeItem, TreeAction } from '@ngx-builder-dnd/models';
+
 @Injectable()
-class MyCustomSandbox extends BuilderBlocksSandbox {
+class MyCustomTreeState extends TreeStateService {
   protected override applyTreeAction(treeItems: TreeItem[], treeAction: TreeAction): TreeItem[] {
-    // Custom logic for specific tree actions
-    return super.applyTreeAction(treeItems, treeAction);
+    // Add custom handling logic
   }
 }
 
 // Usage
-const sandbox = new MyCustomSandbox();
-sandbox.setList([{ id: '1', children: [] }]);
-sandbox.dispatch({ type: 'add', itemId: '2', targetId: '1', item: { id: '2', children: [] }, instruction: { operation: 'reorder-after', blocked: false } });
-sandbox.tree$.subscribe(state => console.log(state));
+const treeState = new MyCustomTreeState();
+treeState.setList([{ id: '1', children: [] }]);
+treeState.dispatch({
+  type: 'add',
+  itemId: '2',
+  targetId: '1',
+  item: { id: '3', children: [] },
+  instruction: { operation: 'reorder-after', blocked: false },
+});
 ```
