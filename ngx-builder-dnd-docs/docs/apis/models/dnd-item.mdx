@@ -1,0 +1,103 @@
+---
+sidebar_position: 3
+---
+
+# DnD Item
+
+## Overview
+
+The **DnD Item Data model** defines the types used to represent **items inside the builder tree**.
+It is conceptually similar to [`Drag Source`](./drag-source.mdx), but instead of external draggable items, it represents **structured items that can exist inside a tree** and may have children.
+
+---
+
+## `DndItemData<TType>`
+```ts
+export type DndItemData<TType> = {
+  type: TType;
+  previewIcon?: string;
+};
+```
+
+Represents the **base definition of a drag-and-drop item**:
+
+- **`type`**: Identifier used to classify the item type.
+
+- **`previewIcon?`**: Optional icon name or path used to visually represent the item in previews or palettes.
+You can extend this base type to include custom fields for your own item metadata.
+
+:::tip Extending `DndItemData<TType>`
+You can add your own fields for richer item metadata:
+
+```ts
+// Extend base DnD item data with extra fields
+export type ExtendedDndItem = DndItemData<'chart'> & {
+  title: string;
+  color?: string;
+};
+```
+:::
+
+---
+
+## `DndItem<T>`
+```ts
+export type DndItem<T extends DndTreeItem> = T & { [dndItemKey]: true };
+```
+
+Marks an item as a **valid drag-and-drop item**.
+The `dndItemKey` (`__dndItem__`) is added internally via `getDndItem` and checked by `isDndItem`.
+
+---
+
+## `DndTreeItem<F, Child>`
+```ts
+export type DndTreeItem<
+  F extends DndItemData<any> = DndItemData<any>,
+  Child extends DndItemData<any> = DndItemData<any>> = F & TreeItem<DndTreeItem<Child>>;
+```
+
+A typed **tree node** that combines item data with a [`TreeItem`](./tree-state#treeitemt).
+This allows DnD items to form hierarchical structures inside the builder tree.
+
+---
+
+## Helper Functions
+
+### `getDndItem`
+```ts
+export function getDndItem<T extends DndTreeItem>(item: T): DndItem<T> & Record<string, unknown>;
+```
+Marks a given item as a DnD item by attaching a hidden marker property (`__dndItem__`).
+
+#### Example
+
+```ts
+const rawItem = { type: 'widget', previewIcon: 'star' };
+const dndItem = getDndItem(rawItem);
+
+// dndItem is now typed as DndItem<{ type: 'widget'; previewIcon: string }>
+```
+
+
+### `isDndItem`
+
+```ts
+export function isDndItem(data: unknown): data is DndTreeItem;
+```
+
+Runtime type guard to check if an object is a **valid DnD item**.
+
+#### Example
+
+```ts
+if (isDndItem(someItem)) {
+  console.log(someItem.type); // safely typed
+}
+```
+
+---
+
+## Related
+{/* - Used in [`BuilderBlockActionsDirective`](../directives/builder-actions.mdx) via `BlockData`
+- Used in [`BuilderBlockTemplateDirective`](../directives/templates/index.md#ngxdraggabletemplate) via `BlockTreeItem` */}

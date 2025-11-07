@@ -7,22 +7,16 @@ sidebar_position: 6
 ## Overview
 
 This model defines the contract for **custom drag preview components**.
-It ensures type-safety when passing draggable data (such as [`TDraggableData`](./draggable-item.mdx#tdraggabledatattype) or [`BlockTreeItem`](./builder-blocks.mdx#tblockdatattype)) to a preview UI component.
+It ensures type-safety when passing draggable data (such as [`DragSourceData`](./drag-source.mdx) or [`DndTreeItem`](./dnd-item.mdx)) to a preview UI component.
 
 ---
 
 ## `PreviewComponent`
 ```ts
-import { BlockTreeItem } from './builder-blocks.model';
-import { TDraggableData } from './draggable-item.model';
+import { BlockTreeItem } from '@ngx-builder-dnd/builder-blocks.model';
+import { TDraggableData } from '@ngx-builder-dnd/draggable-item.model';
 
-/**
- * Contract for components used as custom drag previews.
- *
- * The generic `T` is the data type that represents
- * the draggable item (e.g., TDraggableData or BlockTreeItem).
- */
-export interface PreviewComponent<T extends TDraggableData<any> | BlockTreeItem<any>> {
+export interface PreviewComponent<T extends DragSourceData<any> | DndTreeItem> {
   /**
    * The draggable data for this preview.
    * This must be provided by the library.
@@ -35,20 +29,20 @@ export interface PreviewComponent<T extends TDraggableData<any> | BlockTreeItem<
 
 ```ts
 import { Component, Input } from '@angular/core';
-import { PreviewComponent } from './preview-component.model';
-import { BlockTreeItem } from './builder-blocks.model';
+import { PreviewComponent } from '@ngx-builder-dnd/preview-component.model';
+import { DndTreeItem } from '@ngx-builder-dnd/dnd-item.model';
 
 @Component({
-  selector: 'app-block-preview',
+  selector: 'app-item-preview',
   template: `<div class="preview">{{ data.type }}</div>`,
 })
-export class BlockPreviewComponent implements PreviewComponent<BlockTreeItem<any>> {
-  @Input() data!: BlockTreeItem<any>;
+export class ItemPreviewComponent implements PreviewComponent<DndTreeItem> {
+  @Input() data!: DndTreeItem;
 }
 ```
 
-Here, `BlockPreviewComponent` implements `PreviewComponent` and strongly types its `data` input.
-This guarantees that only valid draggable data objects (like `BlockTreeItem`) are passed to the preview UI.
+Here, `ItemPreviewComponent` implements `PreviewComponent` and strongly types its `data` input.
+This guarantees that only valid draggable data objects (like `DndTreeItem`) are passed to the preview UI.
 
 ---
 

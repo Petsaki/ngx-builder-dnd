@@ -13,16 +13,17 @@ Core types for representing the **tree structure** and **drag-and-drop state**.
 ## `TreeItem<T>`
 
 ```ts
-export interface TreeItem<T = any> {
+export interface TreeItem<T extends TreeItem<any> = TreeItem<any>> {
   id: string;
-  children?: TreeItem<T>[];
+  children?: T[];
 }
 ```
 Represents a **single node in the tree**.
 
 - **`id`**: Unique identifier for the node.
 
-- **`children`**: Optional list of nested tree items.
+- **`children`**: Optional list of nested tree items of the same generic type `T`.
+The generic parameter `T` allows the interface to reference itself recursively, enabling strongly typed nested trees.
 
 `TreeItem` is the **base type of the tree**.
 
