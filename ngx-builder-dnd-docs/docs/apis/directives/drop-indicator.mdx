@@ -1,28 +1,27 @@
 ---
 sidebar_position: 4
-title: "Builder Block Drop Indicator"
 ---
 
 import Usage from '@site/src/components/Usage';
 import RequiredDirectives from '@site/src/components/RequiredDirectives';
 
-# ngxBuilderBlockDropIndicator
+# Drop Indicator
 
 ## Overview
 
-The `BuilderBlockDropIndicatorDirective` renders a **drop indicator** on elements associated with a draggable or droppable target.
-The directive observes the drag state and displays a visual guide indicating where a block can be dropped.
+The `DropIndicatorDirective` renders a **drop indicator** on elements associated with a draggable or droppable target.
+The directive observes the drag state and displays a visual guide indicating where a item can be dropped.
 
 <RequiredDirectives
-  name="BuilderBlockDropIndicatorDirective"
+  name="DropIndicatorDirective"
   directives={[
-    { label: 'BuilderDropZoneDirective', href: './builder-drop-zone' },
-    { label: 'DropTargetBlockDirective', href: './drop-target-block' },
-    { label: 'DraggableDropBlockDirective', href: './draggable-drop-block' },
+    { label: 'DropListDirective', href: './drop-list' },
+    { label: 'DropZoneDirective', href: './drop-zone' },
+    { label: 'DragDropZoneDirective', href: './drag-drop-zone' },
   ]}
 />
 
-<Usage selector="ngxBuilderBlockDropIndicator"/>
+<Usage selector="ngxDropIndicator"/>
 
 ---
 
@@ -41,11 +40,11 @@ The directive observes the drag state and displays a visual guide indicating whe
 ## Example
 
 ```html
-<!-- Using BuilderBlockDropIndicator with a DraggableDropBlockDirective -->
+<!-- Using DropIndicatorDirective with a DragDropZoneDirective -->
 <div
-  [ngxDraggableDropBlock]="myBlock"
-  ngxBuilderBlockDropIndicator
+  [ngxDragDropZone]="item"
+  ngxDropIndicator
 >
-  Draggable block with drop indicator
+  Draggable item with drop indicator
 </div>
 ```

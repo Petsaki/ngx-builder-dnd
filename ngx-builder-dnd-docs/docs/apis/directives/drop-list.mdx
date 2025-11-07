@@ -1,0 +1,59 @@
+---
+sidebar_position: 1
+---
+
+import Usage from '@site/src/components/Usage';
+
+# Drop List
+
+## Overview
+
+The `DropListDirective` directive turns any container element into a valid **drop zone** where draggable items can be placed.
+It powers the drag-and-drop experience by managing positioning, insertion, and event handling.
+
+You can also wrap `ngxDropList` in your own Angular component to create custom drop zone implementations tailored to your app's needs.
+
+<Usage selector="ngxDropList"/>
+
+
+---
+
+## API Reference
+
+### Type Parameters
+
+| Name                               | Description                                         |
+|------------------------------------|-----------------------------------------------------|
+| `T extends TreeItem<any>`          | Defines the type of items managed by the drop list. |
+
+
+### Inputs
+
+| Name                                              | Default                                | Description                                                                                       |
+|---------------------------------------------------|----------------------------------------|---------------------------------------------------------------------------------------------------|
+| `list: T[]`                                      | `[]`                                   | The data model representing the draggable items inside the drop list.                             |
+| `createItem: (source: ElementDragPayload) => T`  | -                                      | A factory function used to create a new item when one is dropped.                                  |
+| `allowedItems: Array<string \| number>`         | -                                      | Defines which item types are allowed in this drop list.                                          |
+| `dropIndicatorHostRef: HTMLElement`              | -                                      | Host element for rendering the drop indicator.                                                   |
+| `operations: DropOperations`                     | `{ 'reorder-after': 'available' }`    | Configures which drag-and-drop operations are enabled in this zone.                               |
+
+### Observables
+
+| Name                   | Description                                          |
+|------------------------|------------------------------------------------------|
+| `dropTarget$`          | Emits the current drag state: `'idle'` or `'is-dragging-over'`. |
+| `closestEdge$`         | Emits the closest edge (`top` / `bottom`) during drag-over. |
+
+---
+
+## Example
+
+```html
+<div
+  ngxDropList
+  [list]="list"
+  [createItem]="createItem"
+  [allowedItems]="allowedItems">
+  <!-- List content -->
+</div>
+```

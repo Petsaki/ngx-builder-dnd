@@ -1,0 +1,45 @@
+---
+sidebar_position: 2
+---
+
+import Usage from '@site/src/components/Usage';
+
+# Drop Zone
+
+## Overview
+
+The `DropZoneDirective` makes an element into a **drop target** that can accept draggable tree items.
+Multiple instances can be used on the same page, each managing independent drop targets.
+
+It manages drag-over, drop, and cleanup behaviors using the underlying **`DropZone`** base class.
+
+<Usage selector="ngxDropZone"/>
+
+---
+
+## API Reference
+
+### Type Parameters
+
+| Name                                | Description                                         |
+|------------------------------------|-----------------------------------------------------|
+| `T extends DndTreeItem`      | The item type managed by this drop zone. Enables strong typing. |
+
+
+### Inputs
+
+| Name                                   | Default | Description                                                                                                    |
+|----------------------------------------|----------|----------------------------------------------------------------------------------------------------------------|
+| `item: T`                             | -        | The tree item associated with this drop zone.        |
+| `allowedItems: Array<string \| number>` | -        | Restricts which item types can be dropped into this zone.                                           |
+
+
+---
+
+## Example
+
+```html
+<div [ngxDropZone]="myItem" [allowedItems]="['text', 'image']">
+  Drop items here
+</div>
+```

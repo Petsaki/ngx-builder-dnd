@@ -1,0 +1,48 @@
+---
+sidebar_position: 5
+---
+
+import Usage from '@site/src/components/Usage';
+import RequiredDirectives from '@site/src/components/RequiredDirectives';
+
+# Hover Indicator
+
+## Overview
+
+The `HoverIndicatorDirective` handles the hover state for a item.
+This directive manages hover styles and works together with the hover service, which allows other directives (like `DropIndicatorDirective`) to respond to hover changes.
+
+<RequiredDirectives
+  name="HoverIndicatorDirective"
+  directives={[
+    { label: 'DropListDirective', href: './drop-list' },
+    { label: 'DragDropZoneDirective', href: './drag-drop-zone' },
+  ]}
+/>
+
+
+<Usage selector="ngxHoverIndicator"/>
+
+---
+
+## API Reference
+
+### Inputs
+
+| Name              | Default | Description                                                                                               |
+|-------------------|---------|-----------------------------------------------------------------------------------------------------------|
+| `isHovered$: Observable<boolean>` | -       | Emits `true` when an item is hovered, `false` otherwise. Useful for other directives or services that react to hover state. |
+
+---
+
+## Example
+
+```html
+<!-- Using HoverIndicatorDirective with a DragDropZoneDirective -->
+<div
+  [ngxDragDropZone]="item"
+  ngxHoverIndicator
+>
+  Hoverable item
+</div>
+```

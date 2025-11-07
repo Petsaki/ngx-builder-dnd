@@ -1,0 +1,64 @@
+---
+sidebar_position: 6
+---
+
+import Usage from '@site/src/components/Usage';
+import RequiredDirectives from '@site/src/components/RequiredDirectives';
+
+# Abstract Item Actions
+
+:::tip **For advanced usage:**
+This directive is mainly for **advanced customization**.
+If you're not extending the builder's internal behavior, use [`ActionMenuDirective`](./action-menu.mdx) instead.
+:::
+
+## Overview
+
+The `AbstractItemActionsDirective` provides core logic for managing hover interactions and double-click selection for items.
+It must be extended by a custom directive to implement `showComponent()` and `hideComponent()` methods.
+
+<RequiredDirectives
+  name="AbstractItemActionsDirective"
+  directives={[
+    { label: 'DropListDirective', href: './drop-list' },
+    { label: 'DropZoneDirective', href: './drop-zone' },
+    { label: 'DragDropZoneDirective', href: './drag-drop-zone' },
+  ]}
+/>
+
+<Usage selector="AbstractItemActionsDirective"/>
+
+---
+
+## API Reference
+
+### Inputs
+
+| Name                                  | Default | Description                                                                                                     |
+|---------------------------------------|---------|-----------------------------------------------------------------------------------------------------------------|
+| `disabledDbClick: boolean`            | `false` | If `true`, disables the double-click listener that selects the item. Accepts boolean or string (`"false"` / `"true"`). |
+
+---
+
+## Example
+
+```ts
+import { Directive } from '@angular/core';
+import { AbstractItemActionsDirective } from 'ngx-builder-dnd';
+
+@Directive({
+  selector: '[appCustomItemAction]',
+})
+export class CustomItemActionDirective extends AbstractItemActionsDirective {
+  protected showComponent(): void {
+    console.log('Show custom action UI');
+  }
+
+  protected hideComponent(): void {
+    console.log('Hide custom action UI');
+  }
+}
+```
+:::note Note
+For a real-world implementation, see [`ActionMenuDirective`](./action-menu.mdx), which extends this base directive with full UI and interaction logic.
+:::
