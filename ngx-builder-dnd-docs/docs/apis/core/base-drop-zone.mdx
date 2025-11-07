@@ -1,0 +1,87 @@
+---
+sidebar_position: 1
+---
+
+import Usage from '@site/src/components/Usage';
+
+# Base Drop Zone
+
+:::tip
+Before extending `BaseDropZone`, make sure you're familiar with the concepts of
+[Pragmatic Drag and Drop](https://atlassian.design/components/pragmatic-drag-and-drop/).
+This class builds directly on top of Atlassian's drag-and-drop primitives and is designed to integrate with them.
+:::
+
+## Overview
+
+The `BaseDropZone` class is the foundation for `DragDropZoneDirective` and `DropZoneDirective`.
+It implements the common drag and drop logic for items inside the builder, including **edge detection**, **drop state management**, and **allowed items filtering**.
+
+
+<Usage selector="BaseDropZone"/>
+
+---
+
+## API Reference
+
+### Class Signature
+
+```ts
+export abstract class BaseDropZone<T extends DndTreeItem> {
+  abstract element: HTMLElement;
+  abstract item: T;
+  abstract allowedItems: Array<string | number> | undefined;
+}
+```
+
+### Type Parameters
+
+| Name                                    | Description                                                 |
+|----------------------------------------|-------------------------------------------------------------|
+| `T: DndTreeItem`            | The type of the draggable tree item managed by this drop zone. |
+
+
+### Observables
+
+| Name                                | Description                                                            |
+|------------------------------------|------------------------------------------------------------------------|
+| `dropTarget$: Observable<DragState>` | Emits the current drop state of the element: `'idle'`.                 |
+| `isDragging$: Observable<boolean>`  | Emits whether a drag operation is currently active on this item.      |
+| `closestEdge$: Observable<Edge \| null>` | Emits the closest edge where the draggable is hovering over the item. |
+
+
+### Protected Methods
+
+| Name                | Parameters                                | Returns                                      | Description                                                                                       |
+|--------------------|-------------------------------------------|---------------------------------------------|---------------------------------------------------------------------------------------------------|
+| `init`             | -                                         | `void`                                      | Adds the default CSS class to the element                                                           |
+| `getDropEdges`      | -                                         | `Edge[]`                                     | Returns the allowed edges for dropping (default: `['top', 'bottom']`).                            |
+| `getDropOperations` | -                                         | `DropOperations`                             | Returns the default operations available on drop (default: `reorder-before` and `reorder-after`). |
+| `shouldHandleDrag`  | -                                         | `abstract boolean`                           | Must be implemented to determine if the current item should handle drag events.                 |
+| `canDrop`           | `data: Record<string, unknown>`           | `boolean`                                    | Determines if the given item can be dropped on this zone.                      |
+| `setupDropTarget`   | -                                         | `ReturnType<typeof dropTargetForElements>`   | Configures the drop target with Pragmatic DnD and attaches event callbacks.                       |
+| `combineDragDrop`   | -                                         | `abstract ReturnType<typeof combine>`        | Must be implemented to combine drag and drop observables for the directive.                       |
+
+---
+
+## Example
+
+```ts
+import { BaseDropZone } from '@ngx-builder-dnd/core';
+import { DndTreeItem } from '@ngx-builder-dnd/models';
+import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
+
+class MyCustomDropZone extends BaseDropZone<DndTreeItem> {
+  element: HTMLElement;
+  item: DndTreeItem;
+  allowedItems = ['widget', 'container'];
+
+  protected shouldHandleDrag(): boolean {
+    return true;
+  }
+
+  protected combineDragDrop(): ReturnType<typeof combine> {
+    // Implement the combine logic with observables
+  }
+}
+```

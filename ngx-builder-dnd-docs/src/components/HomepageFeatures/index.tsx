@@ -22,7 +22,7 @@ const FeatureList: FeatureItem[] = [
     title: '🎨 Bring Your Own UI',
     description: (
       <>
-        ngx-builder-dnd doesn’t force any layout or style. You control the structure, templates and interactions, the library simply powers the drag-and-drop logic beneath it.
+        ngx-builder-dnd doesn't force any layout or style. You control the structure, templates and interactions, the library simply powers the drag-and-drop logic beneath it.
       </>
     ),
   },

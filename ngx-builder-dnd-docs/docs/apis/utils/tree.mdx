@@ -6,7 +6,7 @@ sidebar_position: 1
 
 ## Overview
 
-These are core utility functions for working with the tree structure.
+These are core utility functions for working with the **tree structure**.
 They make it easier to manipulate [`TreeItem`](../models/tree-state.mdx) objects (e.g., inserting, removing, or finding nodes).
 
 All utilities are exported from the `utils` folder and can be imported directly:
@@ -24,14 +24,14 @@ export const parentDropZone = '__root__';
 ```
 
 The **special identifier** used by the dropzone directive to represent the root container.
-When passed as `targetId`, functions such as [`insertAfter`](#test) will treat the root as the drop target.
+When passed as `targetId`, functions such as [`insertAfter`](#insertafter) will treat the root as the drop target.
 
 ---
 
 ## `remove`
 
 ```ts
-export const remove = (data: TreeItem[], id: string): TreeItem[] => { ... };
+export const remove = <T extends TreeItem>(data: T[], id: string): T[] => { ... };
 ```
 
 Removes a node (and its children) from a list of [`TreeItem`](../models/tree-state.mdx).
@@ -42,7 +42,7 @@ It recursively searches through the tree and filters out the matching `id`.
 ## `insertBefore`
 
 ```ts
-export const insertBefore = (data: TreeItem[], targetId: string, newItem: TreeItem): TreeItem[] => { ... };
+export const insertBefore = <T extends TreeItem>(data: T[], targetId: string, newItem: T): T[] => { ... };
 ```
 
 Inserts a new [`TreeItem`](../models/tree-state.mdx) **before** the item with the given `targetId`.
@@ -53,7 +53,7 @@ If the target is nested, the function updates the correct subtree.
 ## `insertAfter`
 
 ```ts
-export const insertAfter = (data: TreeItem[], targetId: string, newItem: TreeItem): TreeItem[] => { ... };
+export const insertAfter = <T extends TreeItem>(data: T[], targetId: string, newItem: T): T[] => { ... };
 ```
 
 Inserts a new [`TreeItem`](../models/tree-state.mdx) after the item with the given `targetId`.
@@ -64,7 +64,7 @@ Inserts a new [`TreeItem`](../models/tree-state.mdx) after the item with the giv
 ## `insertChild`
 
 ```ts
-export const insertChild = (data: TreeItem[], targetId: string, newItem: TreeItem): TreeItem[] => { ... };
+export const insertChild = <T extends TreeItem>(data: T[], targetId: string, newItem: T): T[] => { ... };
 ```
 
 Inserts a new [`TreeItem`](../models/tree-state.mdx) as a **child** of the item with the given `targetId`.
@@ -78,7 +78,7 @@ Inserts a new [`TreeItem`](../models/tree-state.mdx) as a **child** of the item 
 ## `find`
 
 ```ts
-export const find = (data: TreeItem[], itemId: string): TreeItem | undefined => { ... };
+export const find = <T extends TreeItem<any>>(data: T[], itemId: string): T | undefined => { ... };
 ```
 
 Finds a [`TreeItem`](../models/tree-state.mdx) by `itemId`.
@@ -89,7 +89,15 @@ Searches the entire tree recursively. Returns `undefined` if the item is not fou
 ## `getPathToItem`
 
 ```ts
-export const getPathToItem = (params: { current: TreeItem[]; targetId: string; parentIds?: string[] }): string[] | undefined => { ... };
+export const getPathToItem = <T extends TreeItem>({
+  current,
+  targetId,
+  parentIds = [],
+}: {
+  current: T[];
+  targetId: string;
+  parentIds?: string[];
+}): string[] | undefined => { ... };
 ```
 
 Returns the path of parent IDs leading to the target [`TreeItem`](../models/tree-state.mdx).
@@ -101,7 +109,7 @@ Returns the path of parent IDs leading to the target [`TreeItem`](../models/tree
 ## `hasChildren`
 
 ```ts
-export const hasChildren = (item: TreeItem): boolean => { ... };
+export const hasChildren = <T extends TreeItem>(item: T): boolean => { ... };
 ```
 
 Utility check to determine if a [`TreeItem`](../models/tree-state.mdx) has a non-empty `children` array.
