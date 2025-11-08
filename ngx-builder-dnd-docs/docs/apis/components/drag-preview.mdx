@@ -1,0 +1,44 @@
+---
+sidebar_position: 4
+---
+
+import Usage from '@site/src/components/Usage';
+
+# Drag Preview
+
+## Overview
+
+The `DragPreviewComponent` is a simple Angular component used as the **default drag preview** for draggable items.
+It is automatically used inside the [`DragSourceComponent`](./drag-source.mdx) whenever no custom preview component is provided.
+
+- Displays a minimal preview for a draggable item.
+- Receives an `icon` as input and renders it inside the preview container.
+- Can be replaced by providing a `customPreviewComponent` in [`DragSourceComponent`](./drag-source.mdx).
+
+<Usage selector="ngx-drag-preview"/>
+
+---
+
+## API Reference
+
+### Inputs
+
+| Name            | Default | Description                                               |
+|-----------------|---------|-----------------------------------------------------------|
+| `icon: string`  | -       | The icon or text displayed in the drag preview.          |
+
+---
+
+## Example
+
+```html
+<ngx-drag-preview icon="🧱"></ngx-drag-preview>
+```
+This will render a draggable preview with a brick icon.
+If you are using the [`DragSourceComponent`](./drag-source.mdx), this preview is automatically applied unless you provide a `customPreviewComponent`.
+
+---
+
+## See Also
+
+- [`DraggableItemComponent`](./drag-source.mdx) - The parent component that uses this preview by default.

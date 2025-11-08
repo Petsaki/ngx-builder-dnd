@@ -1,11 +1,10 @@
 ---
 sidebar_position: 2
-title: "Draggable Item"
 ---
 
 import Usage from '@site/src/components/Usage';
 
-# DraggableItem
+# Drag Source
 
 :::tip
 Before using this component, make sure you are familiar with the concepts of
@@ -15,7 +14,7 @@ This component builds directly on top of **`draggable`** and **`dropTargetForEle
 
 ## Overview
 
-The `DraggableItemComponent` represents an item that can be **dragged and dropped** into a `DropZone`.
+The `DragSourceComponent` represents an item that can be **dragged and dropped** into compatible targets.
 It is the core building block for enabling drag-and-drop interactions inside the builder.
 
 This component supports:
@@ -23,7 +22,7 @@ This component supports:
 - Default or custom **drag preview**
 - Configurable **dragging behavior** (browser preview vs custom preview)
 
-<Usage selector="ngx-draggable-item"/>
+<Usage selector="ngx-drag-source"/>
 
 ---
 
@@ -39,11 +38,11 @@ This component supports:
 ### Inputs
 
 | Name                                                                 | Default | Description                                                                                                         |
-|----------------------------------------------------------------------|---------|---------------------------------------------------------------------------------------------------------------------|
-| `draggableItem: TDraggableData<TType>`                               | -       | The draggable item's data. Usually includes `type` (identifier) and `icon` (visual representation).                 |
-| `customDraggableTemplate: TemplateRef<{ $implicit: TDraggableData<TType> }>` | -       | Custom template for rendering the item. Falls back to the default template if not provided.                          |
-| <code>customPreviewComponent: Type&lt;<br/>PreviewComponent&lt;<br/>TDraggableData&gt;TType>>></code> | -       | A custom Angular component for rendering the drag preview. Defaults to `DragItemPreviewComponent`.                  |
-| `useBrowserPreview: boolean \| string`                               | `false` | When `true`, uses the browser's native drag preview. When `false`, uses default or custom preview. Accepts both `boolean` and `string`. |
+|----------------------------------------------------------------------|----------|---------------------------------------------------------------------------------------------------------------------|
+| `dragSource: DragSourceData<TType>`                                  | -        | The draggable item data. Usually includes `type` (identifier) and `icon` (visual representation).                   |
+| `customTemplate: TemplateRef<{ $implicit: DragSourceData<TType> }>`  | -        | Custom Angular template for rendering the draggable item. Falls back to the default template if not provided.       |
+| <code>customPreviewComponent: Type&lt;PreviewComponent&lt;DragSourceData&lt;TType&gt;&gt;&gt;</code> | - | A custom component used as the drag preview. Defaults to `DragItemPreviewComponent`.                                |
+| `useBrowserPreview: boolean \| string`                               | `false`  | When `true`, uses the browser's native drag preview. When `false`, uses the default or a custom preview component.  |
 
 ---
 
@@ -52,26 +51,26 @@ This component supports:
 ### Default Draggable Item
 
 ```html
-<ngx-draggable-item
-  [draggableItem]="{ type: 'button', icon: '🔘' }">
-</ngx-draggable-item>
+<ngx-drag-source
+  [dragSource]="{ type: 'button', icon: '🔘' }">
+</ngx-drag-source>
 ```
 
 - Renders the item with the **default template** (icon inside a span).
-- Uses the default preview component (`DragItemPreviewComponent`) when dragging.
+- Uses the default preview component (`DragPreviewComponent`) when dragging.
 
 ### Custom Preview Component
 
 ```html
-<ngx-draggable-item
-  [draggableItem]="{ type: 'image', icon: '🖼️' }"
+<ngx-drag-source
+  [dragSource]="{ type: 'image', icon: '🖼️' }"
   [customPreviewComponent]="MyCustomPreviewComponent"
   [useBrowserPreview]="false">
-</ngx-draggable-item>
+</ngx-drag-source>
 ```
 
 - Renders with the **default template**, but shows `MyCustomPreviewComponent` while dragging.
-- You can pass data into your preview component via the `data` input.
+- Data from `dragSource` is available inside the preview component through its `data` input.
 
 ---
 

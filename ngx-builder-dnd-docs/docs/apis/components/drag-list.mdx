@@ -1,0 +1,98 @@
+---
+sidebar_position: 1
+---
+
+import Usage from '@site/src/components/Usage';
+
+# Drag List
+
+## Overview
+
+A **droppable container** that manages and renders a list of draggable items.
+Integrates with the drag-and-drop system and the `TreeStateService`.
+
+<Usage selector="ngx-drag-list"/>
+
+---
+
+## API Reference
+
+### Type Parameters
+
+| Name                                | Description                                           |
+|------------------------------------|-------------------------------------------------------|
+| `T extends DndTreeItem`      | Defines the type of items the list can contain.   |
+
+
+### Inputs
+
+| Name                                                   | Default | Description                                                                 |
+|--------------------------------------------------------|---------|-----------------------------------------------------------------------------|
+| `list: T[]`                                            | `[]`    | The list of draggable items to render inside the list container.            |
+| `createItem: (source: ElementDragPayload) => T`        | -       | Factory function that creates a new item (`DndTreeItem`). |
+| `allowedItems: Array<string \| number> \| undefined`   | -       | Restricts which item types can be dropped into the list.                    |
+| `contentTemplate: TemplateRef<DropListTemplateContext<T>>` | - | Required template used to render the list items. Must use `ngxDropListTemplate`. |
+| `emptyTemplate: TemplateRef<any>`                      | -       | Optional template to render when the list is empty.                         |
+
+---
+
+## Examples
+
+### Minimal Example
+
+```html
+<ngx-drag-list
+  [list]="items"
+  [createItem]="createItem"
+  [contentTemplate]="itemTemplate">
+
+  <ng-template [ngxDropListTemplate]="items" let-items>
+    <div *ngFor="let item of items">{{ item.id }}</div>
+  </ng-template>
+</ngx-drag-list>
+```
+
+### Example with Empty State
+
+```html
+<ngx-drag-list
+  [list]="items"
+  [createItem]="createItem"
+  [contentTemplate]="itemTemplate"
+  [emptyTemplate]="emptyStateTemplate">
+
+  <ng-template [ngxDropListTemplate]="items" let-items>
+    <div *ngFor="let item of items">{{ item.id }}</div>
+  </ng-template>
+
+  <ng-template #emptyStateTemplate>
+    <div>No items available.</div>
+  </ng-template>
+</ngx-drag-list>
+```
+
+### Example with Custom Block Template
+
+```html
+<ngx-drag-list
+  [list]="items"
+  [createItem]="createItem"
+  [contentTemplate]="itemTemplate">
+
+  <ng-template [ngxDropListTemplate]="items" let-items>
+    <div *ngFor="let item of items" class="custom-item">
+      <span class="icon">{{ item.previewIcon }}</span>
+      <strong>{{ item.name }}</strong>
+    </div>
+  </ng-template>
+</ngx-drag-list>
+```
+
+---
+
+## See Also
+
+- [`ngxBuilderBlockTemplate`](../directives/builder-block-template) – Directive for projecting custom templates into the drop zone.
+- [`ngxBuilderDropZone`](../directives/drop-zone) – Directive that powers the droppable behavior of this component.
+- [`BuilderBlocksSandbox`](../services/builder-blocks-sandbox) – Service that manages the block tree state.
+- [`DropTargetBase`](../bases/drop-target-base) – Base class that provides the underlying drop target functionality.

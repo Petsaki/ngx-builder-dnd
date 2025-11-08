@@ -1,0 +1,57 @@
+---
+sidebar_position: 3
+---
+
+import Usage from '@site/src/components/Usage';
+
+# Drag Source List
+
+## Overview
+
+The `DragSourceListComponent` is a wrapper that renders a **list of draggable items**.
+It simplifies working with multiple [`DragSourceComponent`](./drag-source.mdx) instances and supports custom templates and previews.
+
+- Renders a list of draggable items from an array of `DragSourceData<TType>`.
+- Provides inputs for:
+  - `customTemplate` (to define how each item looks).
+  - `customPreviewComponent` (to override the drag preview).
+  - `useBrowserPreview` (whether to use the browser's native drag preview).
+- Delegates rendering of each individual item to [`DragSourceComponent`](./drag-source.mdx).
+
+<Usage selector="ngx-drag-source-list"/>
+
+---
+
+## API Reference
+
+### Inputs
+
+| Name                                                        | Default | Description                                                                                  |
+|-------------------------------------------------------------|---------|----------------------------------------------------------------------------------------------|
+| `dragSourceList: DragSourceData<TType>[]`               | -       | The array of items to render as draggable.                                                   |
+| `customPreviewComponent: Type<PreviewComponent<DragSourceData<TType>>>` | -       | A custom Angular component used for drag preview.                                           |
+| `useBrowserPreview: boolean \| string`                     | -       | If `true`, uses the native browser drag preview instead of a custom one.                    |
+
+---
+
+## Example
+
+```html
+<ngx-drag-source-list [dragSourceList]="items">
+  <ng-template [ngxDragSourceTemplate]="items" let-item>
+    <div class="custom-drag-source">
+      {{ item.label }}
+    </div>
+  </ng-template>
+</ngx-drag-source-list>
+```
+- `items` is an array of drag source data.
+- The `ngxDragSourceTemplate` directive provides type-safe access to each `item`.
+- You can override how each item looks inside the list.
+
+---
+
+## See Also
+
+- [`DragSourceComponent`](./drag-source.mdx) - The component used for rendering each individual draggable item.
+- [`DragPreviewComponent`](./drag-preview.mdx) - Default preview component used when no custom preview is provided.
