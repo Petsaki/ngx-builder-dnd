@@ -3,6 +3,8 @@ sidebar_position: 2
 ---
 
 import Usage from '@site/src/components/Usage';
+import { CoreLinks, DirectiveLinks, DragSourceModelLinks, PragmaticLinks, DropOperationsLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Drop Zone
 
@@ -14,9 +16,9 @@ This class builds directly on top of Atlassian's drag-and-drop primitives and is
 
 ## Overview
 
-`DropZone` is an abstract class that extends [`BaseDropZone`](./base-drop-zone.mdx) and provides a foundation for **drop-target functionality** within drag-and-drop lists.
+`DropZone` is an abstract class that extends <code>{CoreLinks.BaseDropZone}</code> and provides a foundation for **drop-target functionality** within drag-and-drop lists.
 
-[`DropZoneDirective`](../directives/drop-target-block.mdx) extend this class internally, so most developers interact with it indirectly through the higher-level directives and components.
+<code>{DirectiveLinks.DropZone}</code> extend this class internally, so most developers interact with it indirectly through the higher-level directives and components.
 
 <Usage selector="DropZone"/>
 
@@ -41,17 +43,17 @@ export abstract class DropZone<T extends DndTreeItem> extends BaseDropZone<T> {
 
 | Name                                | Description                                       |
 |------------------------------------|---------------------------------------------------|
-| `dropTarget$: Observable<DragState>` | Emits the current drag state of the drop target.  |
+| <code>dropTarget$: Observable&lt;{DragSourceModelLinks.DragState}&gt;</code>  | Emits the current drag state of the drop target.  |
 | `isDragging$: Observable<boolean>`  | Emits whether an item is currently being dragged. |
-| `closestEdge$: Observable<Edge \| null>` | Emits the closest edge during a drag-over event. |
+| <code>closestEdge$: Observable&lt;{PragmaticLinks.Edge} \| null&gt;</code>  | Emits the closest edge during a drag-over event. |
 
 ### Overridden Methods
 
 | Name                | Parameters | Returns                                      | Description                                                                                        |
 |--------------------|------------|---------------------------------------------|----------------------------------------------------------------------------------------------------|
-| `getDropEdges`      | -          | `Edge[]`                                    | Returns the allowed edges for dropping. If the items has no children, returns `['top']`.           |
-| `getDropOperations` | -          | `DropOperations`                             | Returns drop operations. If the item has no children, `combine` is marked as available.           |
-| `combineDragDrop`   | -          | `abstract ReturnType<typeof combine>`        | Initializes the drop target and combines it with Pragmatic DnD's `combine`.                        |
+| `getDropEdges`      | -          | <code>{PragmaticLinks.Edge}[]</code>                                    | Returns the allowed edges for dropping. If the items has no children, returns `['top']`.           |
+| `getDropOperations` | -          | <code>{DropOperationsLinks.DropOperations}</code>                            | Returns drop operations. If the item has no children, <code>{PragmaticLinks.Combine}</code> is marked as available.           |
+| `combineDragDrop`   | -          | <code>abstract ReturnType&lt;typeof {PragmaticLinks.Combine}&gt;</code>         | Initializes the drop target and combines it with Pragmatic DnD's <code>{PragmaticLinks.Combine}</code>.                        |
 | `shouldHandleDrag`  | -          | `abstract boolean`                           | Returns whether this item should handle dragging. Only handles drag if the item has no children. |
 
 ---
@@ -68,3 +70,8 @@ class MyDropZone extends DropZone<DndTreeItem> {
   // Default drag and drop behavior is inherited
 }
 ```
+
+---
+
+## See Also
+<SeeAlso keys={['Base Drop Zone', 'Drop Zone Directive']} />

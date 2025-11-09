@@ -43,7 +43,7 @@ This directive extends `AbstractItemActionsDirective` and integrates with the fo
 | `restrictDragToHandle: boolean`                                      | `false`                                | Restricts dragging to the handle element when `true`.                                         |
 | `showDragHandle: boolean`                                            | `true`                                 | Toggles visibility of the drag handle.                                                        |
 | `showSettingsButton: boolean`                                        | `true`                                 | Toggles visibility of the settings (⋮) button.                                                |
-| `actionButtons: ItemAction<TActionId>[]`                             | [`defaultItemActions`](#default-item-actions) | Array of item action definitions to render in the menu.                                  |
+| `actionButtons: ItemAction<TActionId>[]`                             | [`defaultItemActions`](../models/item-action.mdx#defaultitemactions) | Array of item action definitions to render in the menu.                                  |
 | `dragButtonTemplate: TemplateRef<any>`                               | -                                      | Custom template for the drag handle button.                                                   |
 | `settingsButtonTemplate: TemplateRef<any>`                           | -                                      | Custom template for the settings button.                                                      |
 | `actionButtonTemplate: TemplateRef<ItemActionTemplateContext<TActionId>>` | -                                   | Custom template for each action button (inside the menu).                                                       |
@@ -58,21 +58,6 @@ This directive extends `AbstractItemActionsDirective` and integrates with the fo
 ---
 
 ## Types
-
-### Default Item Actions
-
-The `ngxActionMenu` directive uses the following types for defining actions:
-
-```ts
-export interface ItemAction<TActionId> {
-  id: TActionId;
-  icon: string;
-  tooltip: string;
-  ariaLabel: string;
-}
-
-export type DefaultActionType = 'edit' | 'clone' | 'delete';
-```
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

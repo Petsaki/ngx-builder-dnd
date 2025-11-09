@@ -3,6 +3,7 @@ sidebar_position: 3
 ---
 
 import Usage from '@site/src/components/Usage';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Item Selection
 
@@ -21,17 +22,17 @@ It is used when items are selected, either via click, double-click, or programma
 
 | Name                                               | Description                                               |
 |---------------------------------------------------|-----------------------------------------------------------|
-| `_selectedItem$: BehaviorSubject<SelectedItem \| null>` | Internal subject holding the currently selected item.    |
+| <code>_selectedItem$: BehaviorSubject&lt;[SelectedItem](#types) \| null&gt;</code> | Internal subject holding the currently selected item.    |
 
 
 ### Methods
 
 | Name                 | Parameters                               | Returns                       | Description                                                   |
 | ---------------------- | ---------------------------------------- | ----------------------------- | ------------------------------------------------------------- |
-| `selectedItem$`        | -                                        | `Observable<SelectedItem \| null>` | Observable emitting the currently selected item.       |
+| `selectedItem$`        | -                                        | <code>Observable&lt;[SelectedItem](#types) \| null&gt;</code> | Observable emitting the currently selected item.       |
 | `selectItem`           | `itemId: string, element?: HTMLElement`  | `void`                        | Marks an item as selected.                                    |
 | `clearSelection`       | -                                        | `void`                        | Clears the current selection.                                 |
-| `getCurrentSelection`  | -                                        | `SelectedItem \| null`        | Returns the currently selected item synchronously.     |
+| `getCurrentSelection`  | -                                        | <code>[SelectedItem](#types) \| null</code>        | Returns the currently selected item synchronously.     |
 
 
 ### Types
@@ -42,3 +43,8 @@ export interface SelectedItem {
   element?: HTMLElement;
 }
 ```
+
+---
+
+## See Also
+<SeeAlso keys={['Abstract Item Actions Directive', 'Action Menu Directive']} />

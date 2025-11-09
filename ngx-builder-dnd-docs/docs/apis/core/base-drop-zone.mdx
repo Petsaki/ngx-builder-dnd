@@ -3,6 +3,8 @@ sidebar_position: 1
 ---
 
 import Usage from '@site/src/components/Usage';
+import { DnDItemModelLinks, DirectiveLinks, DragSourceModelLinks, PragmaticLinks, DropOperationsLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Base Drop Zone
 
@@ -14,7 +16,7 @@ This class builds directly on top of Atlassian's drag-and-drop primitives and is
 
 ## Overview
 
-The `BaseDropZone` class is the foundation for `DragDropZoneDirective` and `DropZoneDirective`.
+The `BaseDropZone` class is the foundation for <code>{DirectiveLinks.DragDropZone}</code> and <code>{DirectiveLinks.DropZone}</code>.
 It implements the common drag and drop logic for items inside the builder, including **edge detection**, **drop state management**, and **allowed items filtering**.
 
 
@@ -38,16 +40,16 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
 
 | Name                                    | Description                                                 |
 |----------------------------------------|-------------------------------------------------------------|
-| `T: DndTreeItem`            | The type of the draggable tree item managed by this drop zone. |
+| <code>T: {DnDItemModelLinks.DnDTreeItem}</code>            | The type of the draggable tree item managed by this drop zone. |
 
 
 ### Observables
 
 | Name                                | Description                                                            |
 |------------------------------------|------------------------------------------------------------------------|
-| `dropTarget$: Observable<DragState>` | Emits the current drop state of the element: `'idle'`.                 |
+| <code>dropTarget$: Observable&lt;{DragSourceModelLinks.DragState}&gt;</code> | Emits the current drop state of the element: `'idle'`.                 |
 | `isDragging$: Observable<boolean>`  | Emits whether a drag operation is currently active on this item.      |
-| `closestEdge$: Observable<Edge \| null>` | Emits the closest edge where the draggable is hovering over the item. |
+| <code>closestEdge$: Observable&lt;{PragmaticLinks.Edge} \| null&gt;</code> | Emits the closest edge where the draggable is hovering over the item. |
 
 
 ### Protected Methods
@@ -55,12 +57,12 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
 | Name                | Parameters                                | Returns                                      | Description                                                                                       |
 |--------------------|-------------------------------------------|---------------------------------------------|---------------------------------------------------------------------------------------------------|
 | `init`             | -                                         | `void`                                      | Adds the default CSS class to the element                                                           |
-| `getDropEdges`      | -                                         | `Edge[]`                                     | Returns the allowed edges for dropping (default: `['top', 'bottom']`).                            |
-| `getDropOperations` | -                                         | `DropOperations`                             | Returns the default operations available on drop (default: `reorder-before` and `reorder-after`). |
+| `getDropEdges`      | -                                         | <code>{PragmaticLinks.Edge}[]</code>                                     | Returns the allowed edges for dropping (default: `['top', 'bottom']`).                            |
+| `getDropOperations` | -                                         | <code>{DropOperationsLinks.DropOperations}</code>                             | Returns the default operations available on drop (default: `reorder-before` and `reorder-after`). |
 | `shouldHandleDrag`  | -                                         | `abstract boolean`                           | Must be implemented to determine if the current item should handle drag events.                 |
 | `canDrop`           | `data: Record<string, unknown>`           | `boolean`                                    | Determines if the given item can be dropped on this zone.                      |
-| `setupDropTarget`   | -                                         | `ReturnType<typeof dropTargetForElements>`   | Configures the drop target with Pragmatic DnD and attaches event callbacks.                       |
-| `combineDragDrop`   | -                                         | `abstract ReturnType<typeof combine>`        | Must be implemented to combine drag and drop observables for the directive.                       |
+| `setupDropTarget`   | -                                         | <code>ReturnType&lt;typeof {PragmaticLinks.DropTarget}&gt;</code>   | Configures the drop target with Pragmatic DnD and attaches event callbacks.                       |
+| `combineDragDrop`   | -                                         | <code>abstract ReturnType&lt;typeof {PragmaticLinks.Combine}&gt;</code>        | Must be implemented to combine drag and drop observables for the directive.                       |
 
 ---
 
@@ -85,3 +87,8 @@ class MyCustomDropZone extends BaseDropZone<DndTreeItem> {
   }
 }
 ```
+
+---
+
+## See Also
+<SeeAlso keys={['Drop Zone', 'Drag Drop Zone']} />

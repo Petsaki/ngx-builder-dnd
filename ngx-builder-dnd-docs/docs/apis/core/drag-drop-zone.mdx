@@ -3,6 +3,8 @@ sidebar_position: 3
 ---
 
 import Usage from '@site/src/components/Usage';
+import { CoreLinks, DirectiveLinks, DragSourceModelLinks, PragmaticLinks, DropOperationsLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Drag Drop Zone
 
@@ -14,9 +16,9 @@ This class builds directly on top of Atlassian's drag-and-drop primitives and is
 
 ## Overview
 
-`DragDropZone` is an abstract class that extends [`BaseDropZone`](./base-drop-zone.mdx) and provides a foundation for zones that are **both draggable and drop targets**.
+`DragDropZone` is an abstract class that extends <code>{CoreLinks.BaseDropZone}</code> and provides a foundation for zones that are **both draggable and drop targets**.
 
-[`DragDropZoneDirective`](../directives/draggable-drop-block.mdx) extend this class internally, so most developers will interact with it indirectly through higher-level directives and components.
+<code>{DirectiveLinks.DragDropZone}</code> extend this class internally, so most developers will interact with it indirectly through higher-level directives and components.
 
 <Usage selector="DragDropZone"/>
 
@@ -40,19 +42,19 @@ export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T
 
 | Name                                | Description                                                  |
 |------------------------------------|--------------------------------------------------------------|
-| `dropTarget$: Observable<DragState>` | Emits the current drag state for the drop target.           |
+| <code>dropTarget$: Observable&lt;{DragSourceModelLinks.DragState}&gt;</code> | Emits the current drag state for the drop target.           |
 | `isDragging$: Observable<boolean>`  | Emits `true` when the item is being dragged.               |
-| `closestEdge$: Observable<Edge \| null>` | Emits the closest edge during dragging, or `null` otherwise. |
+| <code>closestEdge$: Observable&lt;{PragmaticLinks.Edge} \| null&gt;</code>  | Emits the closest edge during dragging, or `null` otherwise. |
 
 ### Overridden Methods
 
 | Name                | Parameters             | Returns                        | Description                                                              |
 | ------------------- | ---------------------- | ------------------------------ | ------------------------------------------------------------------------ |
-| `setupDraggable`    | `handle?: HTMLElement` | `ReturnType<typeof draggable>` | Initializes the draggable behavior for the provided handle or element.   |
-| `getDropEdges`      | -                      | `Edge[]`                       | Returns the allowed edges for dropping (`['top', 'bottom']` by default). |
-| `getDropOperations` | -                      | `DropOperations`               | Returns available operations (`reorder-before` and `reorder-after`).     |
+| `setupDraggable`    | `handle?: HTMLElement` | <code>ReturnType&lt;typeof {PragmaticLinks.Draggable}&gt;</code> | Initializes the draggable behavior for the provided handle or element.   |
+| `getDropEdges`      | -                      | <code>{PragmaticLinks.Edge}[]</code>                      | Returns the allowed edges for dropping (`['top', 'bottom']` by default). |
+| `getDropOperations` | -                      | <code>{DropOperationsLinks.DropOperations}</code>                | Returns available operations (`reorder-before` and `reorder-after`).     |
 | `shouldHandleDrag`  | -                      | `boolean`                      | Always returns `true` to enable drag handling for this zone.             |
-| `combineDragDrop`   | `handle?: HTMLElement` | `ReturnType<typeof combine>`   | Combines drag and drop behavior into a unified stream.                   |
+| `combineDragDrop`   | `handle?: HTMLElement` | <code>abstract ReturnType&lt;typeof {PragmaticLinks.Combine}&gt;</code>   | Combines drag and drop behavior into a unified stream.                   |
 
 ---
 
@@ -73,3 +75,8 @@ class MyDragDropZone extends DragDropZone<DndTreeItem> {
   }
 }
 ```
+
+---
+
+## See Also
+<SeeAlso keys={['Base Drop Zone', 'Drag Drop Zone Directive']} />

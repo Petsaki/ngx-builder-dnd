@@ -52,7 +52,7 @@ export class AppModule {}
 ```ts title="app.component.ts"
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 // highlight-next-line
-import { BlockTreeItem } from '@ngx-builder-dnd';
+import { DndTreeItem } from '@ngx-builder-dnd';
 
 @Component({
   selector: 'app-root',
@@ -62,43 +62,42 @@ import { BlockTreeItem } from '@ngx-builder-dnd';
 })
 
 export class AppComponent {
-  // highlight-next-line
-  list: BlockTreeItem<any>[] = [
-    // highlight-next-line
-    { id: '1', type: 'block' },
-    // highlight-next-line
-    { id: '2', type: 'block' },
-    // highlight-next-line
-    { id: '3', type: 'block' },
-    // highlight-next-line
-    { id: '4', type: 'block' },
-    // highlight-next-line
-    { id: '5', type: 'block' },
-    // highlight-next-line
-    { id: '6', type: 'block' },
-    // highlight-next-line
-    { id: '7', type: 'block' },
-    // highlight-next-line
-    { id: '8', type: 'block' },
-    // highlight-next-line
+  // highlight-start
+  list: DndTreeItem[] = [
+    { id: '1' },
+    { id: '2' },
+    { id: '3' },
+    { id: '4' },
+    { id: '5' },
+    { id: '6' },
+    { id: '7' },
+    { id: '8' },
   ];
+  // highlight-end
 }
 ```
 
 ### Component Template
 
 ```html title="app.component.html"
-<ngx-builder-drop-zone [list]="list">
-  <ng-template [ngxBuilderBlockTemplate]="list" let-block>
-    <div [ngxDraggableDropBlock]="block" useBrowserPreview ngxBuilderBlockHover ngxBuilderBlockDropIndicator>
-      <div>{{ 'Block ID: ' + block.id }}</div>
+<ngx-drag-list
+  [list]="list">
+  <ng-template
+    [ngxDropListTemplate]="list"
+    let-item>
+    <div
+      [ngxDragDropZone]="item"
+      useBrowserPreview
+      ngxItemHover
+      ngxDropIndicator>
+      <div>{{ 'Item ID: ' + item.id }}</div>
     </div>
   </ng-template>
-</ngx-builder-drop-zone>
+</ngx-drag-list>
 ```
 
 :::tip[Next Steps]
 
-Explore the **[Example](./examples.mdx)** for more advanced use cases, or check the **[API Reference](./category/api)** to dive deeper!
+Explore the **[Example](./example.mdx)** for more advanced use cases, or check the **[API Reference](./apis/directives/drop-list)** to dive deeper!
 
 :::

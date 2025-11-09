@@ -3,12 +3,14 @@ sidebar_position: 1
 ---
 
 import Usage from '@site/src/components/Usage';
+import { TreeStateModelLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Tree State
 
 :::tip For advanced usage
 This service is mainly for **advanced customization**.
-Developers **can extend it** to override the `applyTreeAction` method and define custom behavior when a [`TreeAction`](../models/tree-state.mdx) is applied.
+Developers **can extend it** to override the `applyTreeAction` method and define custom behavior when a <code>{TreeStateModelLinks.TreeAction}</code> is applied.
 :::
 
 ## Overview
@@ -25,35 +27,26 @@ The `TreeStateService` is the **core service that manages the tree state** of it
 
 | Name                        | Description                                       |
 |-----------------------------|---------------------------------------------------|
-| `tree$: Observable<TreeState>` | Emits the current tree state whenever it changes. |
+| <code>tree$: Observable&lt;{TreeStateModelLinks.TreeState}&gt;</code> | Emits the current tree state whenever it changes. |
 
 
 ### Properties
 
 | Name               | Description                                  |
 |-------------------|----------------------------------------------|
-| `tree: TreeState`  | Returns the current value of the tree state. |
+| <code>tree: {TreeStateModelLinks.TreeState}</code>  | Returns the current value of the tree state. |
 
 
 ### Methods
 
+
 | Name              | Parameters                                | Returns                       | Description                                                                                                                                                                                |
 |------------------|-------------------------------------------|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `setList`         | `list: TreeItem[]`                        | `void`                        | Replaces the current tree state with a new list of `TreeItem`s.                                                                                                                            |
-| `dispatch`        | `action: TreeAction`                      | `void`                        | Applies a `TreeAction` to the tree state.                                                                                                                                                  |
-| `getMoveTargets`  | `{ itemId: string }`                      | `TreeItem[]`                  | Returns all tree items except the one with the given `itemId`, useful for determining valid drop targets.                                                                                  |
-| `getChildrenOfItem` | `itemId: string`                         | `TreeItem[]`                  | Returns the children of a specific tree item by `id`. If `itemId` is empty, returns the root tree data.                                                                                    |
-| `applyTreeAction` | `treeItems: TreeItem[], treeAction: TreeAction` | `TreeItem[]`                  | Applies a `TreeAction` to a list of `TreeItem`s. **Overridable for advanced users**. Uses the library's utils (`insertBefore`, `insertAfter`, `insertChild`, `remove`) to modify the tree. |
-
-
-### Types
-
-The service relies on the following types:
-
-```ts
-import type { Instruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
-import { TreeItem, TreeState, TreeAction } from '@ngx-builder-dnd/models';
-```
+| `setList`         | <code>list: {TreeStateModelLinks.TreeItem}[]</code>                        | `void`                        | Replaces the current tree state with a new list of <code>{TreeStateModelLinks.TreeItem}</code>s.                                                                                                                            |
+| `dispatch`        | <code>action: {TreeStateModelLinks.TreeAction}</code>                      | `void`                        | Applies a `TreeAction` to the tree state.                                                                                                                                                  |
+| `getMoveTargets`  | `{ itemId: string }`                      | <code>{TreeStateModelLinks.TreeItem}[]</code>                   | Returns all tree items except the one with the given `itemId`, useful for determining valid drop targets.                                                                                  |
+| `getChildrenOfItem` | `itemId: string`                         | <code>{TreeStateModelLinks.TreeItem}[]</code>                   | Returns the children of a specific tree item by `id`. If `itemId` is empty, returns the root tree data.                                                                                    |
+| `applyTreeAction` | <code>treeItems: {TreeStateModelLinks.TreeItem}[] , treeAction: {TreeStateModelLinks.TreeAction}[]</code> | <code>{TreeStateModelLinks.TreeItem}[]</code>                   | Applies a <code>{TreeStateModelLinks.TreeAction}</code>  to a list of <code>{TreeStateModelLinks.TreeItem}</code>s. **Overridable for advanced users**. Uses the library's utils (`insertBefore`, `insertAfter`, `insertChild`, `remove`) to modify the tree. |
 
 ---
 
@@ -82,3 +75,8 @@ treeState.dispatch({
   instruction: { operation: 'reorder-after', blocked: false },
 });
 ```
+
+---
+
+## See Also
+<SeeAlso keys={['Tree State Model', 'Tree Utils']} />

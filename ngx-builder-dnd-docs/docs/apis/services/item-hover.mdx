@@ -3,6 +3,8 @@ sidebar_position: 2
 ---
 
 import Usage from '@site/src/components/Usage';
+import { DirectiveLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Item Hover
 
@@ -18,7 +20,7 @@ It exposes an observable to reactively track the currently hovered item.
 
 ## How it works
 The service automatically marks hoverable elements with the `data-ngx-item-hover` attribute.
-Directives like [`BuilderDropZoneDirective`](../directives/builder-drop-zone.mdx) use this attribute to locate the currently hovered item by the `findClosestItem` function.
+Directives like <code>{DirectiveLinks.DropList}</code> use this attribute to locate the currently hovered item.
 
 ---
 
@@ -47,3 +49,8 @@ Directives like [`BuilderDropZoneDirective`](../directives/builder-drop-zone.mdx
 | `hovered$`       | -                                  | `Observable<HTMLElement \| null>` | Observable emitting the currently hovered item. |
 | `setHoveredItem` | `itemElement: HTMLElement \| null` | `void`                            | Sets the currently hovered item.                   |
 | `hoveredElement` | -                                  | `HTMLElement \| null`             | Getter/setter for the currently hovered element.   |
+
+---
+
+## See Also
+<SeeAlso keys={['Drop List Directive', 'Hover Indicator Directive']} />
