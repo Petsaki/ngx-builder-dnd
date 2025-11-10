@@ -1,6 +1,7 @@
 import React from 'react';
 import { relatedDocs } from '../../utils/related-docs.util';
 import { RelatedDocKey } from '../../models/docs-keys.model';
+import Link from '@docusaurus/Link';
 
 interface SeeAlsoProps {
   keys: RelatedDocKey[];
@@ -13,7 +14,7 @@ const SeeAlso = ({ keys }: SeeAlsoProps) => {
           const doc = relatedDocs.get(key);
           return (
             <li key={key}>
-              <a href={doc.link}>{key}</a> - {doc.description}
+              <Link to={doc.link}>{key}</Link> - {doc.description}
             </li>
           );
         })}

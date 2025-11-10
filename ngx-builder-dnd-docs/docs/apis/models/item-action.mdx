@@ -4,12 +4,14 @@ sidebar_position: 6
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import { DirectiveLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Item Action
 
 ## Overview
 
-The `ItemAction` model defines the **structure and default values** for actions available in directives such as [`ActionMenuDirective`](../directives/action-menu).
+The `ItemAction` model defines the **structure and default values** for actions available in directives such as <code>{DirectiveLinks.ActionMenu}</code>.
 
 ---
 
@@ -43,7 +45,7 @@ export interface ItemAction<TActionId> {
 export type DefaultItemActionType = 'edit' | 'clone' | 'delete';
 ```
 
-This type defines the built-in action IDs used by `ngxActionMenu`.
+This type defines the built-in action IDs used by <code>{DirectiveLinks.ActionMenu}</code>.
 
 ---
 
@@ -87,3 +89,8 @@ export class ActionExampleComponent {
   actions: ItemAction<DefaultItemActionType>[] = defaultItemActions;
 }
 ```
+
+---
+
+## See Also
+<SeeAlso keys={['Abstract Item Actions Directive', 'Action Menu Directive', 'Item Actions Component', 'Item Action Template Directive']} />

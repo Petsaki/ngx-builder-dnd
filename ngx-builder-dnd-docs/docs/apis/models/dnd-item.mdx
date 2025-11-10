@@ -2,12 +2,15 @@
 sidebar_position: 3
 ---
 
+import { DragSourceModelLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
+
 # DnD Item
 
 ## Overview
 
 The **DnD Item Data model** defines the types used to represent **items inside the builder tree**.
-It is conceptually similar to [`Drag Source`](./drag-source.mdx), but instead of external draggable items, it represents **structured items that can exist inside a tree** and may have children.
+It is conceptually similar to <code>{DragSourceModelLinks.Index}</code>, but instead of external draggable items, it represents **structured items that can exist inside a tree** and may have children.
 
 ---
 
@@ -46,7 +49,7 @@ export type DndItem<T extends DndTreeItem> = T & { [dndItemKey]: true };
 ```
 
 Marks an item as a **valid drag-and-drop item**.
-The `dndItemKey` (`__dndItem__`) is added internally via `getDndItem` and checked by `isDndItem`.
+The `dndItemKey` (`__dndItem__`) is added internally via [`getDndItem`](#getdnditem) and checked by [`isDndItem`](#isdnditem).
 
 ---
 
@@ -98,6 +101,5 @@ if (isDndItem(someItem)) {
 
 ---
 
-## Related
-{/* - Used in [`BuilderBlockActionsDirective`](../directives/builder-actions.mdx) via `BlockData`
-- Used in [`BuilderBlockTemplateDirective`](../directives/templates/index.md#ngxdraggabletemplate) via `BlockTreeItem` */}
+## See Also
+<SeeAlso keys={['Base Drop Zone', 'Drop Zone', 'Drag Drop Zone', 'Drag List Component']} />

@@ -36,6 +36,8 @@ export const DirectiveLinks = {
   DropZone: <Link to="../directives/drop-zone">DropZoneDirective</Link>,
   DragDropZone: <Link to="../directives/drag-drop-zone">DragDropZoneDirective</Link>,
   DropList: <Link to="../directives/drop-list">DropListDirective</Link>,
+  DropIndicator: <Link to="../directives/drop-indicator">DropIndicatorDirective</Link>,
+  ActionMenu: <Link to="../directives/action-menu">ActionMenuDirective</Link>,
 };
 
 // Core

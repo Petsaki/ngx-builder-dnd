@@ -2,11 +2,15 @@
 sidebar_position: 5
 ---
 
+import { DirectiveLinks, CoreLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
+
 # Drop Operations
 
 ## Overview
 
-This model defines the types used for configuring drop operations inside the **drop-zone directive** and base classes that implement drag-and-drop logic.
+This model defines the configuration structure for **allowed drop behaviors** within the builder's drag-and-drop system.
+It is used by the <code>**{CoreLinks.BaseDropZone}**</code>, <code>**{CoreLinks.DropZone}**</code>, and <code>**{CoreLinks.DragDropZone}**</code> core classes, as well as by the <code>**{DirectiveLinks.DropList}**</code>, to control which drag-and-drop operations (e.g., move, copy, reorder) are permitted during an interaction.
 
 ---
 
@@ -56,6 +60,5 @@ function getDropOperations(): DropOperations {
 
 ---
 
-## Related
-
-Used in [`BuilderBlockDropIndicatorDirective`](../directives/builder-drop-indicator.mdx).
+## See Also
+<SeeAlso keys={['Base Drop Zone', 'Drop Zone', 'Drag Drop Zone', 'Drop List Directive']} />

@@ -2,12 +2,15 @@
 sidebar_position: 7
 ---
 
+import { DirectiveLinks, DragSourceModelLinks, DnDItemModelLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
+
 # Preview Component
 
 ## Overview
 
 This model defines the contract for **custom drag preview components**.
-It ensures type-safety when passing draggable data (such as [`DragSourceData`](./drag-source.mdx) or [`DndTreeItem`](./dnd-item.mdx)) to a preview UI component.
+It ensures type-safety when passing draggable data (such as **{DragSourceModelLinks.Index}** or **{DnDItemModelLinks.Index}**) to a preview UI component.
 
 ---
 
@@ -42,10 +45,9 @@ export class ItemPreviewComponent implements PreviewComponent<DndTreeItem> {
 ```
 
 Here, `ItemPreviewComponent` implements `PreviewComponent` and strongly types its `data` input.
-This guarantees that only valid draggable data objects (like `DndTreeItem`) are passed to the preview UI.
+This guarantees that only valid draggable data objects (like <code>{DnDItemModelLinks.DnDTreeItem}</code>) are passed to the preview UI.
 
 ---
 
-## Related
-{/* - Used in [`BuilderBlockActionsDirective`](../directives/builder-actions.mdx) via `BlockData`
-- Used in [`BuilderBlockTemplateDirective`](../directives/templates/index.md#ngxdraggabletemplate) via `BlockTreeItem` */}
+## See Also
+<SeeAlso keys={['Drag Preview Component', 'DnD Item Model', 'Drag Source Model']} />

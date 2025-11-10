@@ -2,6 +2,8 @@
 sidebar_position: 2
 ---
 
+import SeeAlso from '@site/src/components/SeeAlso'
+
 # Drag Source
 
 ## Overview
@@ -66,7 +68,7 @@ export type DragSourceItem<T extends DragSourceData<any>> = T & {
 };
 ```
 
-An extended type of `DragSourceData` which includes an internal marker key (`__dragSource__`).
+An extended type of [`DragSourceData`](#dragsourcedatattype) which includes an internal marker key (`__dragSource__`).
 This ensures that an object is recognized as a valid drag source item by the utilities in this model.
 
 ---
@@ -100,7 +102,7 @@ export function isDragSourceItem<T extends DragSourceData<any> = DragSourceData<
 ): data is T
 ```
 
-Type guard that checks if a given object is a valid `DragSourceItem`.
+Type guard that checks if a given object is a valid [`DragSourceItem`](#dragsourceitemt).
 
 
 #### Example
@@ -113,5 +115,5 @@ if (isDragSourceItem(someData)) {
 
 ---
 
-## Related
-- Used in [`DraggableTemplateDirective`](../directives/templates/index.md#ngxdraggabletemplate) via `DragSourceData<TType>`
+## See Also
+<SeeAlso keys={['Drag Source Component', 'Drag Source List Component', 'Drag Source Template Directive']} />

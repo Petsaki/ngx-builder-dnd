@@ -2,6 +2,8 @@
 sidebar_position: 1
 ---
 
+import SeeAlso from '@site/src/components/SeeAlso'
+
 # Tree State
 
 ## Overview
@@ -44,7 +46,7 @@ Represents the **state of the tree** at any point in time.
 
 - **`data`**: The current tree structure (`TreeItem[]`).
 
-- **`lastAction`**: The last `TreeAction` applied (or `null` if none).
+- **`lastAction`**: The last [`TreeAction`](#treeaction) applied (or `null` if none).
 
 This is the ground state used across the drag-and-drop system.
 
@@ -103,10 +105,7 @@ type CustomTreeAction =
 ```
 :::
 
-
 ---
 
-
-## Related
-- Used in [`DropTargetBlockDirective`](../directives/drop-target-block.mdx) via `TreeAction`
-- Used in [`BuilderBlockTemplateDirective`](../directives/templates/index.md) via `TreeItem`
+## See Also
+<SeeAlso keys={['Tree State Service', 'Tree Utils']} />
