@@ -3,6 +3,8 @@ sidebar_position: 1
 ---
 
 import Usage from '@site/src/components/Usage';
+import { TreeStateModelLinks, DropOperationsLinks, PragmaticLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Drop List
 
@@ -11,7 +13,7 @@ import Usage from '@site/src/components/Usage';
 The `DropListDirective` directive turns any container element into a valid **drop zone** where draggable items can be placed.
 It powers the drag-and-drop experience by managing positioning, insertion, and event handling.
 
-You can also wrap `ngxDropList` in your own Angular component to create custom drop zone implementations tailored to your app's needs.
+You can also wrap `DropListDirective` in your own Angular component to create custom drop zone implementations tailored to your app's needs.
 
 <Usage selector="ngxDropList"/>
 
@@ -24,7 +26,7 @@ You can also wrap `ngxDropList` in your own Angular component to create custom d
 
 | Name                               | Description                                         |
 |------------------------------------|-----------------------------------------------------|
-| `T extends TreeItem<any>`          | Defines the type of items managed by the drop list. |
+| <code>T extends {TreeStateModelLinks.TreeItem}&lt;any&gt;</code>          | Defines the type of items managed by the drop list. |
 
 
 ### Inputs
@@ -32,10 +34,10 @@ You can also wrap `ngxDropList` in your own Angular component to create custom d
 | Name                                              | Default                                | Description                                                                                       |
 |---------------------------------------------------|----------------------------------------|---------------------------------------------------------------------------------------------------|
 | `list: T[]`                                      | `[]`                                   | The data model representing the draggable items inside the drop list.                             |
-| `createItem: (source: ElementDragPayload) => T`  | -                                      | A factory function used to create a new item when one is dropped.                                  |
+| <code>createItem: (source: {PragmaticLinks.ElementDragPayload}) => T</code>  | -                                      | A factory function used to create a new item when one is dropped.                                  |
 | `allowedItems: Array<string \| number>`         | -                                      | Defines which item types are allowed in this drop list.                                          |
 | `dropIndicatorHostRef: HTMLElement`              | -                                      | Host element for rendering the drop indicator.                                                   |
-| `operations: DropOperations`                     | `{ 'reorder-after': 'available' }`    | Configures which drag-and-drop operations are enabled in this zone.                               |
+| <code>operations: {DropOperationsLinks.DropOperations}</code>                     | `{ 'reorder-after': 'available' }`    | Configures which drag-and-drop operations are enabled in this zone.                               |
 
 ### Observables
 
@@ -57,3 +59,8 @@ You can also wrap `ngxDropList` in your own Angular component to create custom d
   <!-- List content -->
 </div>
 ```
+
+---
+
+## See Also
+<SeeAlso keys={['Drag List Component']} />

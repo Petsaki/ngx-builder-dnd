@@ -3,6 +3,8 @@ sidebar_position: 2
 ---
 
 import Usage from '@site/src/components/Usage';
+import { CoreLinks, DnDItemModelLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Drop Zone
 
@@ -11,7 +13,7 @@ import Usage from '@site/src/components/Usage';
 The `DropZoneDirective` makes an element into a **drop target** that can accept draggable tree items.
 Multiple instances can be used on the same page, each managing independent drop targets.
 
-It manages drag-over, drop, and cleanup behaviors using the underlying **`DropZone`** base class.
+It manages drag-over, drop, and cleanup behaviors using the underlying <code>{CoreLinks.DropZone}</code> base class.
 
 <Usage selector="ngxDropZone"/>
 
@@ -23,7 +25,7 @@ It manages drag-over, drop, and cleanup behaviors using the underlying **`DropZo
 
 | Name                                | Description                                         |
 |------------------------------------|-----------------------------------------------------|
-| `T extends DndTreeItem`      | The item type managed by this drop zone. Enables strong typing. |
+| <code>T extends {DnDItemModelLinks.DnDTreeItem}</code>      | The item type managed by this drop zone. Enables strong typing. |
 
 
 ### Inputs
@@ -43,3 +45,8 @@ It manages drag-over, drop, and cleanup behaviors using the underlying **`DropZo
   Drop items here
 </div>
 ```
+
+---
+
+## See Also
+<SeeAlso keys={['Base Drop Zone', 'Drop Zone Directive']} />

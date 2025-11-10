@@ -4,13 +4,15 @@ sidebar_position: 5
 
 import Usage from '@site/src/components/Usage';
 import RequiredDirectives from '@site/src/components/RequiredDirectives';
+import { DirectiveLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Hover Indicator
 
 ## Overview
 
 The `HoverIndicatorDirective` handles the hover state for a item.
-This directive manages hover styles and works together with the hover service, which allows other directives (like `DropIndicatorDirective`) to respond to hover changes.
+This directive manages hover styles and works together with the hover service, which allows other directives (like <code>{DirectiveLinks.DropIndicator}</code>) to respond to hover changes.
 
 <RequiredDirectives
   name="HoverIndicatorDirective"
@@ -46,3 +48,8 @@ This directive manages hover styles and works together with the hover service, w
   Hoverable item
 </div>
 ```
+
+---
+
+## See Also
+<SeeAlso keys={['Item Hover Service']} />

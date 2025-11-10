@@ -18,7 +18,8 @@ export const DragSourceModelLinks = {
 export const ItemActionModelLinks = {
   Index: <Link to="../models/item-action">Item Action</Link>,
   ItemAction: <Link to="../models/item-action#itemactiontactionid">ItemAction&lt;TActionId&gt;</Link>,
-  DefaultItemActions: <Link to="../models/item-action#defaultitemactiontype">DefaultItemActionType</Link>,
+  DefaultItemActionType: <Link to="../models/item-action#defaultitemactiontype">DefaultItemActionType</Link>,
+  DefaultItemActions: <Link to="../models/item-action#defaultitemactions">defaultItemActions</Link>,
 };
 
 export const DnDItemModelLinks = {
@@ -30,6 +31,10 @@ export const DropOperationsLinks = {
   DropOperations: <Link to="../models/drop-operations">DropOperations</Link>,
 };
 
+export const PreviewModelLinks = {
+  PreviewComponent: <Link to="../models/preview-component#previewcomponent">PreviewComponent</Link>,
+};
+
 // Directives
 export const DirectiveLinks = {
   BaseDropZone: <Link to="../directives/base-drop-zone">BaseDropZoneDirective</Link>,
@@ -37,8 +42,14 @@ export const DirectiveLinks = {
   DragDropZone: <Link to="../directives/drag-drop-zone">DragDropZoneDirective</Link>,
   DropList: <Link to="../directives/drop-list">DropListDirective</Link>,
   DropIndicator: <Link to="../directives/drop-indicator">DropIndicatorDirective</Link>,
+  AbstractItemActions: <Link to="../directives/abstract-item-actions">AbstractItemActionsDirective</Link>,
   ActionMenu: <Link to="../directives/action-menu">ActionMenuDirective</Link>,
 };
+
+// Components
+export const ComponentsLinks = {
+  DragSource: <Link to="../components/drag-source">DragSourceComponent</Link>,
+}
 
 // Core
 export const CoreLinks = {
@@ -53,4 +64,12 @@ export const PragmaticLinks = {
   DropTarget: <a target='_blank' href="https://atlassian.design/components/pragmatic-drag-and-drop/core-package/drop-targets#basic-usage">dropTargetForElements</a>,
   Draggable: <a target='_blank' href="https://atlassian.design/components/pragmatic-drag-and-drop/core-package/adapters/element/about#draggable">draggable</a>,
   Combine: <a target='_blank' href="https://atlassian.design/components/pragmatic-drag-and-drop/core-package/utilities#combine">combine</a>,
+  ElementDragPayload: <a target='_blank' href="https://atlassian.design/components/pragmatic-drag-and-drop/core-package/adapters/element/about#types">ElementDragPayload</a>,
 }
+
+// Template Guards
+
+export const ItemActionTemplateLinks = {
+  TemplateContext: <Link to="../template-guards/item-action#template-context">ItemActionTemplateContext</Link>,
+};
+

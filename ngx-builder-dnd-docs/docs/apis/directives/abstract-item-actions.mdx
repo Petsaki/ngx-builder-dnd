@@ -4,12 +4,14 @@ sidebar_position: 6
 
 import Usage from '@site/src/components/Usage';
 import RequiredDirectives from '@site/src/components/RequiredDirectives';
+import { DirectiveLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Abstract Item Actions
 
 :::tip **For advanced usage:**
 This directive is mainly for **advanced customization**.
-If you're not extending the builder's internal behavior, use [`ActionMenuDirective`](./action-menu.mdx) instead.
+If you're not extending the builder's internal behavior, use <code>{DirectiveLinks.ActionMenu}</code> instead.
 :::
 
 ## Overview
@@ -60,5 +62,10 @@ export class CustomItemActionDirective extends AbstractItemActionsDirective {
 }
 ```
 :::note Note
-For a real-world implementation, see [`ActionMenuDirective`](./action-menu.mdx), which extends this base directive with full UI and interaction logic.
+For a real-world implementation, see <code>{DirectiveLinks.ActionMenu}</code>, which extends this base directive with full UI and interaction logic.
 :::
+
+---
+
+## See Also
+<SeeAlso keys={['Item Action Model', 'Action Menu Directive', 'Item Actions Component', 'Item Action Template Directive']} />
