@@ -2,7 +2,7 @@
 sidebar_position: 3
 ---
 
-import { DragSourceModelLinks } from '@site/src/components/DocLinks';
+import { DragSourceModelLinks, TreeStateModelLinks } from '@site/src/components/DocLinks';
 import SeeAlso from '@site/src/components/SeeAlso'
 
 # DnD Item
@@ -60,7 +60,7 @@ export type DndTreeItem<
   Child extends DndItemData<any> = DndItemData<any>> = F & TreeItem<DndTreeItem<Child>>;
 ```
 
-A typed **tree node** that combines item data with a [`TreeItem`](./tree-state#treeitemt).
+A typed **tree node** that combines item data with a <code>{TreeStateModelLinks.TreeItem}</code>.
 This allows DnD items to form hierarchical structures inside the builder tree.
 
 ---
