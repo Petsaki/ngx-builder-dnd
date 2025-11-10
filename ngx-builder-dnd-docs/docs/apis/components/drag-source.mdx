@@ -3,13 +3,15 @@ sidebar_position: 2
 ---
 
 import Usage from '@site/src/components/Usage';
+import { PragmaticLinks, DragSourceModelLinks, ComponentsLinks, PreviewModelLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Drag Source
 
 :::tip
 Before using this component, make sure you are familiar with the concepts of
 [Pragmatic Drag and Drop](https://atlassian.design/components/pragmatic-drag-and-drop/).
-This component builds directly on top of **`draggable`** and **`dropTargetForElements`** from Atlassian's library.
+This component builds directly on top of **<code>{PragmaticLinks.Draggable}</code>** and **<code>{PragmaticLinks.DropTarget}</code>** from Atlassian's library.
 :::
 
 ## Overview
@@ -39,9 +41,9 @@ This component supports:
 
 | Name                                                                 | Default | Description                                                                                                         |
 |----------------------------------------------------------------------|----------|---------------------------------------------------------------------------------------------------------------------|
-| `dragSource: DragSourceData<TType>`                                  | -        | The draggable item data. Usually includes `type` (identifier) and `icon` (visual representation).                   |
-| `customTemplate: TemplateRef<{ $implicit: DragSourceData<TType> }>`  | -        | Custom Angular template for rendering the draggable item. Falls back to the default template if not provided.       |
-| <code>customPreviewComponent: Type&lt;PreviewComponent&lt;DragSourceData&lt;TType&gt;&gt;&gt;</code> | - | A custom component used as the drag preview. Defaults to `DragItemPreviewComponent`.                                |
+| <code>dragSource: {DragSourceModelLinks.DragSourceDataWithoutGeneric}&lt;[TType](#type-parameters)></code>                                  | -        | The draggable item data. Usually includes `type` (identifier) and `icon` (visual representation).                   |
+| <code>customTemplate: TemplateRef&lt;&#123; $implicit: {DragSourceModelLinks.DragSourceDataWithoutGeneric}&lt;[TType](#type-parameters)> }</code>  | -        | Custom Angular template for rendering the draggable item. Falls back to the default template if not provided.       |
+| <code>customPreviewComponent: Type&lt;{PreviewModelLinks.PreviewComponent}&lt;{DragSourceModelLinks.DragSourceDataWithoutGeneric}&lt;[TType](#type-parameters)&gt;&gt;&gt;</code> | - | A custom component used as the drag preview. Defaults to <code>{ComponentsLinks.DragPreview}</code>.                                |
 | `useBrowserPreview: boolean \| string`                               | `false`  | When `true`, uses the browser's native drag preview. When `false`, uses the default or a custom preview component.  |
 
 ---
@@ -57,7 +59,7 @@ This component supports:
 ```
 
 - Renders the item with the **default template** (icon inside a span).
-- Uses the default preview component (`DragPreviewComponent`) when dragging.
+- Uses the default preview component (<code>{ComponentsLinks.DragPreview}</code>) when dragging.
 
 ### Custom Preview Component
 
@@ -75,6 +77,4 @@ This component supports:
 ---
 
 ## See Also
-
-- [`Drop Zone`](./) - Component that defines where draggable items can be dropped.
-- [`Drag Item Preview`](./) - Default component used to render drag previews.
+<SeeAlso keys={['Drag Source Model', 'Drag Source List Component', 'Drag Source Template Directive']} />

@@ -3,6 +3,8 @@ sidebar_position: 6
 ---
 
 import Usage from '@site/src/components/Usage';
+import { DirectiveLinks, ItemActionModelLinks, ItemActionTemplateLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Item Actions
 
@@ -13,7 +15,7 @@ You usually won't need to reference it directly in your code.
 
 ## Overview
 
-The `ItemActionsComponent` renders contextual **action buttons** for the items with the directives: [`DroZoneDirective`](../directives/drop-zone.mdx) and [`DragDroZoneDirective`](../directives/drag-drop-zone.mdx), including a **drag handle** and an optional **settings menu**.
+The `ItemActionsComponent` renders contextual **action buttons** for the items with the directives: <code>{DirectiveLinks.DropZone}</code> and <code>{DirectiveLinks.DragDropZone}</code>, including a **drag handle** and an optional **settings menu**.
 It supports projecting **custom templates** for drag, settings, and action buttons.
 
 <Usage selector="ngx-item-actions"/>
@@ -21,6 +23,12 @@ It supports projecting **custom templates** for drag, settings, and action butto
 ---
 
 ## API Reference
+
+### Type Parameters
+
+| Name    | Description                                           |
+|---------|-------------------------------------------------------|
+| `TActionId extends string` | The action ID type used for buttons. Extendable via string unions. |
 
 ### Inputs
 
@@ -30,17 +38,17 @@ It supports projecting **custom templates** for drag, settings, and action butto
 | `inlineActionsInput: boolean`                                        | `false`  | If `true`, renders the action buttons inline.                               |
 | `showDragHandle: boolean`                                            | `true`   | Toggles the visibility of the drag handle button.                           |
 | `showSettingsButton: boolean`                                        | `true`   | Toggles the visibility of the settings menu button.                         |
-| `actionButtons: ItemAction<TActionId>[]`                             | -        | Array of action definitions for the settings menu.                          |
+| <code>actionButtons: {ItemActionModelLinks.ItemActionWithoutGeneric}&lt;[TActionId](#type-parameters)>[]</code>                             | -        | Array of action definitions for the settings menu.                          |
 | `dragButtonTemplate: TemplateRef<any>`                               | -        | Optional custom template for the drag button.                               |
 | `settingsButtonTemplate: TemplateRef<any>`                           | -        | Optional custom template for the settings button.                           |
-| `actionButtonTemplate: TemplateRef<ItemActionTemplateContext<TActionId>>` | - | Optional custom template for menu action buttons.                           |
+| <code>actionButtonTemplate: TemplateRef&lt;{ItemActionTemplateLinks.TemplateContext}&lt;[TActionId](#type-parameters)>></code> | - | Optional custom template for menu action buttons.                           |
 
 
 ### Outputs
 
 | Name                                 | Description                                           |
 |--------------------------------------|-------------------------------------------------------|
-| `actionTriggered: EventEmitter<TActionId>` | Emits the ID of the action button clicked by the user. |
+| <code>actionTriggered: EventEmitter&lt;[TActionId](#type-parameters)></code> | Emits the ID of the action button clicked by the user. |
 
 ---
 
@@ -82,7 +90,4 @@ It supports projecting **custom templates** for drag, settings, and action butto
 ---
 
 ## See Also
-
-- [`DragSourceComponent`](./drag-source.mdx) - Providing drag-and-drop behavior for items.
-- [`DragListComponent`](./drag-list.mdx) - Managing droppable item lists.
-- [`DragPreviewComponent`](./drag-preview.mdx) - Default drag preview used when dragging items.
+<SeeAlso keys={['Item Action Model', 'Abstract Item Actions Directive', 'Action Menu Directive', 'Item Action Template Directive']} />

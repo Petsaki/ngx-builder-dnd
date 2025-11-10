@@ -3,6 +3,8 @@ sidebar_position: 5
 ---
 
 import Usage from '@site/src/components/Usage';
+import { PragmaticLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Drop Indicator
 
@@ -31,7 +33,7 @@ It renders a styled line that indicates the exact drop position (before, after, 
 
 | Name           | Default | Description                                                                 |
 |----------------|---------|-----------------------------------------------------------------------------|
-| `edge: Edge`   | -       | The drop edge where the indicator should be shown (`top`, `bottom`, `left`, `right`). |
+| <code>edge: {PragmaticLinks.Edge}</code>   | -       | The drop edge where the indicator should be shown (`top`, `bottom`, `left`, `right`). |
 | `gap: string`  | -       | Gap size used to calculate the line's offset.                                |
 
 ---
@@ -46,6 +48,4 @@ This will render a **horizontal drop indicator** above the target item.
 ---
 
 ## See Also
-
-- [`DragSourceComponent`](./drag-source.mdx) - TItems that can be dragged and trigger drop indicators.
-- [`DragListComponent`](./drag-list.mdx) - The drag list that manages lists of items and hosts indicators.
+<SeeAlso keys={['Drop Indicator Model', 'Drop Indicator Directive']} />

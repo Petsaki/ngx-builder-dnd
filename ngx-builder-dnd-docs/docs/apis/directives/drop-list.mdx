@@ -33,8 +33,8 @@ You can also wrap `DropListDirective` in your own Angular component to create cu
 
 | Name                                              | Default                                | Description                                                                                       |
 |---------------------------------------------------|----------------------------------------|---------------------------------------------------------------------------------------------------|
-| `list: T[]`                                      | `[]`                                   | The data model representing the draggable items inside the drop list.                             |
-| <code>createItem: (source: {PragmaticLinks.ElementDragPayload}) => T</code>  | -                                      | A factory function used to create a new item when one is dropped.                                  |
+| <code>list: [T](#type-parameters)[]</code>                                      | `[]`                                   | The data model representing the draggable items inside the drop list.                             |
+| <code>createItem: (source: {PragmaticLinks.ElementDragPayload}) => [T](#type-parameters)</code>  | -                                      | A factory function used to create a new item when one is dropped.                                  |
 | `allowedItems: Array<string \| number>`         | -                                      | Defines which item types are allowed in this drop list.                                          |
 | `dropIndicatorHostRef: HTMLElement`              | -                                      | Host element for rendering the drop indicator.                                                   |
 | <code>operations: {DropOperationsLinks.DropOperations}</code>                     | `{ 'reorder-after': 'available' }`    | Configures which drag-and-drop operations are enabled in this zone.                               |

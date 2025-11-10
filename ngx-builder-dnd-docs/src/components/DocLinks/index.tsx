@@ -12,12 +12,14 @@ export const TreeStateModelLinks = {
 export const DragSourceModelLinks = {
   Index: <Link to="../models/drag-source">Drag Source</Link>,
   DragSourceData: <Link to="../models/drag-source#dragsourcedatattype">DragSourceData&lt;TType&gt;</Link>,
+  DragSourceDataWithoutGeneric: <Link to="../models/drag-source#dragsourcedatattype">DragSourceData</Link>,
   DragState: <Link to="../models/drag-source#dragstate">DragState</Link>,
 };
 
 export const ItemActionModelLinks = {
   Index: <Link to="../models/item-action">Item Action</Link>,
   ItemAction: <Link to="../models/item-action#itemactiontactionid">ItemAction&lt;TActionId&gt;</Link>,
+  ItemActionWithoutGeneric: <Link to="../models/item-action#itemactiontactionid">ItemAction</Link>,
   DefaultItemActionType: <Link to="../models/item-action#defaultitemactiontype">DefaultItemActionType</Link>,
   DefaultItemActions: <Link to="../models/item-action#defaultitemactions">defaultItemActions</Link>,
 };
@@ -49,6 +51,7 @@ export const DirectiveLinks = {
 // Components
 export const ComponentsLinks = {
   DragSource: <Link to="../components/drag-source">DragSourceComponent</Link>,
+  DragPreview: <Link to="../components/drag-preview">DragPreviewComponent</Link>,
 }
 
 // Core
@@ -75,4 +78,9 @@ export const ItemActionTemplateLinks = {
 
 export const DropListTemplateLinks = {
   TemplateContext: <Link to="../template-guards/drop-list#context">DropListTemplateContext</Link>,
+};
+
+export const DragSourceTemplateLinks = {
+  Index: <Link to="../template-guards/drag-source">DragSourceTemplateDirective</Link>,
+  TemplateContext: <Link to="../template-guards/drag-source#context">DragSourceTemplateContext</Link>,
 };

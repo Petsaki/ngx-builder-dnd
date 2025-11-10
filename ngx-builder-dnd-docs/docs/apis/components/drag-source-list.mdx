@@ -3,20 +3,22 @@ sidebar_position: 3
 ---
 
 import Usage from '@site/src/components/Usage';
+import { DragSourceModelLinks, ComponentsLinks, PreviewModelLinks, DragSourceTemplateLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
 
 # Drag Source List
 
 ## Overview
 
 The `DragSourceListComponent` is a wrapper that renders a **list of draggable items**.
-It simplifies working with multiple [`DragSourceComponent`](./drag-source.mdx) instances and supports custom templates and previews.
+It simplifies working with multiple <code>{ComponentsLinks.DragSource}</code> instances and supports custom templates and previews.
 
-- Renders a list of draggable items from an array of `DragSourceData<TType>`.
+- Renders a list of draggable items from an array of <code>{DragSourceModelLinks.DragSourceData}</code>.
 - Provides inputs for:
   - `customTemplate` (to define how each item looks).
   - `customPreviewComponent` (to override the drag preview).
   - `useBrowserPreview` (whether to use the browser's native drag preview).
-- Delegates rendering of each individual item to [`DragSourceComponent`](./drag-source.mdx).
+- Delegates rendering of each individual item to <code>{ComponentsLinks.DragSource}</code>.
 
 <Usage selector="ngx-drag-source-list"/>
 
@@ -28,8 +30,8 @@ It simplifies working with multiple [`DragSourceComponent`](./drag-source.mdx) i
 
 | Name                                                        | Default | Description                                                                                  |
 |-------------------------------------------------------------|---------|----------------------------------------------------------------------------------------------|
-| `dragSourceList: DragSourceData<TType>[]`               | -       | The array of items to render as draggable.                                                   |
-| `customPreviewComponent: Type<PreviewComponent<DragSourceData<TType>>>` | -       | A custom Angular component used for drag preview.                                           |
+| <code>dragSourceList: {DragSourceModelLinks.DragSourceData}[]</code>               | -       | The array of items to render as draggable.                                                   |
+| <code>customPreviewComponent: Type&lt;{PreviewModelLinks.PreviewComponent}&lt;{DragSourceModelLinks.DragSourceData}&gt;&gt;</code> | -       | A custom Angular component used for drag preview.                                           |
 | `useBrowserPreview: boolean \| string`                     | -       | If `true`, uses the native browser drag preview instead of a custom one.                    |
 
 ---
@@ -46,12 +48,10 @@ It simplifies working with multiple [`DragSourceComponent`](./drag-source.mdx) i
 </ngx-drag-source-list>
 ```
 - `items` is an array of drag source data.
-- The `ngxDragSourceTemplate` directive provides type-safe access to each `item`.
+- The `ngxDragSourceTemplate` ({DragSourceTemplateLinks.Index}) provides type-safe access to each `item`.
 - You can override how each item looks inside the list.
 
 ---
 
 ## See Also
-
-- [`DragSourceComponent`](./drag-source.mdx) - The component used for rendering each individual draggable item.
-- [`DragPreviewComponent`](./drag-preview.mdx) - Default preview component used when no custom preview is provided.
+<SeeAlso keys={['Drag Source Model', 'Drag Source Component', 'Drag Source Template Directive']} />
