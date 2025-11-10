@@ -73,3 +73,6 @@ export const ItemActionTemplateLinks = {
   TemplateContext: <Link to="../template-guards/item-action#template-context">ItemActionTemplateContext</Link>,
 };
 
+export const DropListTemplateLinks = {
+  TemplateContext: <Link to="../template-guards/drop-list#context">DropListTemplateContext</Link>,
+};

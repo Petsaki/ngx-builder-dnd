@@ -3,14 +3,15 @@ sidebar_position: 1
 ---
 
 import Usage from '@site/src/components/Usage';
+import { DirectiveLinks, DnDItemModelLinks, PragmaticLinks, DropListTemplateLinks } from '@site/src/components/DocLinks';
 import SeeAlso from '@site/src/components/SeeAlso'
 
 # Drag List
 
 ## Overview
 
-A **droppable container** that manages and renders a list of draggable items.
-Integrates with the drag-and-drop system and the `TreeStateService`.
+The `DragListComponent` is a **wrapper component** built on top of the <code>{DirectiveLinks.DropList}</code>.
+It provides a ready-to-use structure for rendering and managing a list of draggable items within the builder's tree system.
 
 <Usage selector="ngx-drag-list"/>
 
@@ -22,17 +23,17 @@ Integrates with the drag-and-drop system and the `TreeStateService`.
 
 | Name                                | Description                                           |
 |------------------------------------|-------------------------------------------------------|
-| `T extends DndTreeItem`      | Defines the type of items the list can contain.   |
+| <code>T extends {DnDItemModelLinks.DnDTreeItem}</code>     | Defines the type of items the list can contain.   |
 
 
 ### Inputs
 
 | Name                                                   | Default | Description                                                                 |
 |--------------------------------------------------------|---------|-----------------------------------------------------------------------------|
-| `list: T[]`                                            | `[]`    | The list of draggable items to render inside the list container.            |
-| `createItem: (source: ElementDragPayload) => T`        | -       | Factory function that creates a new item (`DndTreeItem`). |
+| <code>list: [T](#type-parameters)[]</code>                                            | `[]`    | The list of draggable items to render inside the list container.            |
+| <code>createItem: (source: {PragmaticLinks.ElementDragPayload}) => [T](#type-parameters)</code>        | -       | Factory function that creates a new item (<code>{DnDItemModelLinks.DnDTreeItem}</code>). |
 | `allowedItems: Array<string \| number> \| undefined`   | -       | Restricts which item types can be dropped into the list.                    |
-| `contentTemplate: TemplateRef<DropListTemplateContext<T>>` | - | Required template used to render the list items. Must use `ngxDropListTemplate`. |
+| <code>contentTemplate: TemplateRef&lt;{DropListTemplateLinks.TemplateContext}&lt;[T](#type-parameters)>></code> | - | Required template used to render the list items. Must use `ngxDropListTemplate`. |
 | `emptyTemplate: TemplateRef<any>`                      | -       | Optional template to render when the list is empty.                         |
 
 ---
@@ -92,8 +93,4 @@ Integrates with the drag-and-drop system and the `TreeStateService`.
 ---
 
 ## See Also
-<SeeAlso keys={['Drag Source Template Directive']} />
-- [`ngxDragSourceTemplate`](../template-guards/drag-source.mdx) - Directive for projecting custom templates into the drop zone.
-- [`ngxBuilderDropZone`](../directives/drop-zone) - Directive that powers the droppable behavior of this component.
-- [`BuilderBlocksSandbox`](../services/builder-blocks-sandbox) - Service that manages the block tree state.
-- [`DropTargetBase`](../bases/drop-target-base) - Base class that provides the underlying drop target functionality.
+<SeeAlso keys={['Drop List Directive', 'Drop List Template Directive']} />
