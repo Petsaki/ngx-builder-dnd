@@ -2,17 +2,22 @@ import { TreeItem } from './tree-state.model';
 
 const dndItemKey = '__dndItem__' as const;
 
+/** The base data for a drag-and-drop item. */
 export type DndItemData<TType> = {
+  /** Type identifier of the item. */
   type: TType;
+  /** Optional icon displayed in preview mode. */
   previewIcon?: string;
 };
 
-export type DndItem<T extends DndTreeItem> = T & {
+type DndItem<T extends DndTreeItem> = T & {
   [dndItemKey]: true;
 };
 
+/** Represents a tree item with drag-and-drop metadata. */
 export type DndTreeItem<F extends DndItemData<any> = DndItemData<any>, Child extends DndItemData<any> = DndItemData<any>> = F & TreeItem<DndTreeItem<Child>>;
 
+/** Creates a DnD item with a hidden identifying property. */
 export function getDndItem<T extends DndTreeItem>(item: T): DndItem<T> & Record<string, unknown> {
   const copy = { ...item } as DndItem<T> & Record<string, unknown>;
 
@@ -26,6 +31,7 @@ export function getDndItem<T extends DndTreeItem>(item: T): DndItem<T> & Record<
   return copy;
 }
 
+/** Checks if a given object is a valid DnD item. */
 export function isDndItem(data: unknown): data is DndTreeItem {
   return data[dndItemKey] === true;
 }

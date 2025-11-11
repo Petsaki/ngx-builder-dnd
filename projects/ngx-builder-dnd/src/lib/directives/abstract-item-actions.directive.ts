@@ -6,10 +6,28 @@ import { DropZoneDirective } from './drop-zone.directive';
 import { ItemSelectionService } from '../services/item-selection.service';
 import { Subject, takeUntil } from 'rxjs';
 
+/**
+ * Base directive for managing item actions (e.g., edit, delete, clone) on drag/drop items.
+ *
+ * This directive listens to hover state and double-click events, showing or hiding
+ * the associated UI component. It must be extended by a concrete directive that
+ * implements `showComponent()` and `hideComponent()`.
+ *
+ * **Important:** This directive requires the following providers on the same element:
+ *  - `HoverIndicatorDirective`
+ *  - Either `DragDropZoneDirective` or `DropZoneDirective`
+ *
+ * If any of these are missing, an error will be thrown at runtime.
+ *
+ * ### Example:
+ * For a concrete example of usage, see `ActionMenuDirective`,
+ * which extends this abstract directive.
+ */
 @Directive()
 export abstract class AbstractItemActionsDirective implements OnInit, OnDestroy {
   protected _disabledDbClick = false;
 
+  /** Enable/Disable double-click selection */
   @Input('disabledDbClick')
   get disabledDbClick(): boolean {
     return this._disabledDbClick;
@@ -27,6 +45,7 @@ export abstract class AbstractItemActionsDirective implements OnInit, OnDestroy 
   }
 
   protected removeDblClickListener?: () => void;
+  /** Reference to the associated drag/drop directive (DragDropZone or DropZone). */
   protected zoneDirective: DragDropZoneDirective<DndTreeItem> | DropZoneDirective<DndTreeItem>;
 
   protected readonly _destroy$ = new Subject<void>();
@@ -52,6 +71,7 @@ export abstract class AbstractItemActionsDirective implements OnInit, OnDestroy 
     this.setDbClickListener();
   }
 
+  /** Subscribes to hover state and shows/hides the component accordingly. */
   ngOnInit(): void {
     this.hoverIndicatorDirective.isHovered$.pipe(takeUntil(this._destroy$)).subscribe((isHovered) => {
       if (isHovered) {
@@ -64,6 +84,7 @@ export abstract class AbstractItemActionsDirective implements OnInit, OnDestroy 
     this.onInit();
   }
 
+  /** Attaches a double-click listener for item selection. */
   setDbClickListener(): void {
     this.removeDblClickListener = this.renderer.listen(this.el.nativeElement, 'dblclick', (event: MouseEvent) => {
       event.stopPropagation();
@@ -71,11 +92,15 @@ export abstract class AbstractItemActionsDirective implements OnInit, OnDestroy 
     });
   }
 
+  /** Show the action UI component */
   protected abstract showComponent(): void;
+  /** Hide the action UI component */
   protected abstract hideComponent(): void;
 
+  /** Optional hook for subclasses during OnInit. */
   protected onInit(): void {}
 
+  /** Optional hook for subclasses during OnDestroy. */
   protected onDestroy(): void {}
 
   ngOnDestroy(): void {

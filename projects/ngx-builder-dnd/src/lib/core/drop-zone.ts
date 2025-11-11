@@ -4,6 +4,10 @@ import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { BaseDropZone } from './base-drop-zone';
 import { DropOperations } from '../models/drop-operations.model';
 
+/**
+ * Abstract drop zone for non-draggable tree items.
+ * Extends BaseDropZone and provides drop-only behavior.
+ */
 export abstract class DropZone<T extends DndTreeItem> extends BaseDropZone<T> {
   abstract override allowedItems: Array<string | number> | undefined;
 

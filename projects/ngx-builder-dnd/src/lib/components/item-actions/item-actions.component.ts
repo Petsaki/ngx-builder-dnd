@@ -4,6 +4,20 @@ import { ItemAction } from '../../models/item-action.model';
 import { ItemActionTemplateContext } from '../../template-guards/item-action-template.directive';
 import { isTouchDevice } from '../../utils/device.utils';
 
+/**
+ * Displays a set of action buttons for an item, such as edit, delete, or custom actions.
+ *
+ * Supports inline or floating display, optional drag handle, and touch-friendly settings menu.
+ *
+ * ### Example:
+ * ```html
+ * <ngx-item-actions
+ *   [show]="true"
+ *   [showDragHandle]="true"
+ *   [showSettingsButton]="false">
+ * </ngx-item-actions>
+ * ```
+ */
 @Component({
   selector: 'ngx-item-actions',
   templateUrl: './item-actions.component.html',
@@ -12,15 +26,24 @@ import { isTouchDevice } from '../../utils/device.utils';
   animations: [ItemActionsAnimation],
 })
 export class ItemActionsComponent<TActionId extends string> implements OnChanges {
+  /** Whether the action buttons are visible. */
   @Input() show = false;
+  /** Whether actions are displayed inline. */
   @Input() inlineActionsInput = false;
+  /** Whether to show the drag handle. */
   @Input() showDragHandle = true;
+  /** Whether to show the settings button. */
   @Input() showSettingsButton = true;
+  /** Array of item actions to display inside settings menu. */
   @Input() actionButtons: ItemAction<TActionId>[];
+  /** Template for custom drag button. */
   @Input() dragButtonTemplate?: TemplateRef<any>;
+  /** Template for custom settings button. */
   @Input() settingsButtonTemplate?: TemplateRef<any>;
+  /** Template for custom action buttons inside settings menu. */
   @Input() actionButtonTemplate?: TemplateRef<ItemActionTemplateContext<TActionId>>;
 
+  /** Emits the id of the action triggered by the user. */
   @Output() actionTriggered = new EventEmitter<TActionId>();
 
   @ViewChild('dragButton', { static: false, read: ElementRef }) dragButtonRef: ElementRef<HTMLButtonElement>;

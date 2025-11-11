@@ -2,6 +2,16 @@ import { ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChanges } f
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { edgeStyles, edgeToOrientationMap, Orientation, orientationStyles } from '../../models/drop-indicator.model';
 
+/**
+ * Displays a visual indicator for valid drop positions during drag-and-drop operations.
+ *
+ * Adjusts its orientation and positioning dynamically based on the current edge.
+ *
+ * Example:
+ * ```html
+ * <ngx-drop-indicator [edge]="'top'" [gap]="'4px'"></ngx-drop-indicator>
+ * ```
+ */
 @Component({
   selector: 'ngx-drop-indicator',
   templateUrl: './drop-indicator.component.html',

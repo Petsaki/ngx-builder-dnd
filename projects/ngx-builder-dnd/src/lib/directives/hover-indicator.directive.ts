@@ -6,6 +6,25 @@ import { DndTreeItem } from '../models/dnd-item.model';
 import { ItemHoverService } from '../services/item-hover.service';
 import { DropZoneDirective } from './drop-zone.directive';
 
+/**
+ * Visually responds to **hover and selection events**
+ * within drag-and-drop lists or zones.
+ *
+ * It works in coordination with `ItemHoverService` and `ItemSelectionService`
+ * to apply CSS classes when an element is hovered or selected.
+ *
+ * **Important:** This directive requires the following providers on the same element:
+ *  - Either `DragDropZoneDirective` or `DropZoneDirective`
+ *
+ * If any of these are missing, an error will be thrown at runtime.
+ *
+ * ### Example:
+ * ```html
+ * <div [ngxDragDropZone]="item" ngxHoverIndicator>
+ *   Hoverable item
+ * </div>
+ * ```
+ */
 @Directive({
   selector: '[ngxHoverIndicator]',
 })
@@ -46,6 +65,7 @@ export class HoverIndicatorDirective implements OnInit, OnDestroy {
 
     this.subscribeToItemSelection();
 
+    // Observe hover events and apply classes accordingly
     this.hoverService.hovered$.pipe(takeUntil(this._destroy$)).subscribe((hoveredEl) => {
       const isHovered = hoveredEl === this.el.nativeElement;
 
@@ -58,6 +78,7 @@ export class HoverIndicatorDirective implements OnInit, OnDestroy {
     });
   }
 
+  /** Subscribes to item selection state changes to apply active styling. */
   subscribeToItemSelection(): void {
     this.itemSelectionService.selectedItem$.pipe(takeUntil(this._destroy$)).subscribe((selectedItem) => {
       if (selectedItem?.itemId === this.zoneDirective.item.id) {
@@ -72,6 +93,7 @@ export class HoverIndicatorDirective implements OnInit, OnDestroy {
     });
   }
 
+  /** Clears the hover visual state if the element is not selected. */
   private clearHoverState(): void {
     if (!this.isSelected) {
       this.renderer.removeClass(this.element, this.hoverClass);

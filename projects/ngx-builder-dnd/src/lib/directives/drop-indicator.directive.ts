@@ -8,12 +8,33 @@ import { DropZoneDirective } from './drop-zone.directive';
 import { DropListDirective } from './drop-list.directive';
 import { TreeItem } from '../models/tree-state.model';
 
+/**
+ * Displays a visual **drop indicator** when an item is dragged over a compatible drop zone.
+ *
+ * **Important:** This directive requires the following providers on the same element:
+ *  - Either `DragDropZoneDirective` or `DropZoneDirective` or `DropListDirective`
+ *
+ *  If any of these are missing, an error will be thrown at runtime.
+ *
+ * ### Example:
+ * ```html
+ * <div
+ *  [ngxDragDropZone]="item"
+ *  ngxDropIndicator
+ * >
+ *  Draggable item with drop indicator
+ * </div>
+ * ```
+ */
 @Directive({
   selector: '[ngxDropIndicator]',
 })
 export class DropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
+  /** Optional container where the drop indicator component should be created. */
   @Input() customContainer?: ViewContainerRef;
+  /** Optional element container to which the drop indicator's DOM node will be appended. */
   @Input() customElementContainer?: HTMLElement;
+  /** Custom CSS class applied to the drop indicator element. */
   @Input() customDropIndicatorClass?: string;
 
   private zoneDirective: DragDropZoneDirective<DndTreeItem> | DropZoneDirective<DndTreeItem> | DropListDirective<TreeItem<any>>;
@@ -31,6 +52,10 @@ export class DropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
     @Optional() @Self() private dropListDirective?: DropListDirective<TreeItem<any>>,
   ) {}
 
+  /**
+   * On init, detects which directive this indicator should attach to and starts
+   * observing its drag-over state.
+   */
   ngOnInit(): void {
     this.zoneDirective = this.dragDropZoneDirective ?? this.dropZoneDirective ?? this.dropListDirective;
 
@@ -50,6 +75,10 @@ export class DropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
     }
   }
 
+  /**
+   * Observes the drag/drop state from the parent directive.
+   * Displays or removes the indicator based on current drag-over state.
+   */
   private observeDropState(): void {
     if (!this.zoneDirective) return;
 
@@ -62,6 +91,10 @@ export class DropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
     });
   }
 
+  /**
+   * Creates or updates the drop indicator component,
+   * positioning it according to the closest edge of the drop target.
+   */
   private showDropIndicator(edge: Edge): void {
     if (this.indicatorRef) {
       this.indicatorRef.setInput('edge', edge);
@@ -91,6 +124,7 @@ export class DropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
     this.indicatorRef.setInput('gap', '0px');
   }
 
+  /** Removes the drop indicator component and cleans up its reference. */
   private removeDropIndicator(): void {
     this.indicatorRef?.destroy();
     this.indicatorRef = undefined;

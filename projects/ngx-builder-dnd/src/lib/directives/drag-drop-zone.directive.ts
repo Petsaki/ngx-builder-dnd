@@ -4,6 +4,28 @@ import { Subscription } from 'rxjs';
 import { DragDropZone } from '../core/drag-drop-zone';
 import { PreviewComponent } from '../models/preview-component.model';
 
+/**
+ * Defines a draggable zone for tree items within the drag-and-drop `DragListComponent`.
+ *
+ * Manages drag handles, item previews, and allowed item types, and automatically applies
+ * visual classes while an item is being dragged.
+ *
+ * **Important:** This directive requires the following input
+ *  - `item` input representing the draggable data.
+ *
+ * If the `item` is not provided, an error will be thrown at runtime.
+ *
+ * ### Example:
+ *
+ * ```html
+ * <div
+ *  [ngxDragDropZone]="myItem"
+ *  [allowedItems]="['text', 'image']"
+ * >
+ *  Draggable and droppable item
+ * </div>
+ * ```
+ */
 @Directive({
   selector: '[ngxDragDropZone]',
 })
@@ -52,6 +74,10 @@ export class DragDropZoneDirective<T extends DndTreeItem> extends DragDropZone<T
     this.monitorDragState();
   }
 
+  /**
+   * Subscribes to drag state changes and toggles the CSS class
+   * indicating whether this element is currently being dragged.
+   */
   private monitorDragState(): void {
     const sub = this.isDragging$.subscribe((state) => {
       if (state) {
@@ -64,6 +90,10 @@ export class DragDropZoneDirective<T extends DndTreeItem> extends DragDropZone<T
     this.subs.add(sub);
   }
 
+  /**
+   * Combines drag and drop functionality after view initialization.
+   * Optionally accepts a custom drag handle element.
+   */
   ngAfterViewInit(): void {
     this.cleanup = this.combineDragDrop(this.handle);
   }

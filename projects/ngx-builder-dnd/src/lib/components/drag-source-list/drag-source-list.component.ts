@@ -4,26 +4,21 @@ import { DragSourceTemplateDirective } from '../../template-guards/drag-source-t
 import { PreviewComponent } from '../../models/preview-component.model';
 
 /**
- * DragSourceListComponent
+ * Renders a list of draggable sources with optional custom templates and previews.
  *
- * This component renders a list of draggable items.
  *
- * Usage:
- * You can project a custom template for each draggable item using an `<ng-template>`
- * with the structural directive `ngxDragSourceTemplate`. The directive provides the item
- * context as `$implicit`.
- *
- * Example:
- * ```
+ * ### Example:
+ * ```html
  * <ngx-drag-source-list [dragSourceList]="items">
  *   <ng-template [ngxDragSourceTemplate]="items" let-item>
- *     <div>{{ item.label }}</div>
+ *     <div class="custom-drag-source">
+ *       {{ item.label }}
+ *     </div>
  *   </ng-template>
  * </ngx-drag-source-list>
  * ```
  *
- * The `ngxDragSourceTemplate` directive is required to register the template and allows
- * type-safe contextual access to each draggable item.
+ * Provides contextual typing for each drag source through `ngxDragSourceTemplate`.
  */
 @Component({
   selector: 'ngx-drag-source-list',

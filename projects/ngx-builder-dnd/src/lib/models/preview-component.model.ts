@@ -10,7 +10,6 @@ import { DragSourceData } from './drag-source.model';
 export interface PreviewComponent<T extends DragSourceData<any> | DndTreeItem> {
   /**
    * The draggable data for this preview.
-   * This must be provided by the library.
    */
   data: T;
 }

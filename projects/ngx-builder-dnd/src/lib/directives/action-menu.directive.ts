@@ -28,12 +28,38 @@ import { ItemActionTemplateContext } from '../template-guards/item-action-templa
 import { ItemHoverService } from '../services/item-hover.service';
 import { isTouchDevice } from '../utils/device.utils';
 
+/**
+ * Renders an action menu for a drag/drop item.
+ *
+ * Extends `AbstractItemActionsDirective` to provide a ready-to-use component
+ * for triggering actions like edit, clone, or delete. Handles hover state,
+ * double-click selection, and optional drag handle restrictions.
+ *
+ * **Important:** This directive requires the following providers on the same element:
+ *  - `HoverIndicatorDirective`
+ *  - Either `DragDropZoneDirective` or `DropZoneDirective`
+ *
+ * If any of these are missing, an error will be thrown at runtime.
+ *
+ * ### Example:
+ *
+ * ```html
+ * <div
+ *   [ngxDragDropZone]="item"
+ *   ngxHoverIndicator
+ *   ngxActionMenu
+ * >
+ *   Item with actions
+ * </div>
+ * ```
+ */
 @Directive({
   selector: '[ngxActionMenu]',
 })
 export class ActionMenuDirective<TActionId extends string = DefaultItemActionType> extends AbstractItemActionsDirective implements OnInit, AfterViewInit, OnDestroy {
   private _inlineActionsInput = true;
 
+  /** Whether actions are displayed inline */
   @Input('inlineActionsInput')
   get inlineActionsInput(): boolean {
     return this._inlineActionsInput;
@@ -45,6 +71,7 @@ export class ActionMenuDirective<TActionId extends string = DefaultItemActionTyp
 
   private _restrictDragToHandle = false;
 
+  /** Restrict dragging to the drag handle only */
   @Input('restrictDragToHandle')
   get restrictDragToHandle(): boolean {
     return this._restrictDragToHandle;
@@ -54,13 +81,20 @@ export class ActionMenuDirective<TActionId extends string = DefaultItemActionTyp
     this._restrictDragToHandle = '' + value !== 'false';
   }
 
+  /** Show the drag handle button */
   @Input() showDragHandle = true;
+  /** Show the settings button */
   @Input() showSettingsButton = true;
+  /** Custom actions to display in the menu */
   @Input() actionButtons: ItemAction<TActionId>[];
+  /** Optional template for the drag button */
   @Input() dragButtonTemplate?: TemplateRef<any>;
+  /** Optional template for the settings button */
   @Input() settingsButtonTemplate?: TemplateRef<any>;
+  /** Optional template for custom action buttons */
   @Input() actionButtonTemplate?: TemplateRef<ItemActionTemplateContext<TActionId>>;
 
+  /** Emits the action ID when an action is triggered */
   @Output() actionTriggered = new EventEmitter<TActionId>();
 
   private componentRef?: ComponentRef<ItemActionsComponent<TActionId>>;
@@ -85,12 +119,14 @@ export class ActionMenuDirective<TActionId extends string = DefaultItemActionTyp
     }
   }
 
+  /** Set the drag handle after view init */
   ngAfterViewInit(): void {
     if (this.dragDropZoneDirective && this._restrictDragToHandle) {
       this.dragDropZoneDirective.handle = this.componentRef.instance.dragButtonRef.nativeElement;
     }
   }
 
+  /** Listen to action button clicks and emit the selected action */
   addActionListener(): void {
     this.componentRef.instance.actionTriggered.pipe(takeUntil(this._destroy$)).subscribe((actionType) => {
       if (!this.actionButtons) {
@@ -103,6 +139,7 @@ export class ActionMenuDirective<TActionId extends string = DefaultItemActionTyp
     });
   }
 
+  /** Create the ItemActionsComponent dynamically and attach it to the DOM */
   initItemActionsComponent(): void {
     if (this.componentRef) return;
 

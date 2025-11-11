@@ -15,14 +15,44 @@ import { Edge, attachClosestEdge, extractClosestEdge } from '@atlaskit/pragmatic
 import { ClickOutsideDirective } from './click-outside.directive';
 import { isTouchDevice } from '../utils/device.utils';
 
+/**
+ * Provides a **droppable list container** for draggable tree items.
+ *
+ * The `DropListDirective` integrates with Atlaskit's `pragmatic-drag-and-drop` utilities
+ * and coordinates drag/drop behavior for lists of `TreeItem`s. It supports:
+ * - Reordering existing tree items
+ * - Creating new items from drag sources
+ * - Hover state management for better user feedback
+ *
+ * **Important:** This directive requires the following input
+ *  - `list` input representing the draggable data.
+ *
+ * If the `list` is not provided, an error will be thrown at runtime.
+ *
+ * ### Example:
+ * ```html
+ * <div
+ *   ngxDropList
+ *   [list]="list"
+ *   [createItem]="createItem"
+ *   [allowedItems]="allowedItems">
+ *   <!-- List content -->
+ * </div>
+ * ```
+ */
 @Directive({
   selector: '[ngxDropList]',
 })
 export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDirective implements OnInit, AfterViewInit, OnChanges {
+  /** The list of items managed by this drop zone. */
   @Input() list: T[] = [];
+  /** Function to create a new item when a new element is dropped in. Required for external drops. */
   @Input() createItem: (source: ElementDragPayload) => T;
+  /** List of allowed item types that can be dropped. */
   @Input() allowedItems: Array<string | number> | undefined;
+  /** Optional DOM element used as the host for drop indicators. */
   @Input() dropIndicatorHostRef: HTMLElement;
+  /** Drop operation settings. */
   @Input() operations: DropOperations = {
     'reorder-after': 'available',
   };
@@ -62,6 +92,9 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
     this.treeStateService.setList(this.list);
   }
 
+  /**
+   * After the view initializes, sets up monitoring and drop-target behavior using Atlaskit’s DnD system.
+   */
   ngAfterViewInit(): void {
     const element = this.hostRef.nativeElement;
 
@@ -128,10 +161,12 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
     }
   }
 
+  /** Clears hover state when the user clicks outside the list. */
   override emitClickOutside(): void {
     this.hoverService.setHoveredItem(null);
   }
 
+  /** Updates hover state when clicking inside the list. */
   override emitClickInside(element: HTMLElement): void {
     this.hoverService.hoveredElement = element;
     const hoveredItem = this.findClosestItem(element);
@@ -139,6 +174,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
     this.hoverService.setHoveredItem(hoveredItem);
   }
 
+  /** Handles drop logic for both new and existing draggable items. */
   private onDropItem(args: BaseEventPayload<ElementDragType>): void {
     const { location, source } = args;
 
@@ -201,6 +237,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
     return isDragSourceItem(data) || isDndItem(data);
   }
 
+  /** Checks if the dropped item type is allowed within this list. */
   private canDrop(data: Record<string, unknown>): boolean {
     if (!this.allowedItems) return true;
 

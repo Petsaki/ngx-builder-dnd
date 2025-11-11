@@ -2,6 +2,25 @@ import { AfterViewInit, Directive, ElementRef, Input, OnDestroy, OnInit } from '
 import { DndTreeItem } from '../models/dnd-item.model';
 import { DropZone } from '../core/drop-zone';
 
+/**
+ * Defines a valid **drop target** within the drag-and-drop system.
+ *
+ * This directive marks an element as a **droppable container** that can receive
+ * drag items of compatible types.
+ *
+ * **Important:** This directive requires the following input
+ *  - `item` input representing the draggable data.
+ *
+ * If the `item` is not provided, an error will be thrown at runtime.
+ *
+ * ### Example:
+ *
+ * ```html
+ * <div [ngxDropZone]="myItem" [allowedItems]="['text', 'image']">
+ *   Drop items here
+ * </div>
+ * ```
+ */
 @Directive({
   selector: '[ngxDropZone]',
 })

@@ -9,15 +9,28 @@ import { BaseDropZone } from './base-drop-zone';
 import { DropOperations } from '../models/drop-operations.model';
 import { PreviewComponent } from '../models/preview-component.model';
 
+/**
+ * Abstract drop zone that supports drag-and-drop.
+ * Extends BaseDropZone to provide draggable behavior and combines drag + drop targets.
+ */
 export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T> {
+  /** Container reference used to attach drag preview components. */
   abstract containerRef: ViewContainerRef;
+  /** Optional custom drag handle element inside the zone. */
   abstract customDragHandleElement: HTMLElement;
   abstract override allowedItems: Array<string | number> | undefined;
+  /** Whether to use the browser-native drag preview. */
   abstract useBrowserPreview: boolean;
+  /** Optional Angular component used as custom drag preview. */
   abstract previewComponent?: Type<PreviewComponent<T>>;
 
   private previewComponentRef?: ComponentRef<any>;
 
+  /**
+   * Sets up the draggable behavior for this drop zone.
+   * @param handle Optional element to use as drag handle.
+   * @returns Configured draggable instance.
+   */
   protected setupDraggable(handle?: HTMLElement): ReturnType<typeof draggable> {
     return draggable({
       element: handle ?? this.customDragHandleElement ?? this.element,
@@ -82,6 +95,7 @@ export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T
     return combine(this.setupDraggable(handle), this.setupDropTarget());
   }
 
+  /** Cleans up the current drag preview component if it exists. */
   private cleanupPreview(): void {
     if (this.previewComponentRef) {
       this.previewComponentRef.destroy();
