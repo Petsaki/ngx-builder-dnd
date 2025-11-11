@@ -33,7 +33,7 @@ import { PreviewComponent } from '../../models/preview-component.model';
 })
 export class DragSourceListComponent<TType> {
   @Input() dragSourceList: DragSourceData<TType>[];
-  @Input() customPreviewComponent?: Type<PreviewComponent<DragSourceData<TType>>>;
+  @Input() previewComponent?: Type<PreviewComponent<DragSourceData<TType>>>;
 
   private _useBrowserPreview = false;
 

@@ -11,7 +11,7 @@ export class DragDropZoneDirective<T extends DndTreeItem> extends DragDropZone<T
   @Input('ngxDragDropZone') item!: T;
   @Input() allowedItems!: Array<string | number> | undefined;
   @Input() customDragHandleElement: HTMLElement;
-  @Input() customPreviewComponent?: Type<PreviewComponent<T>>;
+  @Input() previewComponent?: Type<PreviewComponent<T>>;
 
   private _useBrowserPreview = false;
 

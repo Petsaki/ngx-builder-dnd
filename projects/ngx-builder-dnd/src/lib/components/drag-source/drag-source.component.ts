@@ -18,7 +18,7 @@ import { DragState, getDragSourceItem, DragSourceData } from '../../models/drag-
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { attachInstruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
-import { DragItemPreviewComponent } from '../drag-preview/drag-preview.component';
+import { DragPreviewComponent } from '../drag-preview/drag-preview.component';
 import { DropOperations } from '../../models/drop-operations.model';
 import { PreviewComponent } from '../../models/preview-component.model';
 
@@ -31,7 +31,7 @@ import { PreviewComponent } from '../../models/preview-component.model';
 export class DragSourceComponent<TType> implements OnChanges, OnDestroy {
   @Input() dragSource!: DragSourceData<TType>;
   @Input() customTemplate: TemplateRef<{ $implicit: DragSourceData<TType> }>;
-  @Input() customPreviewComponent?: Type<PreviewComponent<DragSourceData<TType>>>;
+  @Input() previewComponent?: Type<PreviewComponent<DragSourceData<TType>>>;
 
   private _useBrowserPreview = false;
 
@@ -92,14 +92,14 @@ export class DragSourceComponent<TType> implements OnChanges, OnDestroy {
                   this.previewComponentRef = undefined;
                 }
 
-                if (this.customPreviewComponent) {
-                  const cmpRef = this.viewContainerRef.createComponent(this.customPreviewComponent);
+                if (this.previewComponent) {
+                  const cmpRef = this.viewContainerRef.createComponent(this.previewComponent);
 
                   cmpRef.setInput('data', this.dragSource);
                   container.appendChild(cmpRef.location.nativeElement);
                   this.previewComponentRef = cmpRef;
                 } else {
-                  const cmpRef = this.viewContainerRef.createComponent(DragItemPreviewComponent);
+                  const cmpRef = this.viewContainerRef.createComponent(DragPreviewComponent);
 
                   cmpRef.setInput('icon', this.dragSource.icon);
                   container.appendChild(cmpRef.location.nativeElement);

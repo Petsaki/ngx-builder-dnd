@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   styleUrls: ['./drag-preview.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DragItemPreviewComponent {
+export class DragPreviewComponent {
   @Input() icon!: string;
 
   constructor() {}
