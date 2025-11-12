@@ -18,7 +18,7 @@ It is conceptually similar to <code>{DragSourceModelLinks.Index}</code>, but ins
 ```ts
 export type DndItemData<TType> = {
   type: TType;
-  previewIcon?: string;
+  imageUrl?: string;
 };
 ```
 
@@ -26,7 +26,7 @@ Represents the **base definition of a drag-and-drop item**:
 
 - **`type`**: Identifier used to classify the item type.
 
-- **`previewIcon?`**: Optional icon name or path used to visually represent the item in previews or palettes.
+- **`imageUrl?`**: Optional image path used to visually represent the item in previews.
 You can extend this base type to include custom fields for your own item metadata.
 
 :::tip Extending `DndItemData<TType>`
@@ -76,10 +76,10 @@ Marks a given item as a DnD item by attaching a hidden marker property (`__dndIt
 #### Example
 
 ```ts
-const rawItem = { type: 'widget', previewIcon: 'star' };
+const rawItem = { type: 'widget', imageUrl: 'url path' };
 const dndItem = getDndItem(rawItem);
 
-// dndItem is now typed as DndItem<{ type: 'widget'; previewIcon: string }>
+// dndItem is now typed as DndItem<{ type: 'widget'; imageUrl: string }>
 ```
 
 

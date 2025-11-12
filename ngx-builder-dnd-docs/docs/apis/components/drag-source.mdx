@@ -41,7 +41,7 @@ This component supports:
 
 | Name                                                                 | Default | Description                                                                                                         |
 |----------------------------------------------------------------------|----------|---------------------------------------------------------------------------------------------------------------------|
-| <code>dragSource: {DragSourceModelLinks.DragSourceDataWithoutGeneric}&lt;[TType](#type-parameters)></code>                                  | -        | The draggable item data. Usually includes `type` (identifier) and `icon` (visual representation).                   |
+| <code>dragSource: {DragSourceModelLinks.DragSourceDataWithoutGeneric}&lt;[TType](#type-parameters)></code>                                  | -        | The draggable item data. Usually includes `type` (identifier) and `imageUrl` (visual representation).                   |
 | <code>customTemplate: TemplateRef&lt;&#123; $implicit: {DragSourceModelLinks.DragSourceDataWithoutGeneric}&lt;[TType](#type-parameters)> }</code>  | -        | Custom Angular template for rendering the draggable item. Falls back to the default template if not provided.       |
 | <code>customPreviewComponent: Type&lt;{PreviewModelLinks.PreviewComponent}&lt;{DragSourceModelLinks.DragSourceDataWithoutGeneric}&lt;[TType](#type-parameters)&gt;&gt;&gt;</code> | - | A custom component used as the drag preview. Defaults to <code>{ComponentsLinks.DragPreview}</code>.                                |
 | `useBrowserPreview: boolean \| string`                               | `false`  | When `true`, uses the browser's native drag preview. When `false`, uses the default or a custom preview component.  |
@@ -54,18 +54,18 @@ This component supports:
 
 ```html
 <ngx-drag-source
-  [dragSource]="{ type: 'button', icon: '🔘' }">
+  [dragSource]="{ type: 'button', imageUrl: 'url path' }">
 </ngx-drag-source>
 ```
 
-- Renders the item with the **default template** (icon inside a span).
+- Renders the item with the **default template** (image inside a span).
 - Uses the default preview component (<code>{ComponentsLinks.DragPreview}</code>) when dragging.
 
 ### Custom Preview Component
 
 ```html
 <ngx-drag-source
-  [dragSource]="{ type: 'image', icon: '🖼️' }"
+  [dragSource]="{ type: 'image', imageUrl: 'url path' }"
   [customPreviewComponent]="MyCustomPreviewComponent"
   [useBrowserPreview]="false">
 </ngx-drag-source>

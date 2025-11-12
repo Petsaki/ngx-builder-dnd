@@ -83,7 +83,7 @@ It provides a ready-to-use structure for rendering and managing a list of dragga
 
   <ng-template [ngxDropListTemplate]="items" let-items>
     <div *ngFor="let item of items" class="custom-item">
-      <span class="icon">{{ item.previewIcon }}</span>
+      <span class="img">{{ item.imageUrl }}</span>
       <strong>{{ item.name }}</strong>
     </div>
   </ng-template>

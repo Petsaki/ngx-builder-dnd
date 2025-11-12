@@ -35,7 +35,7 @@ Represents the possible states of a draggable item during drag-and-drop:
 ```ts
 export type DragSourceData<TType> = {
   type: TType;
-  icon?: string;
+  imageUrl?: string;
 };
 ```
 
@@ -43,7 +43,7 @@ The base type for drag source items.
 
 - **`type`**: The identifier used to classify the draggable item.
 
-- **`icon?`**: Optional icon name to visually represent the item.
+- **`imageUrl?`**: Optional image path to visually represent the item.
 
 :::tip Extending `DragSourceData<TType>`
 You can freely extend DragSourceData to include custom fields (e.g., labels, colors).
@@ -88,10 +88,10 @@ This makes the object compatible with drag-and-drop logic.
 #### Example
 
 ```ts
-const rawItem = { type: 'widget', icon: 'star' };
+const rawItem = { type: 'widget', imageUrl: 'url path' };
 const dragSource = getDragSourceItem(rawItem);
 
-// dragSource is now typed as DragSourceItem<{ type: 'widget'; icon: string }>
+// dragSource is now typed as DragSourceItem<{ type: 'widget'; imageUrl: string }>
 ```
 
 ### `isDragSourceItem`
