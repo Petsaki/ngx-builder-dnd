@@ -6,31 +6,19 @@ import { DropListTemplateContext, DropListTemplateDirective } from '../../templa
 import { DndTreeItem } from '../../models/dnd-item.model';
 
 /**
- * DragListComponent
- *
- * This component renders a droppable zone that displays a list of builder items,
+ * Renders a droppable zone that displays a list of builder items,
  * supports drag-and-drop functionality, and allows projection of a custom item template.
  *
- * Inputs:
- * - `list`: A `BehaviorSubject` that holds the list of `TreeItem`s.
- * - `createItem`: A factory function to create a new `TreeItem` from a drag payload.
- * - `contentTemplate`: A required `TemplateRef` used to render the list of items.
- * - `emptyTemplate`: An optional template to render when the list is empty.
- *
- * Usage:
- * You can project a custom template for rendering each item using an `<ng-template>`
- * with the structural directive `ngxDropListTemplate`. This directive provides the list context
- * as `$implicit` and allows for type-safe access to the list items.
  *
  * Example:
  * ```
  * <ngx-drag-list
- *   [list]="itemList$"
+ *   [list]="itemList"
  *   [createItem]="createItem"
  *   [contentTemplate]="itemTemplate"
  *   [emptyTemplate]="emptyStateTemplate">
  *
- *   <ng-template [ngxDropListTemplate]="itemList$ | async" let-items>
+ *   <ng-template [ngxDropListTemplate]="itemList" let-items>
  *     <div *ngFor="let item of items">{{ item.id }}</div>
  *   </ng-template>
  *
@@ -40,8 +28,7 @@ import { DndTreeItem } from '../../models/dnd-item.model';
  * </ngx-drag-list>
  * ```
  *
- * The `ngxDropListTemplate` directive is required to register the projected template,
- * and enables contextual typing within the template for each item.
+ * The `ngxDropListTemplate` directive enables contextual typing within the template for each item.
  */
 @Component({
   selector: 'ngx-drag-list',
@@ -51,10 +38,18 @@ import { DndTreeItem } from '../../models/dnd-item.model';
   encapsulation: ViewEncapsulation.None,
 })
 export class DragListComponent<T extends DndTreeItem> {
+  /** The list of items to render within the drag list. */
   @Input() list: T[] = [];
+  /**
+   * A function that defines how new items are created
+   * when a drag payload is dropped into the list.
+   */
   @Input() createItem: (source: ElementDragPayload) => T;
+  /** Allowed item types for this drop zone. */
   @Input() allowedItems: Array<string | number> | undefined;
+  /** Template reference used to render list content. */
   @Input() contentTemplate!: TemplateRef<DropListTemplateContext<T>>;
+  /** Template to render when the list is empty. */
   @Input() emptyTemplate: TemplateRef<any>;
 
   @ContentChild(DropListTemplateDirective, { read: TemplateRef }) builderItemTemplate?: TemplateRef<DropListTemplateContext<T>>;

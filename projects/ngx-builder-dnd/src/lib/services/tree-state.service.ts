@@ -4,6 +4,10 @@ import { find, hasChildren, insertAfter, insertBefore, insertChild, remove } fro
 import { TreeAction, TreeItem, TreeState } from '../models/tree-state.model';
 import type { Instruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 
+/**
+ * Manages the state of a tree structure.
+ * Provides observables and methods to apply actions, instructions, and updates to tree items.
+ */
 @Injectable()
 export class TreeStateService {
   private _tree$ = new BehaviorSubject<TreeState>({
@@ -11,20 +15,28 @@ export class TreeStateService {
     lastAction: null,
   });
 
+  /** Emitting the current tree state. */
   get tree$(): Observable<TreeState> {
     return this._tree$.asObservable();
   }
 
+  /** Returns the current tree state synchronously. */
   get tree(): TreeState {
     return this._tree$.getValue();
   }
 
+  /** Replaces the current tree data with a new list of items. */
   setList(list: TreeItem[]): void {
     this._tree$.next({ data: list, lastAction: null });
   }
 
   constructor() {}
 
+  /**
+   * Applies a TreeAction to the current tree state and updates the tree data.
+   * @param currentState - The current tree state.
+   * @param treeAction - The action to apply.
+   */
   updateTreeState(currentState: TreeState, treeAction: TreeAction): void {
     const newData = this.applyTreeAction(currentState.data, treeAction);
 
@@ -39,6 +51,12 @@ export class TreeStateService {
     });
   }
 
+  /**
+   * Applies a specific action to a set of tree items.
+   * @param treeItems - Current tree items.
+   * @param treeAction - Action to apply.
+   * @returns Updated tree items after applying the action.
+   */
   protected applyTreeAction(treeItems: TreeItem[], treeAction: TreeAction): TreeItem[] {
     if (treeAction.type === 'add') {
       const newItem = treeAction.item;
@@ -98,6 +116,14 @@ export class TreeStateService {
     return treeItems;
   }
 
+  /**
+   * Applies an instruction to the tree for a given target and item.
+   * @param tree - The current tree items.
+   * @param instruction - The instruction describing the operation.
+   * @param targetId - ID of the target item.
+   * @param item - The item being moved or added.
+   * @returns Updated tree after applying the instruction.
+   */
   private applyInstruction(tree: TreeItem[], instruction: Instruction, targetId: string, item: TreeItem): TreeItem[] {
     switch (instruction.operation) {
       case 'reorder-before':
@@ -113,6 +139,11 @@ export class TreeStateService {
     }
   }
 
+  /**
+   * Returns sibling items of a given parent in the tree.
+   * @param treeItems - Current tree items.
+   * @param parentId - ID of the parent node.
+   */
   private findSiblingItems(treeItems: TreeItem[], parentId: string): TreeItem[] {
     if (parentId === '') return treeItems;
     const parentItem = find(treeItems, parentId);
@@ -122,10 +153,15 @@ export class TreeStateService {
     return parentItem.children;
   }
 
+  /** Dispatches a TreeAction to update the tree state. */
   dispatch(action: TreeAction): void {
     this.updateTreeState(this.tree, action);
   }
 
+  /**
+   * Returns all possible move targets for a given item, excluding the item itself.
+   * @param itemId - ID of the item to find move targets for.
+   */
   getMoveTargets = ({ itemId }: { itemId: string }): TreeItem[] => {
     const stack = [...this.tree.data];
     const targets: TreeItem[] = [];
@@ -142,6 +178,10 @@ export class TreeStateService {
     return targets;
   };
 
+  /**
+   * Returns children of a given tree item.
+   * @param itemId - ID of the parent item. Use empty string for root items.
+   */
   getChildrenOfItem(itemId: string): TreeItem[] {
     if (itemId === '') {
       return this.tree.data;

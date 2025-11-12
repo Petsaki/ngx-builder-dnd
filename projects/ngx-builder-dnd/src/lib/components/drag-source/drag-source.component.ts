@@ -22,6 +22,22 @@ import { DragPreviewComponent } from '../drag-preview/drag-preview.component';
 import { DropOperations } from '../../models/drop-operations.model';
 import { PreviewComponent } from '../../models/preview-component.model';
 
+/**
+ * Component responsible for defining a draggable source element.
+ *
+ * It integrates with Atlaskit’s pragmatic drag-and-drop utilities
+ * to register an element as a drag origin, manage drag state, and
+ * optionally render a custom or default drag preview.
+ *
+ * **Important:** This component requires a valid `DragSourceData` input.
+ *
+ * ### Example:
+ * ```html
+ * <ngx-drag-source
+ *   [dragSource]="{ type: 'button', icon: 'imageUrl' }">
+ * </ngx-drag-source>
+ * ```
+ */
 @Component({
   selector: 'ngx-drag-source',
   templateUrl: './drag-source.component.html',
@@ -29,12 +45,16 @@ import { PreviewComponent } from '../../models/preview-component.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DragSourceComponent<TType> implements OnChanges, OnDestroy {
+  /** Data describing the drag source, including type and metadata. */
   @Input() dragSource!: DragSourceData<TType>;
+  /** Optional custom template used for rendering the drag content. */
   @Input() customTemplate: TemplateRef<{ $implicit: DragSourceData<TType> }>;
+  /** Optional Angular component to render as the drag preview. */
   @Input() previewComponent?: Type<PreviewComponent<DragSourceData<TType>>>;
 
   private _useBrowserPreview = false;
 
+  /** Enables or disables the browser’s default drag preview. */
   @Input('useBrowserPreview')
   get useBrowserPreview(): boolean {
     return this._useBrowserPreview;
@@ -68,6 +88,7 @@ export class DragSourceComponent<TType> implements OnChanges, OnDestroy {
     }
   }
 
+  /** Registers the element as a draggable source and optional drop target. */
   onItemStateChanges(): void {
     const element = this.dragSourceRef.nativeElement;
 
@@ -128,6 +149,7 @@ export class DragSourceComponent<TType> implements OnChanges, OnDestroy {
     );
   }
 
+  /** Destroys any existing preview component instance. */
   private cleanupPreview(): void {
     if (this.previewComponentRef) {
       this.previewComponentRef.destroy();

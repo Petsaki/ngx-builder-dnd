@@ -1,7 +1,9 @@
 import { TreeItem } from '../models/tree-state.model';
 
+/** Identifier used for the root drop zone. */
 export const parentDropZone = '__root__';
 
+/** Removes a tree item by ID and returns a new tree structure. */
 export const remove = <T extends TreeItem>(data: T[], id: string): T[] => {
   return data
     .filter((item) => item.id !== id)
@@ -17,6 +19,7 @@ export const remove = <T extends TreeItem>(data: T[], id: string): T[] => {
     });
 };
 
+/** Inserts a new item before the target ID within the tree. */
 export const insertBefore = <T extends TreeItem>(data: T[], targetId: string, newItem: T): T[] => {
   return data.flatMap((item) => {
     if (item.id === targetId) {
@@ -34,6 +37,7 @@ export const insertBefore = <T extends TreeItem>(data: T[], targetId: string, ne
   });
 };
 
+/** Inserts a new item after the target ID within the tree. */
 export const insertAfter = <T extends TreeItem>(data: T[], targetId: string, newItem: T): T[] => {
   // If item dropped inside parent
   if (targetId === parentDropZone) return [...data, newItem];
@@ -54,6 +58,7 @@ export const insertAfter = <T extends TreeItem>(data: T[], targetId: string, new
   });
 };
 
+/** Adds a new item as a child of the target node. */
 export const insertChild = <T extends TreeItem>(data: T[], targetId: string, newItem: T): T[] => {
   return data.flatMap((item) => {
     if (item.id === targetId) {
@@ -75,6 +80,7 @@ export const insertChild = <T extends TreeItem>(data: T[], targetId: string, new
   });
 };
 
+/** Finds a tree item by ID. */
 export const find = <T extends TreeItem<any>>(data: T[], itemId: string): T | undefined => {
   for (const item of data) {
     if (item.id === itemId) {
@@ -91,6 +97,7 @@ export const find = <T extends TreeItem<any>>(data: T[], itemId: string): T | un
   return undefined;
 };
 
+/** Returns the path of parent IDs leading to a specific tree item. */
 export const getPathToItem = <T extends TreeItem>({ current, targetId, parentIds = [] }: { current: T[]; targetId: string; parentIds?: string[] }): string[] | undefined => {
   for (const item of current) {
     if (item.id === targetId) {
@@ -111,6 +118,7 @@ export const getPathToItem = <T extends TreeItem>({ current, targetId, parentIds
   return undefined;
 };
 
+/** Checks whether a tree item has children. */
 export const hasChildren = <T extends TreeItem>(item: T): boolean => {
   return Array.isArray(item.children) && item.children.length > 0;
 };

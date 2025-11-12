@@ -1,5 +1,14 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
+/**
+ * Provides a lightweight visual
+ * **preview representation** of a draggable element.
+ *
+ * ## Example:
+ * ```html
+ * <ngx-drag-preview [icon]="imageUrl"></ngx-drag-preview>
+ * ```
+ */
 @Component({
   selector: 'ngx-drag-preview',
   templateUrl: './drag-preview.component.html',
@@ -7,6 +16,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DragPreviewComponent {
+  /** The url of the image to display inside the preview. */
   @Input() icon!: string;
 
   constructor() {}
