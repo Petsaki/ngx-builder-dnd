@@ -29,7 +29,7 @@ export class BuilderService {
               id: subStructureId.toString(),
               type: EmailDropItem.SubStructure,
               name: 'sub-structure',
-              previewIcon: '',
+              imageUrl: '',
               children: [],
             };
           });
@@ -38,7 +38,7 @@ export class BuilderService {
             id: structureId.toString(),
             type: EmailDropItem.Structure,
             name: 'structure',
-            previewIcon: source.data.icon,
+            imageUrl: source.data.imageUrl,
             children: subStructures,
           };
         }
@@ -50,7 +50,7 @@ export class BuilderService {
             id: contentId.toString(),
             type: EmailDropItem.Content,
             name: 'block',
-            previewIcon: source.data.icon,
+            imageUrl: source.data.imageUrl,
             children: [],
           };
         }

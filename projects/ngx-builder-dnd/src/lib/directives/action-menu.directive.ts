@@ -27,6 +27,7 @@ import { ItemAction, defaultItemActions, DefaultItemActionType } from '../models
 import { ItemActionTemplateContext } from '../template-guards/item-action-template.directive';
 import { ItemHoverService } from '../services/item-hover.service';
 import { isTouchDevice } from '../utils/device.utils';
+import { NgxBooleanInput, ngxCoerceBooleanProperty } from '../utils/boolean-property.util';
 
 /**
  * Renders an action menu for a drag/drop item.
@@ -60,31 +61,51 @@ export class ActionMenuDirective<TActionId extends string = DefaultItemActionTyp
   private _inlineActionsInput = true;
 
   /** Whether actions are displayed inline */
-  @Input('inlineActionsInput')
+  @Input()
   get inlineActionsInput(): boolean {
     return this._inlineActionsInput;
   }
 
-  set inlineActionsInput(value: boolean | string) {
-    this._inlineActionsInput = '' + value !== 'false';
+  set inlineActionsInput(value: NgxBooleanInput) {
+    this._inlineActionsInput = ngxCoerceBooleanProperty(value);
   }
 
   private _restrictDragToHandle = false;
 
   /** Restrict dragging to the drag handle only */
-  @Input('restrictDragToHandle')
+  @Input()
   get restrictDragToHandle(): boolean {
     return this._restrictDragToHandle;
   }
 
-  set restrictDragToHandle(value: boolean | string) {
-    this._restrictDragToHandle = '' + value !== 'false';
+  set restrictDragToHandle(value: NgxBooleanInput) {
+    this._restrictDragToHandle = ngxCoerceBooleanProperty(value);
   }
 
+  private _showDragHandle = true;
+
   /** Show the drag handle button */
-  @Input() showDragHandle = true;
+  @Input()
+  get showDragHandle(): boolean {
+    return this._showDragHandle;
+  }
+
+  set showDragHandle(value: NgxBooleanInput) {
+    this._showDragHandle = ngxCoerceBooleanProperty(value);
+  }
+
+  private _showSettingsButton = true;
+
   /** Show the settings button */
-  @Input() showSettingsButton = true;
+  @Input()
+  get showSettingsButton(): boolean {
+    return this._showSettingsButton;
+  }
+
+  set showSettingsButton(value: NgxBooleanInput) {
+    this._showSettingsButton = ngxCoerceBooleanProperty(value);
+  }
+
   /** Custom actions to display in the menu */
   @Input() actionButtons: ItemAction<TActionId>[];
   /** Optional template for the drag button */

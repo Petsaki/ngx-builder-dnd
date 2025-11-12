@@ -3,6 +3,7 @@ import { DndTreeItem } from '../models/dnd-item.model';
 import { Subscription } from 'rxjs';
 import { DragDropZone } from '../core/drag-drop-zone';
 import { PreviewComponent } from '../models/preview-component.model';
+import { NgxBooleanInput, ngxCoerceBooleanProperty } from '../utils/boolean-property.util';
 
 /**
  * Defines a draggable zone for tree items within the drag-and-drop `DragListComponent`.
@@ -37,13 +38,13 @@ export class DragDropZoneDirective<T extends DndTreeItem> extends DragDropZone<T
 
   private _useBrowserPreview = false;
 
-  @Input('useBrowserPreview')
+  @Input()
   get useBrowserPreview(): boolean {
     return this._useBrowserPreview;
   }
 
-  set useBrowserPreview(value: boolean | string) {
-    this._useBrowserPreview = '' + value !== 'false';
+  set useBrowserPreview(value: NgxBooleanInput) {
+    this._useBrowserPreview = ngxCoerceBooleanProperty(value);
   }
 
   private subs = new Subscription();

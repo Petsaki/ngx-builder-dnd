@@ -3,17 +3,17 @@ import { EmailDropItem } from '../app.component';
 
 export type StructureBlockData = DndItemData<EmailDropItem.Structure> & {
   name: 'structure';
-  previewIcon: string;
+  imageUrl: string;
 };
 
 export type SubStructureBlockData = DndItemData<EmailDropItem.SubStructure> & {
   name: 'sub-structure';
-  previewIcon: string;
+  imageUrl: string;
 };
 
 export type ContentBlockData = DndItemData<EmailDropItem.Content> & {
   name: 'block';
-  previewIcon: string;
+  imageUrl: string;
 };
 
 export type ContentBlockItem = DndTreeItem<ContentBlockData>;
