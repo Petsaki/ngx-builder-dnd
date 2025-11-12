@@ -23,7 +23,7 @@ import { ItemActionTemplateDirective } from './template-guards/item-action-templ
 
 // Components
 import { ItemActionsComponent } from './components/item-actions/item-actions.component';
-import { DragItemPreviewComponent } from './components/drag-preview/drag-preview.component';
+import { DragPreviewComponent } from './components/drag-preview/drag-preview.component';
 import { DropIndicatorComponent } from './components/drop-indicator/drop-indicator.component';
 import { DragSourceComponent } from './components/drag-source/drag-source.component';
 import { DragListComponent } from './components/drag-list/drag-list.component';
@@ -34,7 +34,7 @@ import { ItemActionButtonComponent } from './components/item-action-button/item-
   imports: [CommonModule],
   declarations: [
     ItemActionsComponent,
-    DragItemPreviewComponent,
+    DragPreviewComponent,
     DropIndicatorComponent,
     DragSourceComponent,
     DragListComponent,
@@ -53,7 +53,7 @@ import { ItemActionButtonComponent } from './components/item-action-button/item-
   ],
   exports: [
     ItemActionsComponent,
-    DragItemPreviewComponent,
+    DragPreviewComponent,
     DropIndicatorComponent,
     DragSourceComponent,
     DragListComponent,

@@ -4,7 +4,7 @@ import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
 import { ComponentRef, Type, ViewContainerRef } from '@angular/core';
-import { DragItemPreviewComponent } from '../components/drag-preview/drag-preview.component';
+import { DragPreviewComponent } from '../components/drag-preview/drag-preview.component';
 import { BaseDropZone } from './base-drop-zone';
 import { DropOperations } from '../models/drop-operations.model';
 import { PreviewComponent } from '../models/preview-component.model';
@@ -14,7 +14,7 @@ export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T
   abstract customDragHandleElement: HTMLElement;
   abstract override allowedItems: Array<string | number> | undefined;
   abstract useBrowserPreview: boolean;
-  abstract customPreviewComponent?: Type<PreviewComponent<T>>;
+  abstract previewComponent?: Type<PreviewComponent<T>>;
 
   private previewComponentRef?: ComponentRef<any>;
 
@@ -32,14 +32,14 @@ export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T
                 this.previewComponentRef = undefined;
               }
 
-              if (this.customPreviewComponent) {
-                const cmpRef = this.containerRef.createComponent(this.customPreviewComponent);
+              if (this.previewComponent) {
+                const cmpRef = this.containerRef.createComponent(this.previewComponent);
 
                 cmpRef.setInput('data', this.item);
                 container.appendChild(cmpRef.location.nativeElement);
                 this.previewComponentRef = cmpRef;
               } else {
-                const cmpRef: ComponentRef<DragItemPreviewComponent> = this.containerRef.createComponent(DragItemPreviewComponent);
+                const cmpRef: ComponentRef<DragPreviewComponent> = this.containerRef.createComponent(DragPreviewComponent);
 
                 cmpRef.setInput('icon', this.item.previewIcon);
                 container.appendChild(cmpRef.location.nativeElement);
