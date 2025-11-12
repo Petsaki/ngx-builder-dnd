@@ -61,8 +61,7 @@ export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T
 ## Example
 
 ```ts
-import { DragDropZone } from '@ngx-builder-dnd/core';
-import { DndTreeItem } from '@ngx-builder-dnd/models';
+import { DragDropZone, DndTreeItem } from 'ngx-builder-dnd';
 
 class MyDragDropZone extends DragDropZone<DndTreeItem> {
   containerRef = myViewContainerRef;

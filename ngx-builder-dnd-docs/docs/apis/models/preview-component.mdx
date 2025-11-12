@@ -16,8 +16,7 @@ It ensures type-safety when passing draggable data (such as **{DragSourceModelLi
 
 ## `PreviewComponent`
 ```ts
-import { BlockTreeItem } from '@ngx-builder-dnd/builder-blocks.model';
-import { TDraggableData } from '@ngx-builder-dnd/draggable-item.model';
+import { BlockTreeItem, TDraggableData } from 'ngx-builder-dnd';
 
 export interface PreviewComponent<T extends DragSourceData<any> | DndTreeItem> {
   /**
@@ -32,8 +31,7 @@ export interface PreviewComponent<T extends DragSourceData<any> | DndTreeItem> {
 
 ```ts
 import { Component, Input } from '@angular/core';
-import { PreviewComponent } from '@ngx-builder-dnd/preview-component.model';
-import { DndTreeItem } from '@ngx-builder-dnd/dnd-item.model';
+import { PreviewComponent, DndTreeItem } from 'ngx-builder-dnd';
 
 @Component({
   selector: 'app-item-preview',

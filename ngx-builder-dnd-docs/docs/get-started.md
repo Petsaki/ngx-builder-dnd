@@ -30,7 +30,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 // highlight-next-line
-import { DndModule } from '@ngx-builder-dnd';
+import { DndModule } from 'ngx-builder-dnd';
 
 @NgModule({
   declarations: [AppComponent],
@@ -52,7 +52,7 @@ export class AppModule {}
 ```ts title="app.component.ts"
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 // highlight-next-line
-import { DndTreeItem } from '@ngx-builder-dnd';
+import { DndTreeItem } from 'ngx-builder-dnd';
 
 @Component({
   selector: 'app-root',

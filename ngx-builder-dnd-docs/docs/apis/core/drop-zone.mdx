@@ -61,8 +61,7 @@ export abstract class DropZone<T extends DndTreeItem> extends BaseDropZone<T> {
 ## Example
 
 ```ts
-import { DropZone } from '@ngx-builder-dnd/core';
-import { DndTreeItem } from '@ngx-builder-dnd/models';
+import { DropZone, DndTreeItem } from 'ngx-builder-dnd';
 
 class MyDropZone extends DropZone<DndTreeItem> {
   override allowedItems = ['text', 'image'];
