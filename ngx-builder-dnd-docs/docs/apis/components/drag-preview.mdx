@@ -14,7 +14,7 @@ The `DragPreviewComponent` is a simple Angular component used as the **default d
 It is automatically used inside the <code>{ComponentsLinks.DragSource}</code> whenever no custom preview component is provided.
 
 - Displays a minimal preview for a draggable item.
-- Can be replaced by providing a `customPreviewComponent` in <code>{ComponentsLinks.DragSource}</code>.
+- Can be replaced by providing a `previewComponent` in <code>{ComponentsLinks.DragSource}</code>.
 
 <Usage selector="ngx-drag-preview"/>
 
@@ -36,7 +36,7 @@ It is automatically used inside the <code>{ComponentsLinks.DragSource}</code> wh
 <ngx-drag-preview [imageUrl]="imageUrl"></ngx-drag-preview>
 ```
 This will render a draggable preview with an image.
-If you are using the <code>{ComponentsLinks.DragSource}</code>, this preview is automatically applied unless you provide a `customPreviewComponent`.
+If you are using the <code>{ComponentsLinks.DragSource}</code>, this preview is automatically applied unless you provide a `previewComponent`.
 
 ---
 

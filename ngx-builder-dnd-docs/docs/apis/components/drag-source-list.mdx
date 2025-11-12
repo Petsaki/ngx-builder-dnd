@@ -16,7 +16,7 @@ It simplifies working with multiple <code>{ComponentsLinks.DragSource}</code> in
 - Renders a list of draggable items from an array of <code>{DragSourceModelLinks.DragSourceData}</code>.
 - Provides inputs for:
   - `customTemplate` (to define how each item looks).
-  - `customPreviewComponent` (to override the drag preview).
+  - `previewComponent` (to override the drag preview).
   - `useBrowserPreview` (whether to use the browser's native drag preview).
 - Delegates rendering of each individual item to <code>{ComponentsLinks.DragSource}</code>.
 
@@ -31,7 +31,7 @@ It simplifies working with multiple <code>{ComponentsLinks.DragSource}</code> in
 | Name                                                        | Default | Description                                                                                  |
 |-------------------------------------------------------------|---------|----------------------------------------------------------------------------------------------|
 | <code>dragSourceList: {DragSourceModelLinks.DragSourceData}[]</code>               | -       | The array of items to render as draggable.                                                   |
-| <code>customPreviewComponent: Type&lt;{PreviewModelLinks.PreviewComponent}&lt;{DragSourceModelLinks.DragSourceData}&gt;&gt;</code> | -       | A custom Angular component used for drag preview.                                           |
+| <code>previewComponent: Type&lt;{PreviewModelLinks.PreviewComponent}&lt;{DragSourceModelLinks.DragSourceData}&gt;&gt;</code> | -       | A custom Angular component used for drag preview.                                           |
 | `useBrowserPreview: boolean \| string`                     | -       | If `true`, uses the native browser drag preview instead of a custom one.                    |
 
 ---

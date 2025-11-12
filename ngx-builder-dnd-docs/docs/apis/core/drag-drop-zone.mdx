@@ -34,7 +34,7 @@ export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T
   abstract customDragHandleElement: HTMLElement;
   abstract override allowedItems: Array<string | number> | undefined;
   abstract useBrowserPreview: boolean;
-  abstract customPreviewComponent?: Type<PreviewComponent<T>>;
+  abstract previewComponent?: Type<PreviewComponent<T>>;
 }
 ```
 
