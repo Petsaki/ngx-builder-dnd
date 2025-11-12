@@ -3,6 +3,7 @@ import { ItemActionsAnimation } from '../../animations/item-actions.animation';
 import { ItemAction } from '../../models/item-action.model';
 import { ItemActionTemplateContext } from '../../template-guards/item-action-template.directive';
 import { isTouchDevice } from '../../utils/device.utils';
+import { NgxBooleanInput, ngxCoerceBooleanProperty } from '../../utils/boolean-property.util';
 
 /**
  * Displays a set of action buttons for an item, such as edit, delete, or custom actions.
@@ -26,14 +27,54 @@ import { isTouchDevice } from '../../utils/device.utils';
   animations: [ItemActionsAnimation],
 })
 export class ItemActionsComponent<TActionId extends string> implements OnChanges {
+  private _show = false;
+
   /** Whether the action buttons are visible. */
-  @Input() show = false;
+  @Input()
+  get show(): boolean {
+    return this._show;
+  }
+
+  set show(value: NgxBooleanInput) {
+    this._show = ngxCoerceBooleanProperty(value);
+  }
+
+  private _inlineActionsInput = false;
+
   /** Whether actions are displayed inline. */
-  @Input() inlineActionsInput = false;
+  @Input()
+  get inlineActionsInput(): boolean {
+    return this._inlineActionsInput;
+  }
+
+  set inlineActionsInput(value: NgxBooleanInput) {
+    this._inlineActionsInput = ngxCoerceBooleanProperty(value);
+  }
+
+  private _showDragHandle = true;
+
   /** Whether to show the drag handle. */
-  @Input() showDragHandle = true;
+  @Input()
+  get showDragHandle(): boolean {
+    return this._showDragHandle;
+  }
+
+  set showDragHandle(value: NgxBooleanInput) {
+    this._showDragHandle = ngxCoerceBooleanProperty(value);
+  }
+
+  private _showSettingsButton = true;
+
   /** Whether to show the settings button. */
-  @Input() showSettingsButton = true;
+  @Input()
+  get showSettingsButton(): boolean {
+    return this._showSettingsButton;
+  }
+
+  set showSettingsButton(value: NgxBooleanInput) {
+    this._showSettingsButton = ngxCoerceBooleanProperty(value);
+  }
+
   /** Array of item actions to display inside settings menu. */
   @Input() actionButtons: ItemAction<TActionId>[];
   /** Template for custom drag button. */

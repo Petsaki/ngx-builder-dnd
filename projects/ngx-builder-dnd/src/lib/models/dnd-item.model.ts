@@ -6,8 +6,8 @@ const dndItemKey = '__dndItem__' as const;
 export type DndItemData<TType> = {
   /** Type identifier of the item. */
   type: TType;
-  /** Optional icon displayed in preview mode. */
-  previewIcon?: string;
+  /** Optional image url displayed in preview mode. */
+  imageUrl?: string;
 };
 
 type DndItem<T extends DndTreeItem> = T & {

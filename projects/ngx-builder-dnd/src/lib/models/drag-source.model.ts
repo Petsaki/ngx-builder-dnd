@@ -7,8 +7,8 @@ const dragSourceKey = '__dragSource__' as const;
 export type DragSourceData<TType> = {
   /** Type identifier of the dragged item. */
   type: TType;
-  /** Optional icon shown during dragging. */
-  icon?: string;
+  /** Optional image src shown during dragging. */
+  imageUrl?: string;
 };
 
 type DragSourceItem<T extends DragSourceData<any>> = T & {

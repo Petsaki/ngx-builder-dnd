@@ -54,7 +54,7 @@ export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T
               } else {
                 const cmpRef: ComponentRef<DragPreviewComponent> = this.containerRef.createComponent(DragPreviewComponent);
 
-                cmpRef.setInput('icon', this.item.previewIcon);
+                cmpRef.setInput('imageUrl', this.item.imageUrl);
                 container.appendChild(cmpRef.location.nativeElement);
                 this.previewComponentRef = cmpRef;
               }

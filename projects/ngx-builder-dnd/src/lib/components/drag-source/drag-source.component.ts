@@ -21,6 +21,7 @@ import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/el
 import { DragPreviewComponent } from '../drag-preview/drag-preview.component';
 import { DropOperations } from '../../models/drop-operations.model';
 import { PreviewComponent } from '../../models/preview-component.model';
+import { NgxBooleanInput, ngxCoerceBooleanProperty } from '../../utils/boolean-property.util';
 
 /**
  * Component responsible for defining a draggable source element.
@@ -34,7 +35,7 @@ import { PreviewComponent } from '../../models/preview-component.model';
  * ### Example:
  * ```html
  * <ngx-drag-source
- *   [dragSource]="{ type: 'button', icon: 'imageUrl' }">
+ *   [dragSource]="{ type: 'button', imageUrl: 'imageUrl' }">
  * </ngx-drag-source>
  * ```
  */
@@ -55,13 +56,13 @@ export class DragSourceComponent<TType> implements OnChanges, OnDestroy {
   private _useBrowserPreview = false;
 
   /** Enables or disables the browser’s default drag preview. */
-  @Input('useBrowserPreview')
+  @Input()
   get useBrowserPreview(): boolean {
     return this._useBrowserPreview;
   }
 
-  set useBrowserPreview(value: boolean | string) {
-    this._useBrowserPreview = '' + value !== 'false';
+  set useBrowserPreview(value: NgxBooleanInput) {
+    this._useBrowserPreview = ngxCoerceBooleanProperty(value);
   }
 
   @ViewChild('dragSourceRef', { static: true }) dragSourceRef!: ElementRef;
@@ -122,7 +123,7 @@ export class DragSourceComponent<TType> implements OnChanges, OnDestroy {
                 } else {
                   const cmpRef = this.viewContainerRef.createComponent(DragPreviewComponent);
 
-                  cmpRef.setInput('icon', this.dragSource.icon);
+                  cmpRef.setInput('imageUrl', this.dragSource.imageUrl);
                   container.appendChild(cmpRef.location.nativeElement);
                   this.previewComponentRef = cmpRef;
                 }

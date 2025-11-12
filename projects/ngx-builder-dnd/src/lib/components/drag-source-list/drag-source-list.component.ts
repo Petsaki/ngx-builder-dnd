@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, ContentChild, Input, TemplateRef, T
 import { DragSourceData } from '../../models/drag-source.model';
 import { DragSourceTemplateDirective } from '../../template-guards/drag-source-template.directive';
 import { PreviewComponent } from '../../models/preview-component.model';
+import { NgxBooleanInput, ngxCoerceBooleanProperty } from '../../utils/boolean-property.util';
 
 /**
  * Renders a list of draggable sources with optional custom templates and previews.
@@ -27,18 +28,21 @@ import { PreviewComponent } from '../../models/preview-component.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DragSourceListComponent<TType> {
+  /** The list of draggable source items to render. */
   @Input() dragSourceList: DragSourceData<TType>[];
+  /** Optional Angular component used as custom drag preview. */
   @Input() previewComponent?: Type<PreviewComponent<DragSourceData<TType>>>;
 
   private _useBrowserPreview = false;
 
-  @Input('useBrowserPreview')
+  /** Enables or disables the browser’s default drag preview. */
+  @Input()
   get useBrowserPreview(): boolean {
     return this._useBrowserPreview;
   }
 
-  set useBrowserPreview(value: boolean | string) {
-    this._useBrowserPreview = '' + value !== 'false';
+  set useBrowserPreview(value: NgxBooleanInput) {
+    this._useBrowserPreview = ngxCoerceBooleanProperty(value);
   }
 
   @ContentChild(DragSourceTemplateDirective, { read: TemplateRef }) customTemplate?: TemplateRef<{ $implicit: DragSourceData<TType> }>;

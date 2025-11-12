@@ -5,6 +5,7 @@ import { DndTreeItem } from '../models/dnd-item.model';
 import { DropZoneDirective } from './drop-zone.directive';
 import { ItemSelectionService } from '../services/item-selection.service';
 import { Subject, takeUntil } from 'rxjs';
+import { NgxBooleanInput, ngxCoerceBooleanProperty } from '../utils/boolean-property.util';
 
 /**
  * Base directive for managing item actions (e.g., edit, delete, clone) on drag/drop items.
@@ -28,13 +29,13 @@ export abstract class AbstractItemActionsDirective implements OnInit, OnDestroy 
   protected _disabledDbClick = false;
 
   /** Enable/Disable double-click selection */
-  @Input('disabledDbClick')
+  @Input()
   get disabledDbClick(): boolean {
     return this._disabledDbClick;
   }
 
-  set disabledDbClick(value: boolean | string) {
-    this._disabledDbClick = '' + value !== 'false';
+  set disabledDbClick(value: NgxBooleanInput) {
+    this._disabledDbClick = ngxCoerceBooleanProperty(value);
 
     if (this._disabledDbClick && this.removeDblClickListener) {
       this.removeDblClickListener();

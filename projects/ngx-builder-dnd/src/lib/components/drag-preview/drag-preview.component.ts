@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
  *
  * ## Example:
  * ```html
- * <ngx-drag-preview [icon]="imageUrl"></ngx-drag-preview>
+ * <ngx-drag-preview [imageUrl]="imageUrl"></ngx-drag-preview>
  * ```
  */
 @Component({
@@ -17,7 +17,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 })
 export class DragPreviewComponent {
   /** The url of the image to display inside the preview. */
-  @Input() icon!: string;
+  @Input() imageUrl!: string;
 
   constructor() {}
 }
