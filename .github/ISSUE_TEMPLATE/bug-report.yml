@@ -1,0 +1,120 @@
+name: Bug report
+description: Create a report to help us improve
+title: '[Bug] '
+labels:
+  - bug
+  - help wanted
+assignees:
+  - Petsaki
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+        Please fill in the fields below so we can help you as soon as possible.
+  - type: input
+    id: ngx_version
+    attributes:
+      label: ngx-builder-dnd Version
+      description: Which version of ngx-builder-dnd are you using?
+      placeholder: e.g., 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: angular_version
+    attributes:
+      label: Angular Version
+      description: Which version of Angular are you running?
+      placeholder: e.g., ^15.2.0
+    validations:
+      required: true
+  - type: textarea
+    id: bug_description
+    attributes:
+      label: Describe the Bug
+      description: A clear and concise description of the issue.
+      placeholder: Explain what is happening...
+    validations:
+      required: true
+  - type: textarea
+    id: steps_to_reproduce
+    attributes:
+      label: Steps To Reproduce
+      description: List the steps needed to reproduce the issue.
+      placeholder: |
+        - While dragging...
+        - While dropping...
+        - Inside a nested list...
+        - Other (please specify)
+    validations:
+      required: true
+  - type: input
+    id: reproduction_link
+    attributes:
+      label: Minimal Reproduction (optional)
+      description: Provide a link to StackBlitz, GitHub repo, or similar if possible.
+    validations:
+      required: false
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Expected Behavior
+      description: What *should* happen?
+      placeholder: Describe the expected outcome...
+    validations:
+      required: true
+  - type: textarea
+    id: actual_behavior
+    attributes:
+      label: Actual Behavior
+      description: What *actually* happens?
+      placeholder: Describe the incorrect behavior...
+    validations:
+      required: true
+  - type: textarea
+    id: code_snippets
+    attributes:
+      label: Relevant Code Snippets
+      description: >-
+        Paste only the minimal template or logic needed to demonstrate the
+        issue.
+      placeholder: >-
+        ""<ngx-drag-list [list]="list" [createItem]="createItems">
+        ...</ngx-drag-list>""
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / Recordings
+      description: Put here any screenshots or videos (optional)
+    validations:
+      required: false
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - iOS (mobile)
+        - Android (mobile)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: e.g., Chrome, Safari, Firefox
+    validations:
+      required: true
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional Context
+      description: Any extra information, logs, insights, or notes that might be helpful.
+      placeholder: Anything else we should know?
+    validations:
+      required: false

@@ -1,0 +1,51 @@
+name: Feature request
+description: Suggest a new feature or improvement for ngx-builder-dnd
+title: '[Feature] '
+labels:
+  - enhancement
+assignees:
+  - Petsaki
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Thanks for suggesting a new feature!
+
+        Please provide as much detail as possible to help evaluate and plan the
+        enhancement.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: A brief explanation of the feature or improvement you're proposing.
+      placeholder: What should be added or improved?
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use Case / Motivation
+      description: >-
+        Describe the problem this feature solves or the scenario where it is
+        needed.
+      placeholder:  |
+        - Why is this feature useful?
+        - What scenario does it improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: Proposed Solution (optional)
+      description: If you have an idea of how this should work, describe it here.
+      placeholder: Describe any possible API, syntax, or behavior...
+    validations:
+      required: false
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional Context (optional)
+      description: Add code samples, references, or notes that might help.
+      placeholder: Anything else we should know?
+    validations:
+      required: false
