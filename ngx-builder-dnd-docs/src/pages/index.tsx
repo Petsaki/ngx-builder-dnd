@@ -40,7 +40,7 @@ function HomepageHeader() {
             </Link>
             <a
               className="button button--lg button--github"
-              href="https://github.com/yourusername/ngx-builder-dnd"
+              href="https://github.com/Petsaki/ngx-builder-dnd"
               target="_blank"
             >
               <GithubLogo/>

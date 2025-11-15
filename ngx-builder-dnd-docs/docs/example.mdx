@@ -5,12 +5,12 @@ sidebar_position: 3
 
 # Example
 
-The **demo app** shows how to combine different features of **ngx-builder-dnd** to build a functional drag-and-drop editor.
-It runs directly on StackBlitz, so you can explore the code and interact with it live.
+The **demo application** demonstrates how to integrate various **ngx-builder-dnd** features to create a useful drag-and-drop editor.
+You can examine the code and engage with it in real time because it runs directly on StackBlitz.
 
 ## Live Demo
 
-You can try the demo directly below, or [open it on StackBlitz](https://stackblitz.com/edit/withastro-astro-expmkf?file=src%2Fpages%2Findex.astro) if the embed does not load in your browser.
+If the embed does not load in your browser, you can try the demo right below or [open it on StackBlitz](https://stackblitz.com/edit/withastro-astro-expmkf?file=src%2Fpages%2Findex.astro).
 
 <iframe
   title="ngx-builder-dnd demo"
@@ -22,17 +22,16 @@ You can try the demo directly below, or [open it on StackBlitz](https://stackbli
 
 ## What the Demo Shows
 
-- **Two types of draggable items**
-  - **Structure items**: can be reordered and accept other blocks as children.
-  - **Content blocks**: can only be placed inside structure items.
+- **There are two kinds of draggable objects**
+  - **Structure items**: accepts other blocks as children.
+  - **Content blocks**: can be positioned inside structural elements.
 
 - **Nested drop zones**
-  - **Structures**: act as top-level containers that accept **sub-structures** only. In the demo each structure includes one or more hard-coded sub-structure slots (you can copy or delete them to change available slots).
-  - **Sub-structures**: live inside structures and are the zones that accept **blocks**. Sub-structures hold and arrange blocks; this separation lets structures manage layout while sub-structures handle block placement.
+  - **Structures**: serve as top-level containers that can only take **sub-structures**. Each structure in the demo has one or more sub-structure slots that are hard-coded; you can copy or remove them to the slots that are available.
+  - **Sub-structures**: areas that take **blocks** and lives inside structures. Blocks are stored and organized by sub-structures, allowing structures to control layout while sub-structures take care of block placement.
 
 - **Rich interactions**
-  - All blocks include **hover states**, **drop indicators**, and **action buttons** for a smoother editing experience.
-
+  - For a more seamless editing experience, every block has **action buttons**, **drop indicators**, and **hover states**.
 ---
 
 ## Preview
@@ -47,8 +46,6 @@ Here's a quick look at the demo in action (GIFs for fast preview):
 
 - **Using the action buttons**
 ![Using the action buttons](/img/using_action_buttons.gif)
-
----
 
 :::tip[Next Steps]
 

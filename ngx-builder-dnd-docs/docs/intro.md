@@ -4,13 +4,19 @@ sidebar_position: 1
 
 # Introduction
 
-**ngx-builder-dnd** is an Angular library for building dynamic drag-and-drop interfaces, powered by [Atlassian's Pragmatic Drag and Drop](https://atlassian.design/components/pragmatic-drag-and-drop/). It provides an opinionated layer on top of pDnD to make it easier for Angular developers to create builders, dashboards, editors, and other interactive layouts.  
+**ngx-builder-dnd** is a directive-driven drag-and-drop engine created for Angular. It allows you to create anything from basic reorderable lists to sophisticated editors, nested builders, dashboards, and custom layout systems, all built around the conventions that Angular developers are already familiar with.
 
-By building on top of pDnD and integrating tightly with Angular, `ngx-builder-dnd` gives you:  
+The library's main focus is on **directives**, which gives you complete control over your user interface's interactions, templates, and structure. You provide your own styling and componentry. The drag-and-drop logic underneath them is merely powered by `ngx-builder-dnd`. Example components are included only as learning references, not as required.
 
-- **Ready-to-use components** so you can start building drag-and-drop UIs without writing everything from scratch  
-- **Flexibility for advanced use cases**, letting you plug in your own components and extend behavior as needed  
-- **Developer-friendly tools** that simplify state handling and interactions without limiting your architecture  
-- **High customizability**, making it suitable for simple prototypes or complex production builders  
 
-Whether you're building a form builder, a page designer, or a custom admin dashboard, `ngx-builder-dnd` gives you the building blocks to move faster.
+The library's foundation is [**Pragmatic Drag and Drop**](https://atlassian.design/components/pragmatic-drag-and-drop/), which exposes reactive events, actions, and extension points in an Angular-friendly manner. This allows for deeper customization when necessary, while still providing you with a clear, declarative API.
+
+
+Using `ngx-builder-dnd`, you get:
+
+* **Directive-first architecture** which keeps templates clean and avoids boilerplate
+* **Full UI freedom**, allowing you to shape the structure and styling of your builder
+* **Reactive events and extensibility**, making it suitable for complex, nested, or dynamic layouts
+* **A clear mental model**, backed by minor helper components and patterns to guide implementation
+
+`ngx-builder-dnd` offers the drag-and-drop tools for creating page builders, editors, dashboards, and other interactive layouts so you can concentrate on your application rather than its technical aspects.

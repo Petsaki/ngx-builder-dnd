@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Pragmatic drag-and-drop for Angular',
   tagline:
-    'ngx-builder-dnd provides a directive-driven drag-and-drop engine built for Angular developers. Easily craft editors, nested builders, and complex layouts with full control, reactive events, and extensibility, all within the comfort and conventions of the Angular ecosystem.',
+    'ngx-builder-dnd offers a directive-driven drag-and-drop engine. With the ease and familiarity of the Angular ecosystem, you can create editors, nested builders, and intricate layouts with complete control, extensibility, and reactive events.',
   favicon: 'img/ngx_builder_dnd_favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -47,9 +47,6 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl: 'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
         },
         theme: {
           customCss: './src/css/custom.css',
@@ -102,33 +99,42 @@ const config: Config = {
           ],
         },
         {
-          title: 'Community',
+          title: 'Resources',
           items: [
             {
-              label: 'Stack Overflow',
-              href: 'https://stackoverflow.com/questions/tagged/docusaurus',
+              label: 'StackBlitz Demo',
+              href: 'https://stackblitz.com/edit/withastro-astro-expmkf?file=src%2Fpages%2Findex.astro',
             },
             {
-              label: 'Discord',
-              href: 'https://discordapp.com/invite/docusaurus',
-            },
-            {
-              label: 'X',
-              href: 'https://x.com/docusaurus',
+              label: 'Pragmatic DnD',
+              href: 'https://atlassian.design/components/pragmatic-drag-and-drop/about',
             },
           ],
         },
         {
-          title: 'More',
+          title: 'Help',
           items: [
             {
               label: 'GitHub',
               href: 'https://github.com/Petsaki/ngx-builder-dnd',
             },
+            {
+              label: 'Report an Issue',
+              href: 'https://github.com/Petsaki/ngx-builder-dnd/issues',
+            },
+          ],
+        },
+        {
+          title: 'Profiles',
+          items: [
+            {
+              label: 'LinkedIn',
+              href: 'https://www.linkedin.com/in/marios-giatsidis-789b19250/',
+            },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Petsaki, Inc. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Giatsidis Marios, Inc. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
