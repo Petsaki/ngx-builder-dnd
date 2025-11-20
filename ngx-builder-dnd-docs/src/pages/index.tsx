@@ -51,7 +51,7 @@ function HomepageHeader() {
           <FusionMark />
           <div className={clsx(styles.codeContainer)}>
             <h2>Try it out:</h2>
-            <CodeBlock language="bash">npm install @ngx-builder-dnd@latest</CodeBlock>
+            <CodeBlock language="bash">npm install ngx-builder-dnd@latest</CodeBlock>
           </div>
         </div>
       </div>
