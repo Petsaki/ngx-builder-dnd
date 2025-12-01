@@ -32,9 +32,12 @@ export class DropZoneDirective<T extends DndTreeItem> extends DropZone<T> implem
 
   private cleanup: (() => void) | null = null;
 
-  constructor(private el: ElementRef<HTMLElement>) {
+  constructor(protected el: ElementRef<HTMLElement>) {
     super();
   }
+
+  /** Optional hook for subclasses during OnInit. */
+  protected onInit(): void {}
 
   ngOnInit(): void {
     if (!this.item) {
@@ -42,13 +45,23 @@ export class DropZoneDirective<T extends DndTreeItem> extends DropZone<T> implem
     }
 
     this.element = this.el.nativeElement;
+    this.onInit();
   }
+
+  /** Optional hook for subclasses during AfterViewInit. */
+  protected afterViewInit(): void {}
 
   ngAfterViewInit(): void {
     this.cleanup = this.combineDragDrop();
+    this.afterViewInit();
   }
 
+  /** Optional hook for subclasses during OnDestroy. */
+  protected onDestroy(): void {}
+
   ngOnDestroy(): void {
+    this.onDestroy();
+    this.destroySubjects();
     this.cleanup?.();
   }
 }

@@ -29,6 +29,8 @@ import { DragSourceComponent } from './components/drag-source/drag-source.compon
 import { DragListComponent } from './components/drag-list/drag-list.component';
 import { DragSourceListComponent } from './components/drag-source-list/drag-source-list.component';
 import { ItemActionButtonComponent } from './components/item-action-button/item-action-button.component';
+import { DropEdgeIndicatorComponent } from './components/drop-edge-indicator/drop-edge-indicator.component';
+import { DropCombineIndicatorComponent } from './components/drop-combine-indicator/drop-combine-indicator.component';
 
 @NgModule({
   imports: [CommonModule],
@@ -50,6 +52,8 @@ import { ItemActionButtonComponent } from './components/item-action-button/item-
     DropListTemplateDirective,
     ItemActionTemplateDirective,
     ClickOutsideDirective,
+    DropEdgeIndicatorComponent,
+    DropCombineIndicatorComponent,
   ],
   exports: [
     ItemActionsComponent,
@@ -68,6 +72,8 @@ import { ItemActionButtonComponent } from './components/item-action-button/item-
     DropListDirective,
     DropListTemplateDirective,
     ItemActionTemplateDirective,
+    DropEdgeIndicatorComponent,
+    DropCombineIndicatorComponent,
   ],
   providers: [ItemSelectionService, ItemHoverService, TreeStateService],
 })

@@ -63,11 +63,11 @@ export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T
         },
       }),
       onDragStart: () => {
-        this._dropTarget$.next('is-dragging');
+        this.stateManager.updateDropTarget('is-dragging');
         this._isDragging$.next(true);
       },
       onDrop: () => {
-        this._dropTarget$.next('idle');
+        this.stateManager.updateDropTarget('idle');
         this._isDragging$.next(false);
         this.cleanupPreview();
       },

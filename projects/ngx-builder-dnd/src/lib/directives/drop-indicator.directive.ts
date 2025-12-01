@@ -7,6 +7,7 @@ import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { DropZoneDirective } from './drop-zone.directive';
 import { DropListDirective } from './drop-list.directive';
 import { TreeItem } from '../models/tree-state.model';
+import { type Instruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 
 /**
  * Displays a visual **drop indicator** when an item is dragged over a compatible drop zone.
@@ -82,9 +83,9 @@ export class DropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
   private observeDropState(): void {
     if (!this.zoneDirective) return;
 
-    combineLatest([this.zoneDirective.dropTarget$, this.zoneDirective.closestEdge$]).subscribe(([state, edge]) => {
-      if (state === 'is-dragging-over' && edge) {
-        this.showDropIndicator(edge);
+    combineLatest([this.zoneDirective.dropTarget$, this.zoneDirective.closestEdge$, this.zoneDirective.instruction$]).subscribe(([state, edge, instruction]) => {
+      if (state === 'is-dragging-over' && edge && instruction) {
+        this.showDropIndicator(edge, instruction);
       } else {
         this.removeDropIndicator();
       }
@@ -95,9 +96,10 @@ export class DropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
    * Creates or updates the drop indicator component,
    * positioning it according to the closest edge of the drop target.
    */
-  private showDropIndicator(edge: Edge): void {
+  private showDropIndicator(edge: Edge, instruction: Instruction): void {
     if (this.indicatorRef) {
       this.indicatorRef.setInput('edge', edge);
+      this.indicatorRef.setInput('instruction', instruction);
 
       return;
     }
@@ -121,6 +123,7 @@ export class DropIndicatorDirective implements OnInit, OnChanges, OnDestroy {
     if (this.customDropIndicatorClass) this.indicatorRef.location.nativeElement.classList.add(this.customDropIndicatorClass);
 
     this.indicatorRef.setInput('edge', edge);
+    this.indicatorRef.setInput('instruction', instruction);
     this.indicatorRef.setInput('gap', '0px');
   }
 

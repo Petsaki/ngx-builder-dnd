@@ -160,5 +160,6 @@ export class DragSourceComponent<TType> implements OnChanges, OnDestroy {
 
   ngOnDestroy(): void {
     this.cleanup?.();
+    this.state.complete();
   }
 }

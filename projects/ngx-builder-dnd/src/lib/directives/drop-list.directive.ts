@@ -4,7 +4,7 @@ import { dropTargetForElements, monitorForElements } from '@atlaskit/pragmatic-d
 import { BaseEventPayload, ElementDragPayload, ElementDragType } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
 import { extractInstruction, type Instruction, attachInstruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 import { TreeItem } from '../models/tree-state.model';
-import { BehaviorSubject } from 'rxjs';
+import { Observable } from 'rxjs';
 import { DropOperations } from '../models/drop-operations.model';
 import { DragState, isDragSourceItem } from '../models/drag-source.model';
 import { TreeStateService } from '../services/tree-state.service';
@@ -14,6 +14,7 @@ import { isDndItem } from '../models/dnd-item.model';
 import { Edge, attachClosestEdge, extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { ClickOutsideDirective } from './click-outside.directive';
 import { isTouchDevice } from '../utils/device.utils';
+import { DndStateManager } from '../core/dnd-state.manager';
 
 /**
  * Provides a **droppable list container** for draggable tree items.
@@ -70,10 +71,24 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
     this.hoverService.setHoveredItem(null);
   }
 
-  dropTarget$ = new BehaviorSubject<DragState>('idle');
-  closestEdge$ = new BehaviorSubject<Edge | null>(null);
+  protected stateManager = new DndStateManager();
 
   private cleanup: (() => void) | null = null;
+
+  /** Observable for the current drag state. */
+  get dropTarget$(): Observable<DragState> {
+    return this.stateManager.dropTarget$;
+  }
+
+  /** Observable for the current instruction state while dragging. */
+  get instruction$(): Observable<Instruction | null> {
+    return this.stateManager.instruction$;
+  }
+
+  /** Observable for the closest edge being hovered. */
+  get closestEdge$(): Observable<Edge | null> {
+    return this.stateManager.closestEdge$;
+  }
 
   constructor(
     private hostRef: ElementRef<HTMLElement>,
@@ -130,26 +145,30 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
         },
         onDragStart: () => {},
         onDragEnter: ({ location, self }) => {
-          this.closestEdge$.next(location.current.dropTargets.length === 1 ? extractClosestEdge(self.data) : null);
-          this.dropTarget$.next(location.current.dropTargets.length === 1 ? 'is-dragging-over' : null);
+          this.stateManager.updateClosestEdge(location.current.dropTargets.length === 1 ? extractClosestEdge(self.data) : null);
+          this.stateManager.updateInstruction(location.current.dropTargets.length === 1 ? extractInstruction(self.data) : null);
+          this.stateManager.updateDropTarget(location.current.dropTargets.length === 1 ? 'is-dragging-over' : null);
         },
         onDrag: ({ location, self }) => {
-          this.closestEdge$.next(location.current.dropTargets.length === 1 ? extractClosestEdge(self.data) : null);
+          this.stateManager.updateClosestEdge(location.current.dropTargets.length === 1 ? extractClosestEdge(self.data) : null);
+          this.stateManager.updateInstruction(location.current.dropTargets.length === 1 ? extractInstruction(self.data) : null);
 
-          if (location.current.dropTargets.length === 1 && this.dropTarget$.value !== 'is-dragging-over') {
-            this.dropTarget$.next('is-dragging-over');
-          } else if (location.current.dropTargets.length > 1 && this.dropTarget$.value !== null) {
-            this.dropTarget$.next(null);
+          if (location.current.dropTargets.length === 1 && this.stateManager.dropTarget !== 'is-dragging-over') {
+            this.stateManager.updateDropTarget('is-dragging-over');
+          } else if (location.current.dropTargets.length > 1 && this.stateManager.dropTarget !== null) {
+            this.stateManager.updateDropTarget(null);
           }
         },
         onDropTargetChange: () => {},
         onDragLeave: () => {
-          this.closestEdge$.next(null);
-          this.dropTarget$.next('idle');
+          this.stateManager.updateClosestEdge(null);
+          this.stateManager.updateInstruction(null);
+          this.stateManager.updateDropTarget('idle');
         },
         onDrop: () => {
-          this.closestEdge$.next(null);
-          this.dropTarget$.next('idle');
+          this.stateManager.updateClosestEdge(null);
+          this.stateManager.updateInstruction(null);
+          this.stateManager.updateDropTarget('idle');
         },
       }),
     );
@@ -256,5 +275,6 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
 
   override onDestroy(): void {
     this.cleanup?.();
+    this.stateManager.destroy();
   }
 }

@@ -1,24 +1,15 @@
 @use "theme" as dnd
 
 .edge-line
-  background-color: dnd.$black
+  background-color: rgba(dnd.$dnd-drop-indicator-base-color, dnd.$dnd-drop-indicator-overlay-opacity)
   position: absolute
   z-index: 20
   pointer-events: none
   box-sizing: border-box
 
   &::before
-    content: 'Drop here'
-    position: absolute
-    width: fit-content
-    border-radius: 12px
-    background-color: dnd.$black
-    color: dnd.$white
-    transform: translate(-50%, -50%)
-    text-align: center
-    left: 50%
-    font-size: calc(1rem - 2px)
-    line-height: 1rem
+    @include dnd.drop-label
+    backdrop-filter: blur(10px)
 
 // Orientation styles
 .orientation-horizontal
@@ -27,7 +18,7 @@
   right: 0
 
   &::before
-    padding: 0.25rem 0.5rem
+    padding: dnd.$dnd-drop-label-padding dnd.$dnd-drop-label-padding * 2
 
 .orientation-vertical
   width: var(--line-thickness)
@@ -36,7 +27,7 @@
 
   &::before
     top: 50%
-    padding: 0.5rem 0.25rem
+    padding: dnd.$dnd-drop-label-padding * 2 dnd.$dnd-drop-label-padding
 
 // Edge-specific alignment
 .edge-top

@@ -1,16 +1,12 @@
 @use "theme" as dnd
 
-$base-bg-color: rgba(51, 51, 51, 0.9019607843)
-
-$image-size: 24px
-
 :host
-  width: dnd.$action-button-size
-  height: dnd.$action-button-size
-  background-color: $base-bg-color
+  width: dnd.$dnd-action-button-size
+  height: dnd.$dnd-action-button-size
+  background-color: dnd.$dnd-item-action-btn-bg-color
   pointer-events: all
-  color: dnd.$white
-  border-radius: dnd.$action-button-rounded
+  color: dnd.$dnd-color-white
+  border-radius: dnd.$dnd-action-button-rounded
   display: inline-flex
   position: relative
   align-items: center
@@ -30,5 +26,5 @@ $image-size: 24px
     background-repeat: no-repeat
     pointer-events: none
     display: inline-block
-    height: $image-size
-    width: $image-size
+    height: dnd.$dnd-item-action-btn-img-size
+    width: dnd.$dnd-item-action-btn-img-size

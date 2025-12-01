@@ -1,11 +1,12 @@
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, distinctUntilChanged, Observable } from 'rxjs';
 import { DndTreeItem, isDndItem } from '../models/dnd-item.model';
 import { dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
-import { attachInstruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
+import { attachInstruction, extractInstruction, type Instruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 import { attachClosestEdge, Edge, extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { DragState, isDragSourceItem, DragSourceData } from '../models/drag-source.model';
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { DropOperations } from '../models/drop-operations.model';
+import { DndStateManager } from './dnd-state.manager';
 
 /**
  * Abstract base class for a drop zone.
@@ -21,23 +22,28 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
 
   private readonly itemClass = 'ngx-drag-list--item';
 
-  protected _dropTarget$ = new BehaviorSubject<DragState>('idle');
+  protected stateManager = new DndStateManager();
+
   protected _isDragging$ = new BehaviorSubject<boolean>(false);
-  protected _closestEdge$ = new BehaviorSubject<Edge | null>(null);
 
   /** Observable for the current drag state. */
   get dropTarget$(): Observable<DragState> {
-    return this._dropTarget$.asObservable();
+    return this.stateManager.dropTarget$;
+  }
+
+  /** Observable for the current instruction state while dragging. */
+  get instruction$(): Observable<Instruction | null> {
+    return this.stateManager.instruction$;
   }
 
   /** Observable for the dragging state. */
   get isDragging$(): Observable<boolean> {
-    return this._isDragging$.asObservable();
+    return this._isDragging$.pipe(distinctUntilChanged());
   }
 
   /** Observable for the closest edge being hovered. */
   get closestEdge$(): Observable<Edge | null> {
-    return this._closestEdge$.asObservable();
+    return this.stateManager.closestEdge$;
   }
 
   /** Initializes the drop zone element with default classes. */
@@ -118,46 +124,52 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
         return this.canDrop(source.data);
       },
       onDragEnter: ({ self }) => {
-        this._closestEdge$.next(this.shouldHandleDrag() ? extractClosestEdge(self.data) : null);
-        this._dropTarget$.next('is-dragging-over');
+        this.stateManager.updateClosestEdge(this.shouldHandleDrag() ? extractClosestEdge(self.data) : null);
+        this.stateManager.updateDropTarget('is-dragging-over');
+        this.stateManager.updateInstruction(this.shouldHandleDrag() ? extractInstruction(self.data) : null);
       },
 
       onDragLeave: () => {
-        this._dropTarget$.next('idle');
-        this._closestEdge$.next(null);
+        this.stateManager.updateDropTarget('idle');
+        this.clearDragInteraction();
       },
 
       onDrop: () => {
-        this._dropTarget$.next('idle');
-        this._closestEdge$.next(null);
+        this.stateManager.updateDropTarget('idle');
+        this.clearDragInteraction();
       },
 
       onDrag: ({ self, location }) => {
         if (!this.shouldHandleDrag()) {
-          this._closestEdge$.next(null);
+          this.clearDragInteraction();
 
           return;
         }
 
         if (location.current.dropTargets[0].element !== self.element) {
-          this._closestEdge$.next(null);
+          this.clearDragInteraction();
 
           return;
         }
 
-        const edge = extractClosestEdge(self.data);
-
-        if (this._dropTarget$.value === 'is-dragging-over' && this._closestEdge$.value === edge) {
-          return;
-        }
-
-        this._closestEdge$.next(edge);
+        this.stateManager.updateClosestEdge(extractClosestEdge(self.data));
+        this.stateManager.updateInstruction(extractInstruction(self.data));
       },
 
       getIsSticky: () => false,
     });
   }
 
+  private clearDragInteraction(): void {
+    this.stateManager.updateClosestEdge(null);
+    this.stateManager.updateInstruction(null);
+  }
+
   /** Abstract method to combine drag-and-drop behavior. */
   protected abstract combineDragDrop(): ReturnType<typeof combine>;
+
+  protected destroySubjects(): void {
+    this.stateManager.destroy();
+    this._isDragging$.complete();
+  }
 }
