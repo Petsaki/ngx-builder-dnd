@@ -1,7 +1,6 @@
 import { AfterViewInit, Directive, ElementRef, HostListener, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
-import { dropTargetForElements, monitorForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
-import { BaseEventPayload, ElementDragPayload, ElementDragType } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
+import { dropTargetForElements, monitorForElements, type ElementDropTargetEventBasePayload } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { extractInstruction, type Instruction, attachInstruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 import { TreeItem } from '../models/tree-state.model';
 import { Observable } from 'rxjs';
@@ -48,7 +47,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
   /** The list of items managed by this drop zone. */
   @Input() list: T[] = [];
   /** Function to create a new item when a new element is dropped in. Required for external drops. */
-  @Input() createItem: (source: ElementDragPayload) => T;
+  @Input() createItem: (args: ElementDropTargetEventBasePayload) => T;
   /** List of allowed item types that can be dropped. */
   @Input() allowedItems: Array<string | number> | undefined;
   /** Optional DOM element used as the host for drop indicators. */
@@ -194,7 +193,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
   }
 
   /** Handles drop logic for both new and existing draggable items. */
-  private onDropItem(args: BaseEventPayload<ElementDragType>): void {
+  private onDropItem(args: ElementDropTargetEventBasePayload): void {
     const { location, source } = args;
 
     // Didn't drop on anything
@@ -208,7 +207,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
         throw new Error(`[ngxDropList] Missing required Input: 'createItem'`);
       }
 
-      const newItem = this.createItem(source);
+      const newItem = this.createItem(args);
 
       const target = location.current.dropTargets[0];
       const targetId = target.data['id'] as string;

@@ -1,6 +1,6 @@
 import { BehaviorSubject, distinctUntilChanged, Observable } from 'rxjs';
 import { DndTreeItem, isDndItem } from '../models/dnd-item.model';
-import { dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+import { dropTargetForElements, type ElementDropTargetEventBasePayload } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { attachInstruction, extractInstruction, type Instruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 import { attachClosestEdge, Edge, extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { DragState, isDragSourceItem, DragSourceData } from '../models/drag-source.model';
@@ -65,7 +65,7 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
   }
 
   /** Determines if the drop zone should currently handle drag events. */
-  protected abstract shouldHandleDrag(): boolean;
+  protected abstract shouldHandleDrag(args: ElementDropTargetEventBasePayload): boolean;
 
   /**
    * Determines whether a drag item can be dropped on this zone.
@@ -123,10 +123,10 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
       canDrop: ({ source }): boolean => {
         return this.canDrop(source.data);
       },
-      onDragEnter: ({ self }) => {
-        this.stateManager.updateClosestEdge(this.shouldHandleDrag() ? extractClosestEdge(self.data) : null);
+      onDragEnter: (args) => {
+        this.stateManager.updateClosestEdge(this.shouldHandleDrag(args) ? extractClosestEdge(args.self.data) : null);
         this.stateManager.updateDropTarget('is-dragging-over');
-        this.stateManager.updateInstruction(this.shouldHandleDrag() ? extractInstruction(self.data) : null);
+        this.stateManager.updateInstruction(this.shouldHandleDrag(args) ? extractInstruction(args.self.data) : null);
       },
 
       onDragLeave: () => {
@@ -139,8 +139,10 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
         this.clearDragInteraction();
       },
 
-      onDrag: ({ self, location }) => {
-        if (!this.shouldHandleDrag()) {
+      onDrag: (args) => {
+        const { self, location } = args;
+
+        if (!this.shouldHandleDrag(args)) {
           this.clearDragInteraction();
 
           return;

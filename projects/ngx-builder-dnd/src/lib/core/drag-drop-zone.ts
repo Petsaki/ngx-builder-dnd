@@ -1,5 +1,5 @@
 import { DndTreeItem, getDndItem } from '../models/dnd-item.model';
-import { draggable } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+import { draggable, type ElementDropTargetEventBasePayload } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
@@ -85,7 +85,7 @@ export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T
     };
   }
 
-  protected shouldHandleDrag(): boolean {
+  protected shouldHandleDrag(args: ElementDropTargetEventBasePayload): boolean {
     return true;
   }
 

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ContentChild, ElementRef, Input, TemplateRef, ViewChild, ViewEncapsulation } from '@angular/core';
 import { TreeItem } from '../../models/tree-state.model';
-import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
+import { type ElementDropTargetEventBasePayload } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { TreeStateService } from '../../services/tree-state.service';
 import { DropListTemplateContext, DropListTemplateDirective } from '../../template-guards/drop-list-template.directive';
 import { DndTreeItem } from '../../models/dnd-item.model';
@@ -44,7 +44,7 @@ export class DragListComponent<T extends DndTreeItem> {
    * A function that defines how new items are created
    * when a drag payload is dropped into the list.
    */
-  @Input() createItem: (source: ElementDragPayload) => T;
+  @Input() createItem: (args: ElementDropTargetEventBasePayload) => T;
   /** Allowed item types for this drop zone. */
   @Input() allowedItems: Array<string | number> | undefined;
   /** Template reference used to render list content. */

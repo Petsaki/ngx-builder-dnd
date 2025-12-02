@@ -1,6 +1,6 @@
 import { BehaviorSubject, distinctUntilChanged } from 'rxjs';
 import { DragState } from '../models';
-import { Instruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/dist/types/list-item';
+import { type Instruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 
 export class DndStateManager {

@@ -3,6 +3,7 @@ import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { BaseDropZone } from './base-drop-zone';
 import { DropOperations } from '../models/drop-operations.model';
+import { type ElementDropTargetEventBasePayload } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 
 /**
  * Abstract drop zone for non-draggable tree items.
@@ -27,7 +28,7 @@ export abstract class DropZone<T extends DndTreeItem> extends BaseDropZone<T> {
     return combine(this.setupDropTarget());
   }
 
-  protected shouldHandleDrag(): boolean {
+  protected shouldHandleDrag(args: ElementDropTargetEventBasePayload): boolean {
     return !this.item.children?.length;
   }
 }
