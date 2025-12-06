@@ -21,6 +21,9 @@ export const remove = <T extends TreeItem>(data: T[], id: string): T[] => {
 
 /** Inserts a new item before the target ID within the tree. */
 export const insertBefore = <T extends TreeItem>(data: T[], targetId: string, newItem: T): T[] => {
+  // If item dropped inside parent
+  if (targetId === parentDropZone) return [newItem, ...data];
+
   return data.flatMap((item) => {
     if (item.id === targetId) {
       return [newItem, item];

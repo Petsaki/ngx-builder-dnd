@@ -1,6 +1,6 @@
 import { AfterViewInit, Directive, ElementRef, HostListener, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
-import { dropTargetForElements, monitorForElements, type ElementDropTargetEventBasePayload } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+import { dropTargetForElements, ElementDragPayload, monitorForElements, type ElementDropTargetEventBasePayload } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { extractInstruction, type Instruction, attachInstruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 import { TreeItem } from '../models/tree-state.model';
 import { Observable } from 'rxjs';
@@ -14,6 +14,7 @@ import { Edge, attachClosestEdge, extractClosestEdge } from '@atlaskit/pragmatic
 import { ClickOutsideDirective } from './click-outside.directive';
 import { isTouchDevice } from '../utils/device.utils';
 import { DndStateManager } from '../core/dnd-state.manager';
+import { inferAxis } from '../utils/axis.util';
 
 /**
  * Provides a **droppable list container** for draggable tree items.
@@ -52,10 +53,13 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
   @Input() allowedItems: Array<string | number> | undefined;
   /** Optional DOM element used as the host for drop indicators. */
   @Input() dropIndicatorHostRef: HTMLElement;
-  /** Drop operation settings. */
+  /** Controls which drop operations are allowed. */
   @Input() operations: DropOperations = {
+    'reorder-before': 'available',
     'reorder-after': 'available',
   };
+  /** Allowed edges used to determine the closest drop position. */
+  @Input() allowedEdges: Edge[] = ['top', 'bottom'];
 
   @HostListener('mouseover', ['$event'])
   onMouseOver(event: MouseEvent): void {
@@ -119,28 +123,25 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
       }),
       dropTargetForElements({
         element,
-        canDrop: ({ source }) => this.canDrop(source.data),
+        canDrop: ({ source }) => this.canDrop(source),
         getIsSticky: () => false,
         getData: ({ input, element }) => {
-          const edge = attachClosestEdge(
-            { id: parentDropZone },
-            {
-              input,
-              element: this.dropIndicatorHostRef ?? element,
-              allowedEdges: ['top', 'bottom'],
-            },
-          );
+          const data = { id: parentDropZone };
 
-          const instruction = attachInstruction(
-            { id: parentDropZone },
-            {
-              input,
-              element,
-              operations: this.operations,
-            },
-          );
+          const edge = attachClosestEdge(null, {
+            input,
+            element: this.dropIndicatorHostRef ?? element,
+            allowedEdges: this.allowedEdges,
+          });
 
-          return { ...edge, ...instruction };
+          const instruction = attachInstruction(null, {
+            input,
+            element: this.dropIndicatorHostRef ?? element,
+            operations: this.operations,
+            axis: inferAxis(this.allowedEdges),
+          });
+
+          return { ...data, ...edge, ...instruction };
         },
         onDragStart: () => {},
         onDragEnter: ({ location, self }) => {
@@ -256,10 +257,12 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
   }
 
   /** Checks if the dropped item type is allowed within this list. */
-  private canDrop(data: Record<string, unknown>): boolean {
+  private canDrop(source: ElementDragPayload): boolean {
     if (!this.allowedItems) return true;
 
     let isAllowedItem = false;
+
+    const data = source.data;
 
     if (isDragSourceItem(data)) {
       isAllowedItem = this.allowedItems.some((allowedItem) => allowedItem === data.type);

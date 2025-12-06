@@ -1,5 +1,5 @@
 import { DndTreeItem, getDndItem } from '../models/dnd-item.model';
-import { draggable, type ElementDropTargetEventBasePayload } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+import { draggable, type ElementDropTargetGetFeedbackArgs } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
@@ -74,19 +74,15 @@ export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T
     });
   }
 
-  protected override getDropEdges(): Edge[] {
+  protected override getDropEdges(args: ElementDropTargetGetFeedbackArgs): Edge[] {
     return ['top', 'bottom'];
   }
 
-  protected override getDropOperations(): DropOperations {
+  protected override getDropOperations(args: ElementDropTargetGetFeedbackArgs): DropOperations {
     return {
       'reorder-before': 'available',
       'reorder-after': 'available',
     };
-  }
-
-  protected shouldHandleDrag(args: ElementDropTargetEventBasePayload): boolean {
-    return true;
   }
 
   protected combineDragDrop(handle?: HTMLElement): ReturnType<typeof combine> {

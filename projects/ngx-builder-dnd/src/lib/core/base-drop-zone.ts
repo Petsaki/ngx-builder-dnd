@@ -1,12 +1,13 @@
 import { BehaviorSubject, distinctUntilChanged, Observable } from 'rxjs';
 import { DndTreeItem, isDndItem } from '../models/dnd-item.model';
-import { dropTargetForElements, type ElementDropTargetEventBasePayload } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+import { dropTargetForElements, ElementDragPayload, type ElementDropTargetGetFeedbackArgs } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { attachInstruction, extractInstruction, type Instruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 import { attachClosestEdge, Edge, extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { DragState, isDragSourceItem, DragSourceData } from '../models/drag-source.model';
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
 import { DropOperations } from '../models/drop-operations.model';
 import { DndStateManager } from './dnd-state.manager';
+import { inferAxis } from '../utils/axis.util';
 
 /**
  * Abstract base class for a drop zone.
@@ -52,32 +53,36 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
   }
 
   /** Returns the edges that this drop zone will accept. */
-  protected getDropEdges(): Edge[] {
+  protected getDropEdges(args: ElementDropTargetGetFeedbackArgs): Edge[] {
     return ['top', 'bottom'];
   }
 
   /** Returns available drop operations for this drop zone. */
-  protected getDropOperations(): DropOperations {
+  protected getDropOperations(args: ElementDropTargetGetFeedbackArgs): DropOperations {
     return {
       'reorder-before': 'available',
       'reorder-after': 'available',
     };
   }
 
-  /** Determines if the drop zone should currently handle drag events. */
-  protected abstract shouldHandleDrag(args: ElementDropTargetEventBasePayload): boolean;
+  /** Determines whether the drop zone should currently handle drag source. */
+  protected shouldHandleDrag(source: ElementDragPayload): boolean {
+    return true;
+  }
 
   /**
    * Determines whether a drag item can be dropped on this zone.
    * @param data - Data from the drag item.
    * @returns True if the item is allowed, false otherwise.
    */
-  protected canDrop(data: Record<string, unknown>): boolean {
+  private canDrop(source: ElementDragPayload): boolean {
     if (!this.allowedItems) return true;
 
-    if (!this.getDropEdges()?.length) return false;
+    if (!this.shouldHandleDrag(source)) return false;
 
     let isAllowedItem = false;
+
+    const data = source.data;
 
     if (isDragSourceItem<DragSourceData<any>>(data)) {
       isAllowedItem = this.allowedItems.some((allowedItem) => allowedItem === data.type);
@@ -97,36 +102,34 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
   protected setupDropTarget(): ReturnType<typeof dropTargetForElements> {
     return dropTargetForElements({
       element: this.element,
+      getData: (args) => {
+        const { element, input } = args;
 
-      getData: ({ input, element }) => {
-        const edge = attachClosestEdge(
-          { id: this.item.type },
-          {
-            element: this.element,
-            input,
-            allowedEdges: this.getDropEdges(),
-          },
-        );
+        const data = { type: this.item.type, id: this.item.id };
 
-        const instruction = attachInstruction(
-          { id: this.item.id },
-          {
-            input,
-            element,
-            operations: this.getDropOperations(),
-          },
-        );
+        const edge = attachClosestEdge(null, {
+          element: this.element,
+          input,
+          allowedEdges: this.getDropEdges(args),
+        });
 
-        return { ...edge, ...instruction };
+        const instruction = attachInstruction(null, {
+          input,
+          element,
+          operations: this.getDropOperations(args),
+          axis: inferAxis(this.getDropEdges(args)),
+        });
+
+        return { ...data, ...edge, ...instruction };
       },
 
       canDrop: ({ source }): boolean => {
-        return this.canDrop(source.data);
+        return this.canDrop(source);
       },
-      onDragEnter: (args) => {
-        this.stateManager.updateClosestEdge(this.shouldHandleDrag(args) ? extractClosestEdge(args.self.data) : null);
+      onDragEnter: ({ self }) => {
+        this.stateManager.updateClosestEdge(extractClosestEdge(self.data));
         this.stateManager.updateDropTarget('is-dragging-over');
-        this.stateManager.updateInstruction(this.shouldHandleDrag(args) ? extractInstruction(args.self.data) : null);
+        this.stateManager.updateInstruction(extractInstruction(self.data));
       },
 
       onDragLeave: () => {
@@ -139,15 +142,7 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
         this.clearDragInteraction();
       },
 
-      onDrag: (args) => {
-        const { self, location } = args;
-
-        if (!this.shouldHandleDrag(args)) {
-          this.clearDragInteraction();
-
-          return;
-        }
-
+      onDrag: ({ self, location }) => {
         if (location.current.dropTargets[0].element !== self.element) {
           this.clearDragInteraction();
 
