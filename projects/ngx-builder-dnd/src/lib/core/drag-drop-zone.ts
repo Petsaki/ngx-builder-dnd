@@ -33,7 +33,8 @@ export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T
    */
   protected setupDraggable(handle?: HTMLElement): ReturnType<typeof draggable> {
     return draggable({
-      element: handle ?? this.customDragHandleElement ?? this.element,
+      element: this.element,
+      dragHandle: handle ?? this.customDragHandleElement,
       getInitialData: () => getDndItem(this.item),
       ...(!this.useBrowserPreview && {
         onGenerateDragPreview: ({ nativeSetDragImage }) => {

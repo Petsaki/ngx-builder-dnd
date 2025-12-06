@@ -1,8 +1,6 @@
 @use "theme" as dnd
 
 :host
-  width: dnd.$dnd-action-button-size
-  height: dnd.$dnd-action-button-size
   background-color: dnd.$dnd-item-action-btn-bg-color
   pointer-events: all
   color: dnd.$dnd-color-white
@@ -19,6 +17,13 @@
   overflow: visible
   cursor: pointer
   @include dnd.action-button-states
+
+  .ngx-item-action-button
+    width: dnd.$dnd-action-button-size
+    height: dnd.$dnd-action-button-size
+    display: inline-flex
+    align-items: center
+    justify-content: center
 
   svg
     fill: currentColor
