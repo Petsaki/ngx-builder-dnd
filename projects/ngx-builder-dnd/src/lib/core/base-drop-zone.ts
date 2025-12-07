@@ -76,9 +76,9 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
    * @returns True if the item is allowed, false otherwise.
    */
   private canDrop(source: ElementDragPayload): boolean {
-    if (!this.allowedItems) return true;
-
     if (!this.shouldHandleDrag(source)) return false;
+
+    if (!this.allowedItems) return true;
 
     let isAllowedItem = false;
 
@@ -126,7 +126,11 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
       canDrop: ({ source }): boolean => {
         return this.canDrop(source);
       },
-      onDragEnter: ({ self }) => {
+      onDragEnter: ({ self, source }) => {
+        const data = source.data;
+
+        if (isDndItem(data) && data.id === this.item.id) return;
+
         this.stateManager.updateClosestEdge(extractClosestEdge(self.data));
         this.stateManager.updateDropTarget('is-dragging-over');
         this.stateManager.updateInstruction(extractInstruction(self.data));
@@ -142,12 +146,16 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
         this.clearDragInteraction();
       },
 
-      onDrag: ({ self, location }) => {
+      onDrag: ({ self, location, source }) => {
         if (location.current.dropTargets[0].element !== self.element) {
           this.clearDragInteraction();
 
           return;
         }
+
+        const data = source.data;
+
+        if (isDndItem(data) && data.id === this.item.id) return;
 
         this.stateManager.updateClosestEdge(extractClosestEdge(self.data));
         this.stateManager.updateInstruction(extractInstruction(self.data));

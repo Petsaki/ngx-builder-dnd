@@ -4,6 +4,7 @@ import { type ElementDropTargetEventBasePayload } from '@atlaskit/pragmatic-drag
 import { TreeStateService } from '../../services/tree-state.service';
 import { DropListTemplateContext, DropListTemplateDirective } from '../../template-guards/drop-list-template.directive';
 import { DndTreeItem } from '../../models/dnd-item.model';
+import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 
 /**
  * Renders a droppable zone that displays a list of builder items,
@@ -51,6 +52,8 @@ export class DragListComponent<T extends DndTreeItem> {
   @Input() contentTemplate!: TemplateRef<DropListTemplateContext<T>>;
   /** Template to render when the list is empty. */
   @Input() emptyTemplate: TemplateRef<any>;
+  /** Allowed edges used to determine the closest drop position. */
+  @Input() allowedEdges: Edge[] = ['top', 'bottom'];
 
   @ContentChild(DropListTemplateDirective, { read: TemplateRef }) builderItemTemplate?: TemplateRef<DropListTemplateContext<T>>;
 

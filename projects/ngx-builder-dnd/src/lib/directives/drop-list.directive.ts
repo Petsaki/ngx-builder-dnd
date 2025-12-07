@@ -53,11 +53,6 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
   @Input() allowedItems: Array<string | number> | undefined;
   /** Optional DOM element used as the host for drop indicators. */
   @Input() dropIndicatorHostRef: HTMLElement;
-  /** Controls which drop operations are allowed. */
-  @Input() operations: DropOperations = {
-    'reorder-before': 'available',
-    'reorder-after': 'available',
-  };
   /** Allowed edges used to determine the closest drop position. */
   @Input() allowedEdges: Edge[] = ['top', 'bottom'];
 
@@ -137,7 +132,7 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
           const instruction = attachInstruction(null, {
             input,
             element: this.dropIndicatorHostRef ?? element,
-            operations: this.operations,
+            operations: this.getOperationsFromList(),
             axis: inferAxis(this.allowedEdges),
           });
 
@@ -191,6 +186,20 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
     const hoveredItem = this.findClosestItem(element);
 
     this.hoverService.setHoveredItem(hoveredItem);
+  }
+
+  /** Controls which drop operations are allowed base of the list. */
+  private getOperationsFromList(): DropOperations {
+    if (this.list.length) {
+      return {
+        'reorder-after': 'available',
+        'reorder-before': 'available',
+      };
+    }
+
+    return {
+      combine: 'available',
+    };
   }
 
   /** Handles drop logic for both new and existing draggable items. */
