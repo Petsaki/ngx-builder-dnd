@@ -17,7 +17,7 @@ export class BuilderService {
 
   constructor(private _itemSelectionService: ItemSelectionService) {}
 
-  createBlocks = (args: ElementDropTargetEventBasePayload): StructureBlockItem | ContentBlockItem | undefined => {
+  createBlocks = (args: ElementDropTargetEventBasePayload): StructureBlockItem | ContentBlockItem | null => {
     const { source } = args;
 
     if (this.isDemoTDraggableData<DemoTDraggableData<EmailDropItem, any>>(source.data)) {
@@ -59,7 +59,7 @@ export class BuilderService {
       }
     }
 
-    return undefined;
+    return null;
   };
 
   isDemoTDraggableData<T extends DemoTDraggableData<any, any> = DemoTDraggableData<any, any>>(data: Record<string | symbol, unknown>): data is T {

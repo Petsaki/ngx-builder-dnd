@@ -13,6 +13,9 @@ import { DropZone } from '../core/drop-zone';
  *
  * If the `item` is not provided, an error will be thrown at runtime.
  *
+ * Use the provided lifecycle hooks (`onInit`, `afterViewInit`, `onDestroy`)
+ * instead of Angular's native lifecycle hooks
+ *
  * ### Example:
  *
  * ```html

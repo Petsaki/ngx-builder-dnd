@@ -19,7 +19,9 @@ import { edgeStyles, edgeToOrientationMap, Orientation, orientationStyles } from
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DropEdgeIndicatorComponent implements OnChanges {
+  /** The edge where the drop indicator is placed. */
   @Input() edge!: Edge;
+  /** The gap between the drop indicator and the target element. */
   @Input() gap!: string;
 
   strokeSize = 2;

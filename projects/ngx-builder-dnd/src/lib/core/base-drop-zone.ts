@@ -23,6 +23,10 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
 
   private readonly itemClass = 'ngx-drag-list--item';
 
+  /**
+   * Manages the drag-and-drop state, including drop target, instruction, and closest edge information.
+   * Provides observables to track and update the drag state.
+   */
   protected stateManager = new DndStateManager();
 
   protected _isDragging$ = new BehaviorSubject<boolean>(false);
@@ -52,12 +56,18 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
     this.element.classList.add(this.itemClass);
   }
 
-  /** Returns the edges that this drop zone will accept. */
+  /** Returns the edges that this drop zone will accept.
+   *
+   * **Called repeatedly during drag.**
+   */
   protected getDropEdges(args: ElementDropTargetGetFeedbackArgs): Edge[] {
     return ['top', 'bottom'];
   }
 
-  /** Returns available drop operations for this drop zone. */
+  /** Returns available drop operations for this drop zone.
+   *
+   * **Called repeatedly during drag.**
+   */
   protected getDropOperations(args: ElementDropTargetGetFeedbackArgs): DropOperations {
     return {
       'reorder-before': 'available',
@@ -65,14 +75,20 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
     };
   }
 
-  /** Determines whether the drop zone should currently handle drag source. */
+  /** Determines whether the drop zone should currently handle drag source.
+   *
+   * Called repeatedly while the item is dragged over the drop target.
+   */
   protected shouldHandleDrag(source: ElementDragPayload): boolean {
     return true;
   }
 
   /**
    * Determines whether a drag item can be dropped on this zone.
-   * @param data - Data from the drag item.
+   *
+   * Called repeatedly while the item is dragged over the drop target.
+   *
+   * @param source - The drag payload containing data about the item being dragged.
    * @returns True if the item is allowed, false otherwise.
    */
   private canDrop(source: ElementDragPayload): boolean {
