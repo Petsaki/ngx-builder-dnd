@@ -12,7 +12,7 @@ import CodeBlock from '@theme/CodeBlock';
 import GithubLogo from './../../static/img/GitHub_Lockup_Dark.svg';
 
 import styles from './index.module.css';
-import FusionMark from '../components/FusionMark';
+import Logo from '../components/Logo';
 
 function HomepageHeader() {
   const {siteConfig} = useDocusaurusContext();
@@ -48,7 +48,7 @@ function HomepageHeader() {
           </div>
         </div>
         <div className={clsx(styles.heroRight)}>
-          <FusionMark />
+          <Logo />
           <div className={clsx(styles.codeContainer)}>
             <h2>Try it out:</h2>
             <CodeBlock language="bash">npm install ngx-builder-dnd@latest</CodeBlock>

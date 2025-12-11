@@ -16,6 +16,7 @@
 .sectionTitle {
   text-align: center;
   font-size: clamp(2.25rem, 6vw, 3rem);
+  line-height: normal;
   font-weight: 700;
   margin-bottom: 3rem;
   background: linear-gradient(90deg, var(--ifm-color-primary-lightest), var(--ifm-color-primary), var(--ifm-color-primary-darker));
