@@ -81,6 +81,47 @@ class MyDragDropZone extends DragDropZone<DndTreeItem> {
   }
 }
 ```
+---
+
+## Extending `DragDropZone` in a Directive
+
+A compact example showing how to create an Angular directive that extends `DragDropZone`.
+This demonstrates the `@Directive` decorator + provider pattern (so DI consumers can inject the base type) and the minimal members required by the abstract class.
+
+```ts
+import { Directive, ElementRef, forwardRef, Input, Renderer2, ViewContainerRef } from '@angular/core';
+import { DragDropZone, DndTreeItem } from 'ngx-builder-dnd';
+
+/**
+ * Example directive that makes an element both draggable and a drop target
+ * by extending the library's DragDropZone.
+ */
+@Directive({
+  selector: '[ngxMyDragDrop]',
+  providers: [
+    // Expose this directive as the base DragDropZone token so other DI consumers can ask for DragDropZone
+    {
+      provide: DragDropZone,
+      useExisting: forwardRef(() => MyDragDropDirective),
+    },
+  ],
+})
+export class MyDragDropDirective extends DragDropZone<DndTreeItem> {
+  /** The item associated with this zone (bound via the directive input). */
+  @Input('ngxMyDragDrop') item!: DndTreeItem;
+
+  constructor(
+    protected el: ElementRef<HTMLElement>,
+    protected viewContainerRef: ViewContainerRef,
+    protected renderer: Renderer2,
+  ) {
+    super(el, viewContainerRef, renderer);
+  }
+
+  // You may override getDropEdges, getDropOperations, shouldHandleDrag, etc.
+  // Only override when you need to change behavior — otherwise inherit defaults.
+}
+```
 
 ---
 
