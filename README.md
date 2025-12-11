@@ -3,7 +3,7 @@
 
 _Directive-driven drag and drop for modern Angular apps_
 
-[📖 **Documentation**](#) | [🎮 **Example**](#https://stackblitz.com/edit/withastro-astro-expmkf?file=src%2Fpages%2Findex.astro)
+[📖 **Documentation**](#) | [🎮 **Example**](https://stackblitz.com/fork/github/Petsaki/ngx-builder-dnd)
 
 </div>
 

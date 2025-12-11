@@ -263,3 +263,15 @@ hr {
 [data-theme='dark'] .button--github > svg {
   filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%) hue-rotate(104deg) brightness(103%) contrast(103%);
 }
+
+.stackblitz--wrapper {
+  p {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  a {
+    display: flex;
+  }
+}

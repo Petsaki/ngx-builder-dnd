@@ -103,7 +103,7 @@ const config: Config = {
           items: [
             {
               label: 'StackBlitz Demo',
-              href: 'https://stackblitz.com/edit/withastro-astro-expmkf?file=src%2Fpages%2Findex.astro',
+              href: 'https://stackblitz.com/fork/github/Petsaki/ngx-builder-dnd',
             },
             {
               label: 'Pragmatic DnD',
