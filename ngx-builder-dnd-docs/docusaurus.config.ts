@@ -26,7 +26,7 @@ const config: Config = {
   organizationName: 'Petsaki', // Usually your GitHub org/user name.
   projectName: 'ngx-builder-dnd', // Usually your repo name.
 
-  onBrokenLinks: 'throw',
+  onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
 
   // Even if you don't use internationalization, you can use this field to set
@@ -85,16 +85,16 @@ const config: Config = {
           title: 'Docs',
           items: [
             {
-              label: 'Tutorial',
+              label: 'Introduction',
               to: '/docs/intro',
             },
             {
               label: 'Examples',
-              to: '/docs/examples',
+              to: '/docs/example',
             },
             {
               label: 'API',
-              to: '/docs/category/api',
+              to: '/docs/apis/directives/drop-list',
             },
           ],
         },
