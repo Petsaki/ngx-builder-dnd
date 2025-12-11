@@ -32,9 +32,19 @@ It manages drag-over, drop, and cleanup behaviors using the underlying <code>{Co
 
 | Name                                   | Default | Description                                                                                                    |
 |----------------------------------------|----------|----------------------------------------------------------------------------------------------------------------|
-| <code>item: [T](#type-parameters)</code>                             | -        | The tree item associated with this drop zone.        |
+| <code>ngxDropZone: [T](#type-parameters)</code>                             | -        | The tree item associated with this drop zone.        |
 | `allowedItems: Array<string \| number>` | -        | Restricts which item types can be dropped into this zone.                                           |
 
+
+### Lifecycle Hooks
+
+These optional protected methods allow subclasses to attach logic to key lifecycle stages without overriding Angular hooks directly:
+
+| Hook                        | Called During       |
+|-----------------------------|----------------------|
+| `protected onInit()`        | `ngOnInit`           |
+| `protected afterViewInit()` | `ngAfterViewInit`    |
+| `protected onDestroy()`     | `ngOnDestroy`        |
 
 ---
 

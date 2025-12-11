@@ -31,11 +31,11 @@ It provides a ready-to-use structure for rendering and managing a list of dragga
 | Name                                                   | Default | Description                                                                 |
 |--------------------------------------------------------|---------|-----------------------------------------------------------------------------|
 | <code>list: [T](#type-parameters)[]</code>                                            | `[]`    | The list of draggable items to render inside the list container.            |
-| <code>createItem: (source: {PragmaticLinks.ElementDragPayload}) => [T](#type-parameters)</code>        | -       | Factory function that creates a new item (<code>{DnDItemModelLinks.DnDTreeItem}</code>). |
+| <code>createItem: (args: {PragmaticLinks.ElementDropTargetEventBasePayload}) => [T](#type-parameters)</code>        | -       | Factory function that creates a new item (<code>{DnDItemModelLinks.DnDTreeItem}</code>). |
 | `allowedItems: Array<string \| number> \| undefined`   | -       | Restricts which item types can be dropped into the list.                    |
 | <code>contentTemplate: TemplateRef&lt;{DropListTemplateLinks.TemplateContext}&lt;[T](#type-parameters)>></code> | - | Required template used to render the list items. Must use `ngxDropListTemplate`. |
 | `emptyTemplate: TemplateRef<any>`                      | -       | Optional template to render when the list is empty.                         |
-
+| <code>allowedEdges: {PragmaticLinks.Edge}[]</code> | `['top', 'bottom']` | Allowed edges used to determine the closest drop position. **Called repeatedly during drag**.  |
 ---
 
 ## Examples

@@ -42,27 +42,34 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
 |----------------------------------------|-------------------------------------------------------------|
 | <code>T: {DnDItemModelLinks.DnDTreeItem}</code>            | The type of the draggable tree item managed by this drop zone. |
 
+### Protected Properties
+
+| Name           | Type              | Description                                                                                                                                       |
+| -------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `stateManager` | `DndStateManager` | Manages the local DnD state for this drop zone (drop target, instruction, closest edge). Each `BaseDropZone` instance owns its own state manager. |
 
 ### Observables
 
 | Name                                | Description                                                            |
 |------------------------------------|------------------------------------------------------------------------|
 | <code>dropTarget$: Observable&lt;{DragSourceModelLinks.DragState}&gt;</code> | Emits the current drop state of the element: `'idle'`.                 |
+| <code>instruction$: Observable&lt;{PragmaticLinks.Instruction} \| null&gt;</code>          | Emits the current drag {PragmaticLinks.Instruction}, or `null` when no instruction exists. |
 | `isDragging$: Observable<boolean>`  | Emits whether a drag operation is currently active on this item.      |
 | <code>closestEdge$: Observable&lt;{PragmaticLinks.Edge} \| null&gt;</code> | Emits the closest edge where the draggable is hovering over the item. |
 
 
 ### Protected Methods
 
-| Name                | Parameters                                | Returns                                      | Description                                                                                       |
-|--------------------|-------------------------------------------|---------------------------------------------|---------------------------------------------------------------------------------------------------|
-| `init`             | -                                         | `void`                                      | Adds the default CSS class to the element                                                           |
-| `getDropEdges`      | -                                         | <code>{PragmaticLinks.Edge}[]</code>                                     | Returns the allowed edges for dropping (default: `['top', 'bottom']`).                            |
-| `getDropOperations` | -                                         | <code>{DropOperationsLinks.DropOperations}</code>                             | Returns the default operations available on drop (default: `reorder-before` and `reorder-after`). |
-| `shouldHandleDrag`  | -                                         | `abstract boolean`                           | Must be implemented to determine if the current item should handle drag events.                 |
-| `canDrop`           | `data: Record<string, unknown>`           | `boolean`                                    | Determines if the given item can be dropped on this zone.                      |
-| `setupDropTarget`   | -                                         | <code>ReturnType&lt;typeof {PragmaticLinks.DropTarget}&gt;</code>   | Configures the drop target with Pragmatic DnD and attaches event callbacks.                       |
-| `combineDragDrop`   | -                                         | <code>abstract ReturnType&lt;typeof {PragmaticLinks.Combine}&gt;</code>        | Must be implemented to combine drag and drop observables for the directive.                       |
+| Name                | Parameters                                                 | Returns                                                                 | Description                                                                                                                                                                                     |
+| ------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `init`              | -                                                          | `void`                                                                  | Adds the default CSS class to the element.                                                                                                                                                      |
+| `getDropEdges`      | args: {PragmaticLinks.ElementDropTargetEventBasePayload}   | <code>{PragmaticLinks.Edge}[]</code>                                    | Returns the edges this drop zone accepts. **Called repeatedly during drag**. Default: `['top', 'bottom']`.                                                                                      |
+| `getDropOperations` | args: {PragmaticLinks.ElementDropTargetEventBasePayload}   | <code>{DropOperationsLinks.DropOperations}</code>                       | Returns the drop operations available for this zone. **Called continuously during drag**. Default: `reorder-before` and `reorder-after`.                                                        |
+| `shouldHandleDrag`  | source: {PragmaticLinks.ElementDragPayload}                | `boolean`                                                               | Determines whether the zone should respond to the current drag item. **Evaluated on every drag movement**.                                                                                      |
+| `canDrop`           | source: {PragmaticLinks.ElementDragPayload}                | `boolean`                                                               | Checks if the dragged item is permitted to be dropped on this zone, based on `allowedItems` and item type. **Called repeatedly during hover**, and returns `false` if `shouldHandleDrag` fails. |
+| `setupDropTarget`   | -                                                          | <code>ReturnType&lt;typeof {PragmaticLinks.DropTarget}&gt;</code>       | Configures Pragmatic DnD drop target behavior and registers callbacks.                                                                                                                          |
+| `combineDragDrop`   | -                                                          | <code>abstract ReturnType&lt;typeof {PragmaticLinks.Combine}&gt;</code> | Must be implemented by subclasses to merge drag + drop behavior.                                                                                                                                |
+
 
 ---
 

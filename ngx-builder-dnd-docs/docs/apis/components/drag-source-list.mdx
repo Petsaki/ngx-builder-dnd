@@ -3,7 +3,7 @@ sidebar_position: 3
 ---
 
 import Usage from '@site/src/components/Usage';
-import { DragSourceModelLinks, ComponentsLinks, PreviewModelLinks, DragSourceTemplateLinks } from '@site/src/components/DocLinks';
+import { DragSourceModelLinks, ComponentsLinks, PreviewModelLinks, DragSourceTemplateLinks, DropOperationsLinks, PragmaticLinks } from '@site/src/components/DocLinks';
 import SeeAlso from '@site/src/components/SeeAlso'
 
 # Drag Source List
@@ -33,6 +33,8 @@ It simplifies working with multiple <code>{ComponentsLinks.DragSource}</code> in
 | <code>dragSourceList: {DragSourceModelLinks.DragSourceData}[]</code>               | -       | The array of items to render as draggable.                                                   |
 | <code>previewComponent: Type&lt;{PreviewModelLinks.PreviewComponent}&lt;{DragSourceModelLinks.DragSourceData}&gt;&gt;</code> | -       | A custom Angular component used for drag preview.                                           |
 | `useBrowserPreview: boolean \| string`                     | -       | If `true`, uses the native browser drag preview instead of a custom one.                    |
+| <code>operations: {DropOperationsLinks.DropOperations}</code> | `{ 'reorder-before': 'available', 'reorder-after': 'available' }` | Controls which drop operations are allowed. **Called repeatedly during drag**.  |
+| <code>allowedEdges: {PragmaticLinks.Edge}[]</code> | `['top', 'bottom']` | Allowed edges used to determine the closest drop position. **Called repeatedly during drag**.  |
 
 ---
 

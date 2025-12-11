@@ -52,6 +52,7 @@ export const DirectiveLinks = {
 export const ComponentsLinks = {
   DragSource: <Link to="../components/drag-source">DragSourceComponent</Link>,
   DragPreview: <Link to="../components/drag-preview">DragPreviewComponent</Link>,
+  DragList: <Link to="../components/drag-list">DragListComponent</Link>,
 }
 
 // Core
@@ -63,11 +64,14 @@ export const CoreLinks = {
 
 // Pragmatic
 export const PragmaticLinks = {
+  ElementDropTargetEventBasePayload: <a target='_blank' href="https://atlassian.design/components/pragmatic-drag-and-drop/core-package/adapters/element/about#types">ElementDropTargetEventBasePayload</a>,
+  ElementDropTargetGetFeedbackArgs: <a target='_blank' href="https://atlassian.design/components/pragmatic-drag-and-drop/core-package/adapters/element/about#types">ElementDropTargetGetFeedbackArgs</a>,
   Edge: <a target='_blank' href="https://atlassian.design/components/pragmatic-drag-and-drop/optional-packages/hitbox/about#closest-edge">Edge</a>,
   DropTarget: <a target='_blank' href="https://atlassian.design/components/pragmatic-drag-and-drop/core-package/drop-targets#basic-usage">dropTargetForElements</a>,
   Draggable: <a target='_blank' href="https://atlassian.design/components/pragmatic-drag-and-drop/core-package/adapters/element/about#draggable">draggable</a>,
   Combine: <a target='_blank' href="https://atlassian.design/components/pragmatic-drag-and-drop/core-package/utilities#combine">combine</a>,
   ElementDragPayload: <a target='_blank' href="https://atlassian.design/components/pragmatic-drag-and-drop/core-package/adapters/element/about#types">ElementDragPayload</a>,
+  Instruction: <a target='_blank' href="https://atlassian.design/components/pragmatic-drag-and-drop/optional-packages/hitbox/about#tree-item">Instruction</a>,
 }
 
 // Template Guards

@@ -50,6 +50,7 @@ export const insertBefore = <T extends TreeItem>(data: T[], targetId: string, ne
 
 Inserts a new <code>{TreeStateModelLinks.TreeItem}</code> **before** the item with the given `targetId`.
 If the target is nested, the function updates the correct subtree.
+- If `targetId === parentDropZone`, the new item is appended at the root level.
 
 ---
 

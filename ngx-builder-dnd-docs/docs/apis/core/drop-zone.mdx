@@ -47,14 +47,16 @@ export abstract class DropZone<T extends DndTreeItem> extends BaseDropZone<T> {
 | `isDragging$: Observable<boolean>`  | Emits whether an item is currently being dragged. |
 | <code>closestEdge$: Observable&lt;{PragmaticLinks.Edge} \| null&gt;</code>  | Emits the closest edge during a drag-over event. |
 
-### Overridden Methods
+### Behavior Overrides
 
-| Name                | Parameters | Returns                                      | Description                                                                                        |
-|--------------------|------------|---------------------------------------------|----------------------------------------------------------------------------------------------------|
-| `getDropEdges`      | -          | <code>{PragmaticLinks.Edge}[]</code>                                    | Returns the allowed edges for dropping. If the items has no children, returns `['top']`.           |
-| `getDropOperations` | -          | <code>{DropOperationsLinks.DropOperations}</code>                            | Returns drop operations. If the item has no children, <code>{PragmaticLinks.Combine}</code> is marked as available.           |
-| `combineDragDrop`   | -          | <code>abstract ReturnType&lt;typeof {PragmaticLinks.Combine}&gt;</code>         | Initializes the drop target and combines it with Pragmatic DnD's <code>{PragmaticLinks.Combine}</code>.                        |
-| `shouldHandleDrag`  | -          | `abstract boolean`                           | Returns whether this item should handle dragging. Only handles drag if the item has no children. |
+`DropZone` overrides some of the default behaviors defined in <code>{CoreLinks.BaseDropZone}</code>. These changes tailor the class for **drop-only tree items**:
+
+| Method                | Custom Behavior |
+|-----------------------|-----------------|
+| `getDropEdges()`      | Always returns `['top']`, limiting drop interactions to the top edge. |
+| `getDropOperations()` | Returns `{ combine: 'available' }`, enabling only combine operations. |
+| `shouldHandleDrag()`  | Drag is handled only if the item has **no children**. |
+| `combineDragDrop()`   | Implements the required setup by combining the configured drop target. |
 
 ---
 

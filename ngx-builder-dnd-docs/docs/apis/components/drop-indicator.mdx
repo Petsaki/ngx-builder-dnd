@@ -33,17 +33,48 @@ It renders a styled line that indicates the exact drop position (before, after, 
 
 | Name           | Default | Description                                                                 |
 |----------------|---------|-----------------------------------------------------------------------------|
+| <code>instruction: {PragmaticLinks.Instruction}</code> | - | Determines which indicator should be rendered. |
 | <code>edge: {PragmaticLinks.Edge}</code>   | -       | The drop edge where the indicator should be shown (`top`, `bottom`, `left`, `right`). |
 | `gap: string`  | -       | Gap size used to calculate the line's offset.                                |
 
+### Properties
+
+| Name          | Description                                        |
+| ------------- | -------------------------------------------------- |
+| `isCombine`   | Returns true if the operation is a combine action. |
+| `isReorder`   | Returns true if the operation is a reorder action. |
 ---
 
-## Example
+### Example
 
 ```html
 <ngx-drop-indicator [edge]="'top'" [gap]="'4px'"></ngx-drop-indicator>
 ```
 This will render a **horizontal drop indicator** above the target item.
+
+---
+
+## Internal Components
+
+These components are available for custom implementations, but in normal usage
+they are automatically handled by `ngx-drop-indicator`.
+
+### Drop Edge Indicator
+
+Renders the line-based indicator used for reorder operations.
+It automatically aligns itself based on the current {PragmaticLinks.Edge} and applies dynamic sizing, offset, and orientation styles.
+
+#### Inputs
+
+| Name           | Default | Description                                                                 |
+|----------------|---------|-----------------------------------------------------------------------------|
+| <code>edge: {PragmaticLinks.Edge}</code>   | -       | The drop edge where the indicator should be shown (`top`, `bottom`, `left`, `right`). |
+| `gap: string`  | -       | Gap size used to calculate the line's offset.                                |
+
+### Combine Edge Indicator
+
+Used when the current drag operation enters combine mode (from the {PragmaticLinks.Instruction} object).
+This indicator renders a full overlay, visually highlighting that the dragged item will combine.
 
 ---
 

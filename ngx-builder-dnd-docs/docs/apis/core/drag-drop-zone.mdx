@@ -50,11 +50,18 @@ export abstract class DragDropZone<T extends DndTreeItem> extends BaseDropZone<T
 
 | Name                | Parameters             | Returns                        | Description                                                              |
 | ------------------- | ---------------------- | ------------------------------ | ------------------------------------------------------------------------ |
-| `setupDraggable`    | `handle?: HTMLElement` | <code>ReturnType&lt;typeof {PragmaticLinks.Draggable}&gt;</code> | Initializes the draggable behavior for the provided handle or element.   |
-| `getDropEdges`      | -                      | <code>{PragmaticLinks.Edge}[]</code>                      | Returns the allowed edges for dropping (`['top', 'bottom']` by default). |
-| `getDropOperations` | -                      | <code>{DropOperationsLinks.DropOperations}</code>                | Returns available operations (`reorder-before` and `reorder-after`).     |
-| `shouldHandleDrag`  | -                      | `boolean`                      | Always returns `true` to enable drag handling for this zone.             |
-| `combineDragDrop`   | `handle?: HTMLElement` | <code>abstract ReturnType&lt;typeof {PragmaticLinks.Combine}&gt;</code>   | Combines drag and drop behavior into a unified stream.                   |
+| `setupDraggable`    | `handle?: HTMLElement` | <code>ReturnType&lt;typeof {PragmaticLinks.Draggable}&gt;</code> | Initializes the draggable behavior for this drop zone.   |
+
+### Behavior Overrides
+
+`DragDropZone` customizes several behaviors from <code>{CoreLinks.BaseDropZone}</code> in order to support both dragging and dropping:
+
+| Method                | Custom Behavior |
+|-----------------------|-----------------|
+| `getDropEdges()`      | Allows dropping on both `top` and `bottom` edges. |
+| `getDropOperations()` | Enables `reorder-before` and `reorder-after` operations. |
+| `shouldHandleDrag()`  | Always returns `true`, allowing all items to initiate drag behavior. |
+| `combineDragDrop()`   | Combines the configured draggable and drop-target behaviors into a unified stream. |
 
 ---
 
