@@ -19,12 +19,13 @@ const config: Config = {
   url: 'https://petsaki.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/ngx-builder-dnd-docs',
+  baseUrl: '/ngx-builder-dnd',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: 'Petsaki', // Usually your GitHub org/user name.
   projectName: 'ngx-builder-dnd', // Usually your repo name.
+  deploymentBranch: 'gh-pages',
 
   onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',

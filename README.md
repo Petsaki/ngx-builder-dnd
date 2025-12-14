@@ -3,7 +3,7 @@
 
 _Directive-driven drag and drop for modern Angular apps_
 
-[📖 **Documentation**](#) | [🎮 **Example**](https://stackblitz.com/fork/github/Petsaki/ngx-builder-dnd)
+[📖 **Documentation**](https://petsaki.github.io/ngx-builder-dnd) | [🎮 **Example**](https://stackblitz.com/fork/github/Petsaki/ngx-builder-dnd)
 
 </div>
 
@@ -23,7 +23,7 @@ _Directive-driven drag and drop for modern Angular apps_
 You keep full control of templates and styling while the library handles all drag logic, making it suitable for reorderable lists, editors, dashboards, and nested builders.
 The result is a clean, extensible, Angular-first API for building custom drag-and-drop experiences without boilerplate.
 
-Check our [Getting started guide](#) if it's your first project with `ngx-builder-dnd`.
+Check our [Getting started guide](https://petsaki.github.io/ngx-builder-dnd/docs/get-started) if it's your first project with `ngx-builder-dnd`.
 
 ## Features
 - 🧩 **Directive-first Angular API** - no custom components, fully template-driven
