@@ -6,7 +6,7 @@ sidebar_position: 2
 
 ## Installation
 
-`ngx-builder-dnd` is available on the npm registry and works with **`Angular 15 <= 18`**.
+`ngx-builder-dnd` is available on the npm registry and works with **`Angular 15 <= 17`**.
 
 ## Install via npm
 
