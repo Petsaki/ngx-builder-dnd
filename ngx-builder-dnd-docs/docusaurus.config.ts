@@ -26,6 +26,7 @@ const config: Config = {
   organizationName: 'Petsaki', // Usually your GitHub org/user name.
   projectName: 'ngx-builder-dnd', // Usually your repo name.
   deploymentBranch: 'gh-pages',
+  trailingSlash: false,
 
   onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
