@@ -1,50 +1,45 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
-import { edgeStyles, edgeToOrientationMap, Orientation, orientationStyles } from '../../models/drop-indicator.model';
+import { type Instruction } from '@atlaskit/pragmatic-drag-and-drop-hitbox/list-item';
 
 /**
- * Displays a visual indicator for valid drop positions during drag-and-drop operations.
+ * Parent wrapper responsible for rendering the correct drop indicator based on
+ * the current drag-and-drop instruction.
  *
- * Adjusts its orientation and positioning dynamically based on the current edge.
+ * Automatically selects between:
+ * - `ngx-drop-edge-indicator` when the operation is a reorder action
+ * - `ngx-drop-combine-indicator` when the operation represents a combine action
+ *
  *
  * Example:
  * ```html
- * <ngx-drop-indicator [edge]="'top'" [gap]="'4px'"></ngx-drop-indicator>
+ * <ngx-drop-indicator
+ *   [instruction]="instruction"
+ *   [edge]="'top'"
+ *   [gap]="'4px'"
+ * ></ngx-drop-indicator>
  * ```
  */
 @Component({
   selector: 'ngx-drop-indicator',
   templateUrl: './drop-indicator.component.html',
-  styleUrls: ['./drop-indicator.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DropIndicatorComponent implements OnChanges {
+export class DropIndicatorComponent {
+  /** The edge where the drop indicator is placed. */
   @Input() edge!: Edge;
+  /** The drag-and-drop instruction determining the indicator type. */
+  @Input() instruction!: Instruction;
+  /** The gap between the drop indicator and the target element. */
   @Input() gap!: string;
 
-  strokeSize = 2;
-  terminalSize = 8;
-  offsetToAlignTerminalWithLine = (this.strokeSize - this.terminalSize) / 2;
-
-  orientation: Orientation = 'horizontal';
-  edgeClass = '';
-  orientationClass = '';
-
-  cssVars: Record<string, string> = {};
-
-  ngOnChanges(_changes: SimpleChanges): void {
-    this.updateStyles();
+  /** Returns true if the operation is a combine action. */
+  get isCombine(): boolean {
+    return this.instruction?.operation === 'combine';
   }
 
-  private updateStyles(): void {
-    this.orientation = edgeToOrientationMap[this.edge];
-    this.orientationClass = orientationStyles[this.orientation];
-    this.edgeClass = edgeStyles[this.edge];
-
-    this.cssVars = {
-      '--line-thickness': `${this.strokeSize}px`,
-      '--line-offset': `calc(-0.5 * (${this.gap} + ${this.strokeSize}px))`,
-      '--offset-terminal': `${this.offsetToAlignTerminalWithLine}px`,
-    };
+  /** Returns true if the operation is a reorder action. */
+  get isReorder(): boolean {
+    return this.instruction?.operation === 'reorder-before' || this.instruction?.operation === 'reorder-after';
   }
 }

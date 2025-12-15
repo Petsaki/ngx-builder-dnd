@@ -1,6 +1,25 @@
 {
   "name": "ngx-builder-dnd",
   "version": "0.0.1",
+  "description": "Nested drag-and-drop builder for Angular, built on Pragmatic DnD.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Petsaki/ngx-builder-dnd"
+  },
+  "homepage": "https://petsaki.github.io/ngx-builder-dnd",
+  "bugs": {
+    "url": "https://github.com/Petsaki/ngx-builder-dnd/issues"
+  },
+  "keywords": [
+    "angular",
+    "angular2",
+    "drag-and-drop",
+    "dnd",
+    "ngx",
+    "sorting",
+    "pragmatic-drag-and-drop"
+  ],
   "peerDependencies": {
     "@angular/common": "^15.2.0",
     "@angular/core": "^15.2.0",
@@ -10,6 +29,9 @@
   },
   "dependencies": {
     "tslib": "^2.3.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "sideEffects": false
 }

@@ -16,6 +16,9 @@ import { NgxBooleanInput, ngxCoerceBooleanProperty } from '../utils/boolean-prop
  *
  * If the `item` is not provided, an error will be thrown at runtime.
  *
+ * Use the provided lifecycle hooks (`onInit`, `afterViewInit`, `onDestroy`)
+ * instead of Angular's native lifecycle hooks
+ *
  * ### Example:
  *
  * ```html
@@ -57,12 +60,15 @@ export class DragDropZoneDirective<T extends DndTreeItem> extends DragDropZone<T
   private cleanup: (() => void) | null = null;
 
   constructor(
-    private el: ElementRef<HTMLElement>,
-    private viewContainerRef: ViewContainerRef,
-    private renderer: Renderer2,
+    protected el: ElementRef<HTMLElement>,
+    protected viewContainerRef: ViewContainerRef,
+    protected renderer: Renderer2,
   ) {
     super();
   }
+
+  /** Optional hook for subclasses during OnInit. */
+  protected onInit(): void {}
 
   ngOnInit(): void {
     if (!this.item) {
@@ -73,6 +79,7 @@ export class DragDropZoneDirective<T extends DndTreeItem> extends DragDropZone<T
     this.containerRef = this.viewContainerRef;
 
     this.monitorDragState();
+    this.onInit();
   }
 
   /**
@@ -91,15 +98,24 @@ export class DragDropZoneDirective<T extends DndTreeItem> extends DragDropZone<T
     this.subs.add(sub);
   }
 
+  /** Optional hook for subclasses during AfterViewInit. */
+  protected afterViewInit(): void {}
+
   /**
    * Combines drag and drop functionality after view initialization.
    * Optionally accepts a custom drag handle element.
    */
   ngAfterViewInit(): void {
     this.cleanup = this.combineDragDrop(this.handle);
+    this.afterViewInit();
   }
 
+  /** Optional hook for subclasses during OnDestroy. */
+  protected onDestroy(): void {}
+
   ngOnDestroy(): void {
+    this.onDestroy();
+    this.destroySubjects();
     this.cleanup?.();
     this.subs.unsubscribe();
   }

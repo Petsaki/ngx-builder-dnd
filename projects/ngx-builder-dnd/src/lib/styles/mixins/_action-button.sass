@@ -1,12 +1,12 @@
 @use "../variables/action-button" as action
 
 @mixin action-button-states
-  box-shadow: action.$action-button-box-shadow-default
-  transition: action.$action-button-transition-default
+  box-shadow: action.$dnd-action-button-box-shadow-default
+  transition: action.$dnd-action-button-transition-default
 
   &:hover, &:focus, &:active
     outline: none
   &:hover, &:focus
-    box-shadow: action.$action-button-box-shadow-hover
+    box-shadow: action.$dnd-action-button-box-shadow-hover
   &:active
-    box-shadow: action.$action-button-box-shadow-active
+    box-shadow: action.$dnd-action-button-box-shadow-active

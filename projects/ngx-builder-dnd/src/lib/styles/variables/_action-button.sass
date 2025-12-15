@@ -1,6 +1,12 @@
-$action-button-size: 34px
-$action-button-rounded: 12px
-$action-button-box-shadow-default: 0px 3px 5px -1px rgba(0, 0, 0, 0.2), 0px 6px 10px 0px rgba(0, 0, 0, 0.14), 0px 1px 18px 0px rgba(0, 0, 0, 0.12)
-$action-button-box-shadow-hover: 0px 5px 5px -3px rgba(0, 0, 0, 0.2), 0px 8px 10px 1px rgba(0, 0, 0, 0.14), 0px 3px 14px 2px rgba(0, 0, 0, 0.12)
-$action-button-box-shadow-active: 0px 7px 8px -4px rgba(0, 0, 0, 0.2), 0px 12px 17px 2px rgba(0, 0, 0, 0.14), 0px 5px 22px 4px rgba(0, 0, 0, 0.12)
-$action-button-transition-default: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1), opacity 15ms linear 30ms, transform 270ms 0ms cubic-bezier(0, 0, 0.2, 1), background-color 280ms ease
+@use "./colors" as colors
+
+$dnd-action-button-size: 34px !default
+$dnd-action-button-rounded: 12px !default
+$dnd-action-btn-shadow-color-strong: rgba(0, 0, 0, 0.20) !default
+$dnd-action-btn-shadow-color-medium: rgba(0, 0, 0, 0.14) !default
+$dnd-action-btn-shadow-color-soft: rgba(0, 0, 0, 0.12) !default
+
+$dnd-action-button-box-shadow-default: 0px 3px 5px -1px $dnd-action-btn-shadow-color-strong, 0px 6px 10px 0px $dnd-action-btn-shadow-color-medium, 0px 1px 18px 0px $dnd-action-btn-shadow-color-soft !default
+$dnd-action-button-box-shadow-hover: 0px 5px 5px -3px $dnd-action-btn-shadow-color-strong, 0px 8px 10px 1px $dnd-action-btn-shadow-color-medium, 0px 3px 14px 2px $dnd-action-btn-shadow-color-soft !default
+$dnd-action-button-box-shadow-active: 0px 7px 8px -4px $dnd-action-btn-shadow-color-strong, 0px 12px 17px 2px $dnd-action-btn-shadow-color-medium, 0px 5px 22px 4px $dnd-action-btn-shadow-color-soft !default
+$dnd-action-button-transition-default: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1), opacity 15ms linear 30ms, transform 270ms 0ms cubic-bezier(0, 0, 0.2, 1), background-color 280ms ease !default

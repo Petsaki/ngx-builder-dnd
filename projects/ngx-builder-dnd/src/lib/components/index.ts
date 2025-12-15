@@ -3,5 +3,7 @@ export * from './drag-preview/drag-preview.component';
 export * from './drag-source/drag-source.component';
 export * from './drag-source-list/drag-source-list.component';
 export * from './drop-indicator/drop-indicator.component';
+export * from './drop-edge-indicator/drop-edge-indicator.component';
+export * from './drop-combine-indicator/drop-combine-indicator.component';
 export * from './item-action-button/item-action-button.component';
 export * from './item-actions/item-actions.component';

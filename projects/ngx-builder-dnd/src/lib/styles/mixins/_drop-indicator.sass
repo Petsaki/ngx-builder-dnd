@@ -1,0 +1,18 @@
+@use "../variables/colors" as colors
+@use "../variables/drop-indicator" as drop
+
+@mixin drop-label
+  content: 'Drop here'
+  position: absolute
+  width: fit-content
+  border-radius: drop.$dnd-drop-label-radius
+  background-color: rgba(drop.$dnd-drop-indicator-base-color, drop.$dnd-drop-indicator-overlay-opacity)
+  color: colors.$dnd-color-white
+  transform: translate(-50%, -50%)
+  text-align: center
+  left: 50%
+  top: 50%
+  font-size: calc(1rem - 2px)
+  line-height: 1rem
+  text-shadow: drop.$dnd-drop-label-text-shadow
+  box-shadow: drop.$dnd-drop-label-shadow

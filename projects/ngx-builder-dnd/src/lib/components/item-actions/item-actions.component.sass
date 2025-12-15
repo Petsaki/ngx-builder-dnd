@@ -3,27 +3,26 @@
 .ngx-item-actions
   &--wrapper
     display: block
-    z-index: 10
+    z-index: 20
     pointer-events: none
     position: absolute
     bottom: 0
     top: 0
-    color: dnd.$black
   &--sticky
     height: 100%
-    max-height: max(dnd.$action-button-size, 33.3%)
+    max-height: max(dnd.$dnd-action-button-size, 33.3%)
     position: sticky
     top: 0px
   &--shadow
     pointer-events: auto
-    height: calc(dnd.$action-button-size * 2)
+    height: calc(dnd.$dnd-action-button-size * 2)
     position: absolute
-    width: calc(dnd.$action-button-size / 2)
+    width: calc(dnd.$dnd-action-button-size / 2)
     max-height: 100%
   &--button
-    border-radius: dnd.$action-button-rounded
-    width: dnd.$action-button-size
-    height: dnd.$action-button-size
+    border-radius: dnd.$dnd-action-button-rounded
+    width: dnd.$dnd-action-button-size
+    height: dnd.$dnd-action-button-size
     pointer-events: all
     cursor: pointer
 
@@ -34,7 +33,7 @@
       &--shadow
         right: 0
       &--button
-        transform: translateX(calc(-1 * (1px + dnd.$item-border-width-active)))
+        transform: translateX(calc(-1 * (1px + dnd.$dnd-item-border-width-active)))
         button[ngx-item-action-button]
           cursor: grab
 
@@ -45,16 +44,16 @@
       &--shadow
         left: 0
       &--button
-        transform: translateX(calc(1px + dnd.$item-border-width-active))
+        transform: translateX(calc(1px + dnd.$dnd-item-border-width-active))
 
     &--menu
       pointer-events: auto
       display: flex
-      background-color: dnd.$dark-grey
-      border-radius: dnd.$action-button-rounded
-      height: dnd.$action-button-size
+      background-color: dnd.$dnd-color-dark-grey
+      border-radius: dnd.$dnd-action-button-rounded
+      height: dnd.$dnd-action-button-size
       overflow: hidden
-      transform: translateX(calc(1px + dnd.$item-border-width-active))
+      transform: translateX(calc(1px + dnd.$dnd-item-border-width-active))
       @include dnd.action-button-states
 
       .ngx-item-actions
@@ -77,25 +76,25 @@
   &__inline
     // Move Button
     &.ngx-item-actions--move
-      right: calc(100% - 1px - dnd.$action-button-size)
+      right: calc(100% - 1px - dnd.$dnd-action-button-size)
       .ngx-item-actions
         &--shadow
           display: none
         &--button
-          transform: translate(dnd.$item-border-width-active, dnd.$item-border-width-active)
+          transform: translate(dnd.$dnd-item-border-width-active, dnd.$dnd-item-border-width-active)
     // Settings Button
     &.ngx-item-actions--settings
-      left: calc(100% - 1px - dnd.$action-button-size)
+      left: calc(100% - 1px - dnd.$dnd-action-button-size)
       .ngx-item-actions
         &--shadow
           display: none
         &--button
-          transform: translate(calc(-1 * dnd.$item-border-width-active), dnd.$item-border-width-active)
+          transform: translate(calc(-1 * dnd.$dnd-item-border-width-active), dnd.$dnd-item-border-width-active)
         &--settings--menu
-          transform: translate(calc(-1 * dnd.$item-border-width-active), dnd.$item-border-width-active)
+          transform: translate(calc(-1 * dnd.$dnd-item-border-width-active), dnd.$dnd-item-border-width-active)
           position: absolute
-          right: calc(-1 * dnd.$action-button-size)
-          height: calc(0.1px + dnd.$action-button-size)
+          right: calc(-1 * dnd.$dnd-action-button-size)
+          height: calc(0.1px + dnd.$dnd-action-button-size)
           flex-direction: row-reverse
           .ngx-item-actions
             &--button

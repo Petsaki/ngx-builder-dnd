@@ -3,6 +3,8 @@ import { DragSourceData } from '../../models/drag-source.model';
 import { DragSourceTemplateDirective } from '../../template-guards/drag-source-template.directive';
 import { PreviewComponent } from '../../models/preview-component.model';
 import { NgxBooleanInput, ngxCoerceBooleanProperty } from '../../utils/boolean-property.util';
+import { DropOperations } from '../../models';
+import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 
 /**
  * Renders a list of draggable sources with optional custom templates and previews.
@@ -32,6 +34,13 @@ export class DragSourceListComponent<TType> {
   @Input() dragSourceList: DragSourceData<TType>[];
   /** Optional Angular component used as custom drag preview. */
   @Input() previewComponent?: Type<PreviewComponent<DragSourceData<TType>>>;
+  /** Controls which drop operations are allowed.  **Called repeatedly during drag** */
+  @Input() operations: DropOperations = {
+    'reorder-before': 'available',
+    'reorder-after': 'available',
+  };
+  /** Allowed edges used to determine the closest drop position. **Called repeatedly during drag** */
+  @Input() allowedEdges: Edge[] = ['top', 'bottom'];
 
   private _useBrowserPreview = false;
 

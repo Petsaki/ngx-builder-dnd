@@ -1,19 +1,17 @@
 @use "theme" as dnd
 
-$img-size: 28px
-
 .ngx-drag-preview
-  width: calc($img-size * 2)
-  height: calc($img-size * 2)
-  background-color: dnd.$white
-  border: dnd.$item-border-width-active solid dnd.$blue
-  border-radius: 8px
-  color: dnd.$dark-grey
+  width: calc(dnd.$dnd-drag-preview-img-size * 2)
+  height: calc(dnd.$dnd-drag-preview-img-size * 2)
+  background-color: dnd.$dnd-color-white
+  border: dnd.$dnd-drag-preview-border
+  border-radius: dnd.$dnd-drag-preview-radius
+  color: dnd.$dnd-color-dark-grey
   display: flex
   justify-content: center
   align-items: center
   &--img
-    font-size: $img-size
+    font-size: dnd.$dnd-drag-preview-img-size
     line-height: normal
-    width: $img-size
-    height: $img-size
+    width: dnd.$dnd-drag-preview-img-size
+    height: dnd.$dnd-drag-preview-img-size

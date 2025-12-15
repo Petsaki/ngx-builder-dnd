@@ -5,20 +5,20 @@
   justify-content: center
   align-items: center
   text-align: center
-  width: 52px
-  height: 52px
-  font-size: 0.875rem
-  background: dnd.$white
-  background-color: dnd.$grey-ultra-light
-  border: 1px solid dnd.$grey
-  border-radius: dnd.$item-border-width-active
-  padding: 0.5rem
+  width: dnd.$dnd-drag-source-size
+  height: dnd.$dnd-drag-source-size
+  font-size: dnd.$dnd-drag-source-font-size
+  background: dnd.$dnd-color-white
+  background-color: dnd.$dnd-color-grey-ultra-light
+  border: dnd.$dnd-drag-source-border
+  border-radius: dnd.$dnd-drag-source-radius
+  padding: dnd.$dnd-drag-source-padding
   user-select: none
   cursor: grab
   transition: border-color 0.2s ease
 
   &:hover
-    border-color: dnd.$blue-light
+    border-color: dnd.$dnd-color-blue-light
 
   &--content
     flex-grow: 1

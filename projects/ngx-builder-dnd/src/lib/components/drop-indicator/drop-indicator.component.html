@@ -1,1 +1,5 @@
-<div class="edge-line" [ngClass]="[orientationClass, edgeClass]" [ngStyle]="cssVars"></div>
+<!-- Combine mode -->
+<ngx-drop-combine-indicator *ngIf="isCombine"> </ngx-drop-combine-indicator>
+
+<!-- Reorder mode -->
+<ngx-drop-edge-indicator *ngIf="isReorder" [edge]="edge" [gap]="gap"> </ngx-drop-edge-indicator>

@@ -22,6 +22,8 @@ import { DragPreviewComponent } from '../drag-preview/drag-preview.component';
 import { DropOperations } from '../../models/drop-operations.model';
 import { PreviewComponent } from '../../models/preview-component.model';
 import { NgxBooleanInput, ngxCoerceBooleanProperty } from '../../utils/boolean-property.util';
+import { attachClosestEdge, Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
+import { inferAxis } from '../../utils/axis.util';
 
 /**
  * Component responsible for defining a draggable source element.
@@ -52,6 +54,13 @@ export class DragSourceComponent<TType> implements OnChanges, OnDestroy {
   @Input() customTemplate: TemplateRef<{ $implicit: DragSourceData<TType> }>;
   /** Optional Angular component to render as the drag preview. */
   @Input() previewComponent?: Type<PreviewComponent<DragSourceData<TType>>>;
+  /** Controls which drop operations are allowed. **Called repeatedly during drag** */
+  @Input() operations: DropOperations = {
+    'reorder-before': 'available',
+    'reorder-after': 'available',
+  };
+  /** Allowed edges used to determine the closest drop position. **Called repeatedly during drag** */
+  @Input() allowedEdges: Edge[] = ['top', 'bottom'];
 
   private _useBrowserPreview = false;
 
@@ -72,10 +81,6 @@ export class DragSourceComponent<TType> implements OnChanges, OnDestroy {
   private previewComponentRef?: ComponentRef<any>;
   private cleanup: (() => void) | null = null;
   readonly dragClass = 'dragging';
-  readonly operations: DropOperations = {
-    'reorder-before': 'available',
-    'reorder-after': 'available',
-  };
 
   get draggingClass(): string {
     return this.state.value === 'is-dragging' ? this.dragClass : '';
@@ -137,11 +142,20 @@ export class DragSourceComponent<TType> implements OnChanges, OnDestroy {
         getData: ({ input, element }) => {
           const data = { id: this.dragSource.type };
 
-          return attachInstruction(data, {
+          const edge = attachClosestEdge(null, {
+            element,
+            input,
+            allowedEdges: this.allowedEdges,
+          });
+
+          const instruction = attachInstruction(null, {
             input,
             element,
             operations: this.operations,
+            axis: inferAxis(this.allowedEdges),
           });
+
+          return { ...data, ...edge, ...instruction };
         },
         canDrop() {
           return false;
@@ -160,5 +174,6 @@ export class DragSourceComponent<TType> implements OnChanges, OnDestroy {
 
   ngOnDestroy(): void {
     this.cleanup?.();
+    this.state.complete();
   }
 }

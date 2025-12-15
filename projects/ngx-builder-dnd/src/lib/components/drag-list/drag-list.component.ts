@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, ContentChild, ElementRef, Input, TemplateRef, ViewChild, ViewEncapsulation } from '@angular/core';
 import { TreeItem } from '../../models/tree-state.model';
-import { ElementDragPayload } from '@atlaskit/pragmatic-drag-and-drop/dist/types/internal-types';
+import { type ElementDropTargetEventBasePayload } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import { TreeStateService } from '../../services/tree-state.service';
 import { DropListTemplateContext, DropListTemplateDirective } from '../../template-guards/drop-list-template.directive';
 import { DndTreeItem } from '../../models/dnd-item.model';
+import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 
 /**
  * Renders a droppable zone that displays a list of builder items,
@@ -44,13 +45,15 @@ export class DragListComponent<T extends DndTreeItem> {
    * A function that defines how new items are created
    * when a drag payload is dropped into the list.
    */
-  @Input() createItem: (source: ElementDragPayload) => T;
-  /** Allowed item types for this drop zone. */
+  @Input() createItem: (args: ElementDropTargetEventBasePayload) => T;
+  /** Allowed item types for this drop zone. **Called repeatedly during drag** */
   @Input() allowedItems: Array<string | number> | undefined;
   /** Template reference used to render list content. */
   @Input() contentTemplate!: TemplateRef<DropListTemplateContext<T>>;
   /** Template to render when the list is empty. */
   @Input() emptyTemplate: TemplateRef<any>;
+  /** Allowed edges used to determine the closest drop position. **Called repeatedly during drag** */
+  @Input() allowedEdges: Edge[] = ['top', 'bottom'];
 
   @ContentChild(DropListTemplateDirective, { read: TemplateRef }) builderItemTemplate?: TemplateRef<DropListTemplateContext<T>>;
 
