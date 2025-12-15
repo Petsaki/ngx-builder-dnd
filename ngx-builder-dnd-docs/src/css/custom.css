@@ -1,0 +1,277 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: #F637E3;
+  --ifm-color-primary-dark: #db30cb;
+  --ifm-color-primary-darker: #bb29af;
+  --ifm-color-primary-darkest: #9e3e9b;
+  --ifm-color-primary-light: #f758e8;
+  --ifm-color-primary-lighter: #f874ec;
+  --ifm-color-primary-lightest: #f991f0;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.05);
+
+  --ifm-blockquote-color: inherit;
+
+  --ifm-background-surface-color: #ffffff;
+  --ifm-footer-background-color: #ffffff;
+  --ifm-background-color: #ffffff;
+  --ifm-footer-color: #F637E3;
+  --ifm-footer-link-color: #746e7c;
+  --ifm-menu-color: #746e7c;
+  --ifm-footer-link-hover-color: #0F0F11;
+
+  --ifm-color-danger: #F11653;
+
+  --ifm-container-width: 1280px;
+
+  /* Custom Variables */
+  --github-color: #1b1f24;
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #FF6CF9;
+  --ifm-color-primary-dark: #EA58E0;
+  --ifm-color-primary-darker: #D64AC3;
+  --ifm-color-primary-darkest: #B43C9F;
+  --ifm-color-primary-light: #FF85FB;
+  --ifm-color-primary-lighter: #FFA0FD;
+  --ifm-color-primary-lightest: #FFBBFE;
+
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.12);
+
+  --ifm-background-surface-color: #0F0F11;
+  --ifm-footer-background-color: #0F0F11;
+  --ifm-background-color: #0F0F11;
+  --ifm-footer-link-color: #EFEFF1;
+  --ifm-menu-color: #EFEFF1;
+  --ifm-footer-link-hover-color: #FFFFFF;
+}
+
+html[data-theme='dark'] .navbar .ngx-builder-dnd--logo {
+  filter: invert(1)
+}
+
+html[data-theme='light'] .navbar .ngx-builder-dnd--logo {
+  filter: brightness(0) saturate(100%) invert(3%) sepia(4%) saturate(1909%) hue-rotate(201deg) brightness(96%) contrast(94%);
+}
+
+hr {
+  margin: 3rem 0 1.5rem 0;
+}
+
+.footer {
+  border-top: 1px solid var(--ifm-toc-border-color);
+}
+
+.card:hover {
+  color: inherit
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--ifm-background-surface-color);
+  background: var(--ifm-color-primary);
+}
+
+/* Blobs container */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 45vmax;
+  height: 45vmax;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.hero::before {
+  background: var(--ifm-color-primary-lightest);
+  top: -20%;
+  left: -10%;
+  animation-delay: 0s;
+  animation: blobDance 14s ease-in-out infinite alternate, blobColorShiftLight 10s linear infinite;
+}
+
+.hero::after {
+  background: var(--ifm-color-primary-darkest);
+  bottom: -15%;
+  right: -5%;
+  animation-delay: 4s;
+  animation: blobDance 14s ease-in-out infinite alternate, blobColorShiftDark 10s linear infinite;
+}
+
+@keyframes blobDance {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(15%, -10%) scale(1.2);
+  }
+  50% {
+    transform: translate(-15%, 10%) scale(0.9);
+  }
+  75% {
+    transform: translate(20%, -5%) scale(1.1);
+  }
+  100% {
+    transform: translate(-10%, 15%) scale(1);
+  }
+}
+
+@keyframes blobColorShiftLight {
+  0% {
+    background: var(--ifm-color-primary-lightest);
+  }
+  25% {
+    background: var(--ifm-color-primary-light);
+  }
+  50% {
+    background: var(--ifm-color-primary-darkerest)
+  }
+  75% {
+    background: var(--ifm-color-primary-light);
+  }
+  100% {
+    background: var(--ifm-color-primary-lightest);
+  }
+}
+
+@keyframes blobColorShiftDark {
+  0% {
+    background: var(--ifm-color-primary-darkest);
+  }
+  25% {
+    background: var(--ifm-color-primary-dark);
+  }
+  50% {
+    background: var(--ifm-color-primary-lightest)
+  }
+  75% {
+    background: var(--ifm-color-primary-dark);
+  }
+  100% {
+    background: var(--ifm-color-primary-darkest);
+  }
+}
+
+.hero__title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1.125em;
+}
+
+.hero__subtitle {
+  font-size: 1.375rem;
+  font-size: clamp(1.125rem, 3vw, 1.375rem);
+  font-weight: 500;
+  line-height: calc(1em * 1.55);
+}
+
+/* Buttons */
+.button--primary {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.25) 100%
+  );
+  color: #ffffff;
+  font-weight: 600;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1.8rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.05),
+    0 0 20px rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.button--primary:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.35) 100%
+  );
+    box-shadow:
+    inset 0 0 8px rgba(255, 255, 255, 0.08),
+    0 0 35px rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+[data-theme='dark'] .button--primary {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+    inset 0 0 3px rgba(255, 255, 255, 0.03),
+    0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .button--primary:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.25) 100%
+  );
+   box-shadow:
+    inset 0 0 5px rgba(255, 255, 255, 0.05),
+    0 0 30px rgba(255, 255, 255, 0.25);
+}
+
+.button--github {
+  background-color: #FFFFFF;
+  color: var(--ifm-footer-link-hover-color);
+  font-weight: 600;
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.9rem 1.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+}
+
+.button--github > svg {
+  height: 1em;
+}
+
+.button--github:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 8px rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+[data-theme='dark'] .button--github {
+  background-color: var(--github-color);
+}
+
+[data-theme='dark'] .button--github > svg {
+  filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%) hue-rotate(104deg) brightness(103%) contrast(103%);
+}
+
+.stackblitz--wrapper {
+  p {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  a {
+    display: flex;
+  }
+}

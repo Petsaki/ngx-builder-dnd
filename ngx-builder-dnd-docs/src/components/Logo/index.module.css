@@ -1,0 +1,26 @@
+.logosContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+}
+
+.ngxBuilderDndLogo {
+  fill: #0F0F11;
+  width: 100%;
+  max-width: 300px;
+  width: clamp(calc(0.3 * 300px), 100%, 300px);
+  height: auto;
+}
+
+/* Theme */
+html[data-theme='light'] .ngxBuilderDndLogo  {
+  fill: #ffffff;
+}
+
+/* Media Queries */
+@media screen and (max-width: 996px) {
+  .logosContainer {
+    gap: 1.5rem;
+  }
+}

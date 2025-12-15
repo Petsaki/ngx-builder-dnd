@@ -1,0 +1,56 @@
+---
+sidebar_position: 4
+---
+
+import Usage from '@site/src/components/Usage';
+import RequiredDirectives from '@site/src/components/RequiredDirectives';
+import SeeAlso from '@site/src/components/SeeAlso'
+
+# Drop Indicator
+
+## Overview
+
+The `DropIndicatorDirective` renders a **drop indicator** on elements associated with a draggable or droppable target.
+The directive observes the drag state and displays a visual guide indicating where a item can be dropped.
+
+<RequiredDirectives
+  name="DropIndicatorDirective"
+  directives={[
+    { label: 'DropListDirective', href: './drop-list' },
+    { label: 'DropZoneDirective', href: './drop-zone' },
+    { label: 'DragDropZoneDirective', href: './drag-drop-zone' },
+  ]}
+/>
+
+<Usage selector="ngxDropIndicator"/>
+
+---
+
+## API Reference
+
+### Inputs
+
+| Name                                      | Default | Description                                                                                             |
+|-------------------------------------------|---------|---------------------------------------------------------------------------------------------------------|
+| `customContainer: ViewContainerRef`       | -       | Container where the drop indicator component will be rendered. Defaults to the directive's `ViewContainerRef`. |
+| `customElementContainer: HTMLElement`     | -       | HTML element to host the drop indicator instead of the default container.                               |
+| `customDropIndicatorClass: string`        | -       | CSS class to apply to the drop indicator component.                                                     |
+
+---
+
+## Example
+
+```html
+<!-- Using DropIndicatorDirective with a DragDropZoneDirective -->
+<div
+  [ngxDragDropZone]="item"
+  ngxDropIndicator
+>
+  Draggable item with drop indicator
+</div>
+```
+
+---
+
+## See Also
+<SeeAlso keys={['Drop Indicator Model','Drop Operations Model', 'Drop Indicator Component']} />

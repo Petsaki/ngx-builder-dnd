@@ -1,0 +1,108 @@
+---
+sidebar_position: 7
+---
+
+import Usage from '@site/src/components/Usage';
+import RequiredDirectives from '@site/src/components/RequiredDirectives';
+import { DirectiveLinks, ItemActionModelLinks, ItemActionTemplateLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
+
+# Action Menu
+
+## Overview
+
+The `ActionMenuDirective` provides a **ready-to-use UI for item actions** such as edit, clone, or delete.
+It offers flexible customization while remaining simple to set up, letting you control the visibility, templates, and behavior of item actions.
+
+This directive extends <code>{DirectiveLinks.AbstractItemActions}</code> and integrates with the following required directives:
+
+<RequiredDirectives
+  name="ActionMenuDirective"
+  directives={[
+    { label: 'DropZoneDirective', href: './drop-zone' },
+    { label: 'DragDropZoneDirective', href: './drag-drop-zone' },
+  ]}
+/>
+
+<Usage selector="ngxActionMenu"/>
+
+---
+
+## API Reference
+
+### Type Parameters
+
+| Name                               | Description                                                                                          |
+|-----------------------------------|------------------------------------------------------------------------------------------------------|
+| <code>TActionId extends string = {ItemActionModelLinks.DefaultItemActionType}</code> | The action ID type used for buttons and the `actionTriggered` output. Extendable via string unions. |
+
+
+### Inputs
+
+| Name                                                                 | Default                                | Description                                                                                   |
+|----------------------------------------------------------------------|----------------------------------------|-----------------------------------------------------------------------------------------------|
+| `inlineActionsInput: boolean`                                        | `true`                                 | If `true`, renders actions inline with the item container. Accepts boolean or string.         |
+| `restrictDragToHandle: boolean`                                      | `false`                                | Restricts dragging to the handle element when `true`.                                         |
+| `showDragHandle: boolean`                                            | `true`                                 | Toggles visibility of the drag handle.                                                        |
+| `showSettingsButton: boolean`                                        | `true`                                 | Toggles visibility of the settings (⋮) button.                                                |
+| <code> actionButtons: <code>{ItemActionModelLinks.DefaultItemActions}</code>[]</code>                             | <code>{ItemActionModelLinks.DefaultItemActions}</code> | Array of item action definitions to render in the menu.                                  |
+| `dragButtonTemplate: TemplateRef<any>`                               | -                                      | Custom template for the drag handle button.                                                   |
+| `settingsButtonTemplate: TemplateRef<any>`                           | -                                      | Custom template for the settings button.                                                      |
+| <code>actionButtonTemplate: TemplateRef&lt;{ItemActionTemplateLinks.TemplateContext}&lt;[TActionId](#type-parameters)>></code> | -                                   | Custom template for each action button (inside the menu).                                                       |
+
+
+### Outputs
+
+| Name                               | Description                                           |
+|------------------------------------|-------------------------------------------------------|
+| <code>actionTriggered: EventEmitter&lt;[TActionId](#type-parameters)></code> | Emits the action ID when an item action is triggered, passing its ID. |
+
+---
+
+## Types
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Tabs>
+  <TabItem value="default" label="Default Actions">
+    ```ts
+    export const defaultActions: ItemAction<DefaultActionType>[] = [
+      { id: 'edit', icon: 'edit', tooltip: 'Edit', ariaLabel: 'Edit Item' },
+      { id: 'clone', icon: 'content_copy', tooltip: 'Clone', ariaLabel: 'Clone Item' },
+      { id: 'delete', icon: 'delete', tooltip: 'Delete', ariaLabel: 'Delete Item' },
+    ];
+    ```
+  </TabItem>
+  <TabItem value="custom" label="Custom Actions">
+    ```ts
+    const myActions: ItemAction<'share' | 'download'>[] = [
+      { id: 'share', icon: 'share', tooltip: 'Share', ariaLabel: 'Share Item' },
+      { id: 'download', icon: 'download', tooltip: 'Download', ariaLabel: 'Download Item' },
+    ];
+    ```
+  </TabItem>
+</Tabs>
+
+---
+
+## Example
+
+```html
+<!-- Minimal usage of ActionMenuDirective -->
+<div
+  [ngxDragDropZone]="item"
+  ngxHoverIndicator
+  ngxActionMenu
+>
+  Item with actions
+</div>
+```
+:::tip Note
+For advanced use cases, you can provide custom `actionButtons` or templates (`dragButtonTemplate`, `settingsButtonTemplate`, `actionButtonTemplate`) to fully control the item actions UI.
+:::
+
+---
+
+## See Also
+<SeeAlso keys={['Item Action Model', 'Abstract Item Actions Directive', 'Item Actions Component', 'Item Action Template Directive']} />

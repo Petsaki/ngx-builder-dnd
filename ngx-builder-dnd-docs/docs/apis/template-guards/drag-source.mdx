@@ -1,0 +1,66 @@
+---
+sidebar_position: 1
+title: "Drag Source"
+---
+
+import Usage from '@site/src/components/Usage';
+import SeeAlso from '@site/src/components/SeeAlso'
+import { DragSourceModelLinks } from '@site/src/components/DocLinks';
+
+# Drag Source Template
+
+## Overview
+
+The `ngxDragSourceTemplate` directive is a **type-safe helper for Angular templates**.
+It does **not add any runtime logic** — instead, it allows Angular's type system to correctly infer the `$implicit` variable type inside an `ng-template` that represents a **drag source item**.
+
+This improves **developer experience** by enabling autocompletion and type checking when working with your drag source list.
+
+<Usage selector="ngxDragSourceTemplate"/>
+
+---
+
+## API Reference
+
+### Type Parameters
+
+| Name | Description |
+|------|--------------|
+| `TType` | The data type representing the drag source item's underlying model. |
+| <code>TDragSource extends {DragSourceModelLinks.DragSourceData}</code> | The specific drag source data type bound to the template. Defaults to <code>{DragSourceModelLinks.DragSourceData}</code>. |
+
+
+### Inputs
+
+| Name | Type | Default | Description |
+|------|------|----------|--------------|
+| `ngxDragSourceTemplate` | <code>[TDragSource](#type-parameters)[]</code> | - | The list of drag source items made available to the template. |
+
+
+### Context
+Within the `ng-template`, Angular will infer the following context type:
+
+```ts
+interface DragSourceContext<TType, TDragSource extends DragSourceData<TType> = DragSourceData<TType>> {
+  $implicit: TDragSource;
+}
+```
+
+---
+
+## Example
+
+```html
+<ngx-drag-source-list [dragSourceList]="items">
+  // highlight-start
+  <ng-template [ngxDragSourceTemplate]="items" let-item>
+    <div>{{ item.name }}</div>
+  </ng-template>
+  // highlight-end
+</ngx-drag-source-list>
+```
+
+---
+
+## See Also
+<SeeAlso keys={['Drag Source Model', 'Drag Source Component', 'Drag Source List Component']} />

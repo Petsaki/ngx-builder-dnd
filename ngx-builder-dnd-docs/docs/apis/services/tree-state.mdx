@@ -1,0 +1,81 @@
+---
+sidebar_position: 1
+---
+
+import Usage from '@site/src/components/Usage';
+import { TreeStateModelLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
+
+# Tree State
+
+:::tip For advanced usage
+This service is mainly for **advanced customization**.
+Developers **can extend it** to override the `applyTreeAction` method and define custom behavior when a <code>{TreeStateModelLinks.TreeAction}</code> is applied.
+:::
+
+## Overview
+
+The `TreeStateService` is the **core service that manages the tree state** of items and tracks the last action performed. It is used internally by the library to handle **drag-and-drop updates**, **tree modifications**, and **instruction applications**.
+
+<Usage selector="TreeStateService"/>
+
+---
+
+## API Reference
+
+### Observables
+
+| Name                        | Description                                       |
+|-----------------------------|---------------------------------------------------|
+| <code>tree$: Observable&lt;{TreeStateModelLinks.TreeState}&gt;</code> | Emits the current tree state whenever it changes. |
+
+
+### Properties
+
+| Name               | Description                                  |
+|-------------------|----------------------------------------------|
+| <code>tree: {TreeStateModelLinks.TreeState}</code>  | Returns the current value of the tree state. |
+
+
+### Methods
+
+
+| Name              | Parameters                                | Returns                       | Description                                                                                                                                                                                |
+|------------------|-------------------------------------------|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `setList`         | <code>list: {TreeStateModelLinks.TreeItem}[]</code>                        | `void`                        | Replaces the current tree state with a new list of <code>{TreeStateModelLinks.TreeItem}</code>s.                                                                                                                            |
+| `dispatch`        | <code>action: {TreeStateModelLinks.TreeAction}</code>                      | `void`                        | Applies a `TreeAction` to the tree state.                                                                                                                                                  |
+| `getMoveTargets`  | `{ itemId: string }`                      | <code>{TreeStateModelLinks.TreeItem}[]</code>                   | Returns all tree items except the one with the given `itemId`, useful for determining valid drop targets.                                                                                  |
+| `getChildrenOfItem` | `itemId: string`                         | <code>{TreeStateModelLinks.TreeItem}[]</code>                   | Returns the children of a specific tree item by `id`. If `itemId` is empty, returns the root tree data.                                                                                    |
+| `applyTreeAction` | <code>treeItems: {TreeStateModelLinks.TreeItem}[] , treeAction: {TreeStateModelLinks.TreeAction}[]</code> | <code>{TreeStateModelLinks.TreeItem}[]</code>                   | Applies a <code>{TreeStateModelLinks.TreeAction}</code>  to a list of <code>{TreeStateModelLinks.TreeItem}</code>s. **Overridable for advanced users**. Uses the library's utils (`insertBefore`, `insertAfter`, `insertChild`, `remove`) to modify the tree. |
+
+---
+
+## Example
+
+```ts
+import { Injectable } from '@angular/core';
+import { TreeStateService, TreeItem, TreeAction } from 'ngx-builder-dnd';
+
+@Injectable()
+class MyCustomTreeState extends TreeStateService {
+  protected override applyTreeAction(treeItems: TreeItem[], treeAction: TreeAction): TreeItem[] {
+    // Add custom handling logic
+  }
+}
+
+// Usage
+const treeState = new MyCustomTreeState();
+treeState.setList([{ id: '1', children: [] }]);
+treeState.dispatch({
+  type: 'add',
+  itemId: '2',
+  targetId: '1',
+  item: { id: '3', children: [] },
+  instruction: { operation: 'reorder-after', blocked: false },
+});
+```
+
+---
+
+## See Also
+<SeeAlso keys={['Tree State Model', 'Tree Utils']} />

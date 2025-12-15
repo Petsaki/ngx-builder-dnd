@@ -1,0 +1,62 @@
+---
+sidebar_position: 2
+---
+
+import Usage from '@site/src/components/Usage';
+import { CoreLinks, DnDItemModelLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
+
+# Drop Zone
+
+## Overview
+
+The `DropZoneDirective` makes an element into a **drop target** that can accept draggable tree items.
+Multiple instances can be used on the same page, each managing independent drop targets.
+
+It manages drag-over, drop, and cleanup behaviors using the underlying <code>{CoreLinks.DropZone}</code> base class.
+
+<Usage selector="ngxDropZone"/>
+
+---
+
+## API Reference
+
+### Type Parameters
+
+| Name                                | Description                                         |
+|------------------------------------|-----------------------------------------------------|
+| <code>T extends {DnDItemModelLinks.DnDTreeItem}</code>      | The item type managed by this drop zone. Enables strong typing. |
+
+
+### Inputs
+
+| Name                                   | Default | Description                                                                                                    |
+|----------------------------------------|----------|----------------------------------------------------------------------------------------------------------------|
+| <code>ngxDropZone: [T](#type-parameters)</code>                             | -        | The tree item associated with this drop zone.        |
+| `allowedItems: Array<string \| number>` | -        | Restricts which item types can be dropped into this zone.                                           |
+
+
+### Lifecycle Hooks
+
+These optional protected methods allow subclasses to attach logic to key lifecycle stages without overriding Angular hooks directly:
+
+| Hook                        | Called During       |
+|-----------------------------|----------------------|
+| `protected onInit()`        | `ngOnInit`           |
+| `protected afterViewInit()` | `ngAfterViewInit`    |
+| `protected onDestroy()`     | `ngOnDestroy`        |
+
+---
+
+## Example
+
+```html
+<div [ngxDropZone]="myItem" [allowedItems]="['text', 'image']">
+  Drop items here
+</div>
+```
+
+---
+
+## See Also
+<SeeAlso keys={['Base Drop Zone', 'Drop Zone Directive']} />

@@ -1,0 +1,50 @@
+---
+sidebar_position: 3
+---
+
+import Usage from '@site/src/components/Usage';
+import SeeAlso from '@site/src/components/SeeAlso'
+
+# Item Selection
+
+## Overview
+
+The `ItemSelectionService` keeps track of the **currently selected item** in the tree.
+It is used when items are selected, either via click, double-click, or programmatically by the library.
+
+<Usage selector="ItemSelectionService"/>
+
+---
+
+## API Reference
+
+### Properties
+
+| Name                                               | Description                                               |
+|---------------------------------------------------|-----------------------------------------------------------|
+| <code>_selectedItem$: BehaviorSubject&lt;[SelectedItem](#types) \| null&gt;</code> | Internal subject holding the currently selected item.    |
+
+
+### Methods
+
+| Name                 | Parameters                               | Returns                       | Description                                                   |
+| ---------------------- | ---------------------------------------- | ----------------------------- | ------------------------------------------------------------- |
+| `selectedItem$`        | -                                        | <code>Observable&lt;[SelectedItem](#types) \| null&gt;</code> | Observable emitting the currently selected item.       |
+| `selectItem`           | `itemId: string, element?: HTMLElement`  | `void`                        | Marks an item as selected.                                    |
+| `clearSelection`       | -                                        | `void`                        | Clears the current selection.                                 |
+| `getCurrentSelection`  | -                                        | <code>[SelectedItem](#types) \| null</code>        | Returns the currently selected item synchronously.     |
+
+
+### Types
+
+```ts
+export interface SelectedItem {
+  itemId: string;
+  element?: HTMLElement;
+}
+```
+
+---
+
+## See Also
+<SeeAlso keys={['Abstract Item Actions Directive', 'Action Menu Directive']} />

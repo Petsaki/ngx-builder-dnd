@@ -1,0 +1,82 @@
+---
+sidebar_position: 3
+title: "Item Action"
+---
+
+import Usage from '@site/src/components/Usage';
+import SeeAlso from '@site/src/components/SeeAlso'
+import { ItemActionModelLinks } from '@site/src/components/DocLinks';
+
+# Item Action Template
+
+## Overview
+
+The `ngxItemActionTemplate` directive is a **type-safe helper for Angular templates**.
+It does **not add any runtime logic** — instead, it allows Angular's type system to correctly infer the `$implicit` variable type inside an `ng-template` that represents an **item action**.
+
+This improves **developer experience** by enabling autocompletion and type checking when working with item actions.
+
+<Usage selector="ngxItemActionTemplate" />
+
+---
+
+## API Reference
+
+### Type Parameters
+
+| Name | Description |
+|------|--------------|
+| <code>TActionId extends string = {ItemActionModelLinks.DefaultItemActionType}</code> | Defines the type of the action identifier. Defaults to <code>{ItemActionModelLinks.DefaultItemActionType}</code>. |
+
+
+### Inputs
+
+| Name | Type | Default | Description |
+|------|------|----------|--------------|
+| `ngxItemActionTemplate` | <code>{ItemActionModelLinks.ItemActionWithoutGeneric}&lt;[TActionId](#type-parameters)></code> | - | The list of item actions made available to the template. |
+
+
+### Template Context
+
+Within the `ng-template`, Angular will infer the following context type:
+
+```ts
+interface ItemActionTemplateContext<TActionId extends string> {
+  $implicit: ItemAction<TActionId>;
+}
+```
+
+### Example
+
+```html
+
+<div
+  [ngxDragDropZone]="item"
+  [allowedItems]="allowedItems"
+  ngxHoverIndicator
+  ngxDropIndicator
+  ngxActionMenu
+  // highlight-next-line
+  [actionButtons]="actions"
+  // highlight-next-line
+  [settingsButtonTemplate]="actionButton"
+  (actionTriggered)="onAction($event)">
+  <div>item</div>
+</div>
+
+// highlight-start
+<ng-template
+  #actionButton
+  ngxBuilderBlockActionTemplate
+  [ngxBuilderBlockActionTemplate]="actions"
+  let-action
+>
+  <button>{{ action.label }}</button>
+</ng-template>
+// highlight-end
+```
+
+---
+
+## See Also
+<SeeAlso keys={['Abstract Item Actions Directive', 'Action Menu Directive', 'Item Actions Component', 'Item Action Model']} />

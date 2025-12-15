@@ -1,0 +1,93 @@
+---
+sidebar_position: 6
+---
+
+import Usage from '@site/src/components/Usage';
+import { DirectiveLinks, ItemActionModelLinks, ItemActionTemplateLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
+
+# Item Actions
+
+:::tip Internal usage
+This component is primarily used **inside the library**.
+You usually won't need to reference it directly in your code.
+:::
+
+## Overview
+
+The `ItemActionsComponent` renders contextual **action buttons** for the items with the directives: <code>{DirectiveLinks.DropZone}</code> and <code>{DirectiveLinks.DragDropZone}</code>, including a **drag handle** and an optional **settings menu**.
+It supports projecting **custom templates** for drag, settings, and action buttons.
+
+<Usage selector="ngx-item-actions"/>
+
+---
+
+## API Reference
+
+### Type Parameters
+
+| Name    | Description                                           |
+|---------|-------------------------------------------------------|
+| `TActionId extends string` | The action ID type used for buttons. Extendable via string unions. |
+
+### Inputs
+
+| Name                                                                 | Default | Description                                                                 |
+|----------------------------------------------------------------------|----------|-----------------------------------------------------------------------------|
+| `show: boolean`                                                      | `false`  | Controls whether the action buttons wrapper is visible.                     |
+| `inlineActionsInput: boolean`                                        | `false`  | If `true`, renders the action buttons inline.                               |
+| `showDragHandle: boolean`                                            | `true`   | Toggles the visibility of the drag handle button.                           |
+| `showSettingsButton: boolean`                                        | `true`   | Toggles the visibility of the settings menu button.                         |
+| <code>actionButtons: {ItemActionModelLinks.ItemActionWithoutGeneric}&lt;[TActionId](#type-parameters)>[]</code>                             | -        | Array of action definitions for the settings menu.                          |
+| `dragButtonTemplate: TemplateRef<any>`                               | -        | Optional custom template for the drag button.                               |
+| `settingsButtonTemplate: TemplateRef<any>`                           | -        | Optional custom template for the settings button.                           |
+| <code>actionButtonTemplate: TemplateRef&lt;{ItemActionTemplateLinks.TemplateContext}&lt;[TActionId](#type-parameters)>></code> | - | Optional custom template for menu action buttons.                           |
+
+
+### Outputs
+
+| Name                                 | Description                                           |
+|--------------------------------------|-------------------------------------------------------|
+| <code>actionTriggered: EventEmitter&lt;[TActionId](#type-parameters)></code> | Emits the ID of the action button clicked by the user. |
+
+---
+
+## Examples
+
+### Drag Handle Only
+
+```html
+<ngx-item-actions
+  [show]="true"
+  [showDragHandle]="true"
+  [showSettingsButton]="false">
+</ngx-item-actions>
+```
+
+### Settings Menu with Action Buttons
+
+```html
+<ngx-item-actions
+  [show]="true"
+  [actionButtons]="[{ id: 'edit', icon: 'edit', tooltip: 'Edit', ariaLabel: 'Edit item' }]"
+  [showDragHandle]="false"
+  [showSettingsButton]="true">
+</ngx-item-actions>
+```
+
+### Using Custom Templates
+
+```html
+<ngx-item-actions
+  [show]="true"
+  [dragButtonTemplate]="customDragTemplate"
+  [settingsButtonTemplate]="customSettingsTemplate"
+  [actionButtonTemplate]="customActionTemplate"
+  [actionButtons]="actionList">
+</ngx-item-actions>
+```
+
+---
+
+## See Also
+<SeeAlso keys={['Item Action Model', 'Abstract Item Actions Directive', 'Action Menu Directive', 'Item Action Template Directive']} />

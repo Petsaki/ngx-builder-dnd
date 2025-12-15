@@ -1,0 +1,96 @@
+---
+sidebar_position: 4
+---
+
+import { DirectiveLinks, PragmaticLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
+
+# Drop Indicator
+
+## Overview
+
+This model provides the mappings used by the <code>{DirectiveLinks.DropIndicator}</code> to determine orientation and styling when showing drop indicators.
+
+---
+
+## `Orientation`
+```ts
+export type Orientation = 'horizontal' | 'vertical';
+```
+
+Represents the orientation of the drop indicator.
+
+- **`horizontal`**: Indicates placement along the top or bottom.
+
+- **`vertical`**: Indicates placement along the left or right.
+
+---
+
+## `edgeToOrientationMap`
+```ts
+import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
+
+export const edgeToOrientationMap: Record<Edge, Orientation> = {
+  top: 'horizontal',
+  bottom: 'horizontal',
+  left: 'vertical',
+  right: 'vertical',
+};
+```
+
+Maps an <code>{PragmaticLinks.Edge}</code> (from Atlaskit) to its corresponding orientation.
+
+### Example
+
+```ts
+const orientation = edgeToOrientationMap['top'];
+// "horizontal"
+```
+
+---
+
+## `orientationStyles`
+```ts
+export const orientationStyles: Record<Orientation, string> = {
+  horizontal: 'orientation-horizontal',
+  vertical: 'orientation-vertical',
+};
+```
+
+Maps each **orientation** to its associated CSS class.
+
+### Example
+
+```ts
+const cssClass = orientationStyles['vertical'];
+// "orientation-vertical"
+```
+
+---
+
+## `edgeStyles`
+
+```ts
+import { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
+
+export const edgeStyles: Record<Edge, string> = {
+  top: 'edge-top',
+  right: 'edge-right',
+  bottom: 'edge-bottom',
+  left: 'edge-left',
+};
+```
+
+Maps an <code>{PragmaticLinks.Edge}</code> to the CSS class used for styling the drop indicator.
+
+### Example
+
+```ts
+const cssClass = edgeStyles['right'];
+// "edge-right"
+```
+
+---
+
+## See Also
+<SeeAlso keys={['Drop Indicator Directive', 'Drop Indicator Component']} />

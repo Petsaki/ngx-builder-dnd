@@ -1,0 +1,66 @@
+---
+sidebar_position: 2
+title: "Drop List"
+---
+
+import Usage from '@site/src/components/Usage';
+import { DnDItemModelLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
+
+# Drop List Template
+
+## Overview
+
+The `ngxDropListTemplate` directive is a **type-safe helper for Angular templates**.
+It does **not add any runtime logic** — instead, it allows Angular's type system to correctly infer the `$implicit` variable type inside an `ng-template` that represents a **item in the list**.
+
+This improves **developer experience** by enabling autocompletion and type checking when working with lists of draggable/droppable items.
+
+<Usage selector="ngxDropListTemplate" />
+
+---
+
+## API Reference
+
+### Type Parameters
+
+| Name | Description |
+|------|--------------|
+| <code>T extends {DnDItemModelLinks.DnDTreeItem}</code> | Defines the type of items in the drop list. Enables strong typing for your list items. |
+
+
+### Inputs
+
+| Name | Type | Default | Description |
+|------|------|----------|--------------|
+| `ngxDropListTemplate` | <code>[T](#type-parameters)[]</code> | - | The list of items made available to the template. |
+
+
+### Context
+
+Within the `ng-template`, Angular will infer the following context type:
+
+```ts
+interface DropListTemplateContext<T extends DndTreeItem> {
+  $implicit: T;
+}
+```
+
+---
+
+## Example
+
+```html
+<ngx-drag-list [list]="list">
+  // highlight-start
+  <ng-template [ngxDropListTemplate]="list" let-item>
+    <div>{{ item.id }}</div>
+  </ng-template>
+  // highlight-end
+</ngx-drag-list>
+```
+
+---
+
+## See Also
+<SeeAlso keys={['Drag List Component', 'Drop List Directive', 'DnD Item Model']} />

@@ -1,0 +1,59 @@
+---
+sidebar_position: 3
+---
+
+import Usage from '@site/src/components/Usage';
+import { DragSourceModelLinks, ComponentsLinks, PreviewModelLinks, DragSourceTemplateLinks, DropOperationsLinks, PragmaticLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
+
+# Drag Source List
+
+## Overview
+
+The `DragSourceListComponent` is a wrapper that renders a **list of draggable items**.
+It simplifies working with multiple <code>{ComponentsLinks.DragSource}</code> instances and supports custom templates and previews.
+
+- Renders a list of draggable items from an array of <code>{DragSourceModelLinks.DragSourceData}</code>.
+- Provides inputs for:
+  - `customTemplate` (to define how each item looks).
+  - `previewComponent` (to override the drag preview).
+  - `useBrowserPreview` (whether to use the browser's native drag preview).
+- Delegates rendering of each individual item to <code>{ComponentsLinks.DragSource}</code>.
+
+<Usage selector="ngx-drag-source-list"/>
+
+---
+
+## API Reference
+
+### Inputs
+
+| Name                                                        | Default | Description                                                                                  |
+|-------------------------------------------------------------|---------|----------------------------------------------------------------------------------------------|
+| <code>dragSourceList: {DragSourceModelLinks.DragSourceData}[]</code>               | -       | The array of items to render as draggable.                                                   |
+| <code>previewComponent: Type&lt;{PreviewModelLinks.PreviewComponent}&lt;{DragSourceModelLinks.DragSourceData}&gt;&gt;</code> | -       | A custom Angular component used for drag preview.                                           |
+| `useBrowserPreview: boolean \| string`                     | -       | If `true`, uses the native browser drag preview instead of a custom one.                    |
+| <code>operations: {DropOperationsLinks.DropOperations}</code> | `{ 'reorder-before': 'available', 'reorder-after': 'available' }` | Controls which drop operations are allowed. **Called repeatedly during drag**.  |
+| <code>allowedEdges: {PragmaticLinks.Edge}[]</code> | `['top', 'bottom']` | Allowed edges used to determine the closest drop position. **Called repeatedly during drag**.  |
+
+---
+
+## Example
+
+```html
+<ngx-drag-source-list [dragSourceList]="items">
+  <ng-template [ngxDragSourceTemplate]="items" let-item>
+    <div class="custom-drag-source">
+      {{ item.label }}
+    </div>
+  </ng-template>
+</ngx-drag-source-list>
+```
+- `items` is an array of drag source data.
+- The `ngxDragSourceTemplate` ({DragSourceTemplateLinks.Index}) provides type-safe access to each `item`.
+- You can override how each item looks inside the list.
+
+---
+
+## See Also
+<SeeAlso keys={['Drag Source Model', 'Drag Source Component', 'Drag Source Template Directive']} />

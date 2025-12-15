@@ -1,0 +1,51 @@
+---
+sidebar_position: 7
+---
+
+import { DirectiveLinks, DragSourceModelLinks, DnDItemModelLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
+
+# Preview Component
+
+## Overview
+
+This model defines the contract for **custom drag preview components**.
+It ensures type-safety when passing draggable data (such as **{DragSourceModelLinks.Index}** or **{DnDItemModelLinks.Index}**) to a preview UI component.
+
+---
+
+## `PreviewComponent`
+```ts
+import { BlockTreeItem, TDraggableData } from 'ngx-builder-dnd';
+
+export interface PreviewComponent<T extends DragSourceData<any> | DndTreeItem> {
+  /**
+   * The draggable data for this preview.
+   * This must be provided by the library.
+   */
+  data: T;
+}
+```
+
+### Example
+
+```ts
+import { Component, Input } from '@angular/core';
+import { PreviewComponent, DndTreeItem } from 'ngx-builder-dnd';
+
+@Component({
+  selector: 'app-item-preview',
+  template: `<div class="preview">{{ data.type }}</div>`,
+})
+export class ItemPreviewComponent implements PreviewComponent<DndTreeItem> {
+  @Input() data!: DndTreeItem;
+}
+```
+
+Here, `ItemPreviewComponent` implements `PreviewComponent` and strongly types its `data` input.
+This guarantees that only valid draggable data objects (like <code>{DnDItemModelLinks.DnDTreeItem}</code>) are passed to the preview UI.
+
+---
+
+## See Also
+<SeeAlso keys={['Drag Preview Component', 'DnD Item Model', 'Drag Source Model']} />

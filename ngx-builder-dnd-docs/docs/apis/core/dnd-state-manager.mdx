@@ -1,0 +1,56 @@
+---
+sidebar_position: 4
+---
+
+import Usage from '@site/src/components/Usage';
+import { CoreLinks, ComponentsLinks, PragmaticLinks, DragSourceModelLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
+
+# DnD State Manager
+
+## Overview
+
+The `DndStateManager` is a small internal helper that keeps track of drag state for a single drag interaction context.
+Each drag context (such as a {CoreLinks.BaseDropZone} or {ComponentsLinks.DragList}) owns its own instance of the state manager, allowing them to operate independently.
+
+It provides observable streams for the current drop state, instruction feedback, and closest edge, and exposes simple update methods used internally by drag and drop zones.
+
+```ts
+import { DndStateManager } from 'ngx-builder-dnd';
+```
+
+---
+
+## API Reference
+
+### Properties
+
+| Name          | Description                           |
+| ------------- | ------------------------------------- |
+| <code>dropTarget: {DragSourceModelLinks.DragState}</code>  | Returns the current drop state value. |
+| <code>instruction: {PragmaticLinks.Instruction} \| null</code> | Returns the current instruction.      |
+| <code>closestEdge: {PragmaticLinks.Edge} \| null</code>  | Returns the current closest edge.     |
+
+### Observables
+
+| Name                                | Description                                                  |
+|------------------------------------|--------------------------------------------------------------|
+| <code>dropTarget$: Observable&lt;{DragSourceModelLinks.DragState}&gt;</code> | Emits the current drag state for the drop target.           |
+| <code>instruction$: Observable&lt;{PragmaticLinks.Instruction} \| null&gt;</code>          | Emits the current drag {PragmaticLinks.Instruction}, or `null` when no instruction exists. |
+| <code>closestEdge$: Observable&lt;{PragmaticLinks.Edge} \| null&gt;</code>  | Emits the closest edge during dragging, or `null` otherwise. |
+
+### Methods
+
+`DropZone` overrides some of the default behaviors defined in <code>{CoreLinks.BaseDropZone}</code>. These changes tailor the class for **drop-only tree items**:
+
+| Method                | Description |
+|-----------------------|-----------------|
+| <code>updateInstruction(instruction: {PragmaticLinks.Instruction} \| null): void</code>      | Updates the current instruction emitted during a drag interaction. |
+| <code>updateDropTarget(state: {DragSourceModelLinks.DragState}): void</code> | Updates the drop target state. |
+| <code>updateClosestEdge({PragmaticLinks.Edge} \| null): void</code>  | Updates the closest hovered edge. |
+| <code>destroy(): void</code>   | Completes all internal subjects and cleans up resources. |
+
+---
+
+## See Also
+<SeeAlso keys={['Base Drop Zone', 'Drag List Component']} />

@@ -1,0 +1,44 @@
+---
+sidebar_position: 4
+---
+
+import Usage from '@site/src/components/Usage';
+import { ComponentsLinks } from '@site/src/components/DocLinks';
+import SeeAlso from '@site/src/components/SeeAlso'
+
+# Drag Preview
+
+## Overview
+
+The `DragPreviewComponent` is a simple Angular component used as the **default drag preview** for draggable items.
+It is automatically used inside the <code>{ComponentsLinks.DragSource}</code> whenever no custom preview component is provided.
+
+- Displays a minimal preview for a draggable item.
+- Can be replaced by providing a `previewComponent` in <code>{ComponentsLinks.DragSource}</code>.
+
+<Usage selector="ngx-drag-preview"/>
+
+---
+
+## API Reference
+
+### Inputs
+
+| Name            | Default | Description                                               |
+|-----------------|---------|-----------------------------------------------------------|
+| `imageUrl: string`  | -       | The URL of the image displayed in the drag preview.          |
+
+---
+
+## Example
+
+```html
+<ngx-drag-preview [imageUrl]="imageUrl"></ngx-drag-preview>
+```
+This will render a draggable preview with an image.
+If you are using the <code>{ComponentsLinks.DragSource}</code>, this preview is automatically applied unless you provide a `previewComponent`.
+
+---
+
+## See Also
+<SeeAlso keys={['Drag Source Component', 'Drag Drop Zone']} />
