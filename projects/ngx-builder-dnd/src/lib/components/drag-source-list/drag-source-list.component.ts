@@ -34,12 +34,12 @@ export class DragSourceListComponent<TType> {
   @Input() dragSourceList: DragSourceData<TType>[];
   /** Optional Angular component used as custom drag preview. */
   @Input() previewComponent?: Type<PreviewComponent<DragSourceData<TType>>>;
-  /** Controls which drop operations are allowed. */
+  /** Controls which drop operations are allowed.  **Called repeatedly during drag** */
   @Input() operations: DropOperations = {
     'reorder-before': 'available',
     'reorder-after': 'available',
   };
-  /** Allowed edges used to determine the closest drop position. */
+  /** Allowed edges used to determine the closest drop position. **Called repeatedly during drag** */
   @Input() allowedEdges: Edge[] = ['top', 'bottom'];
 
   private _useBrowserPreview = false;

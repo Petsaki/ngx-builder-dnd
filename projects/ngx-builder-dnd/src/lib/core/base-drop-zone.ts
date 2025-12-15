@@ -18,7 +18,7 @@ export abstract class BaseDropZone<T extends DndTreeItem> {
   abstract element: HTMLElement;
   /** Item associated with this drop zone. */
   abstract item: T;
-  /** Allowed item types for this drop zone. */
+  /** Allowed item types for this drop zone. **Called repeatedly during drag** */
   abstract allowedItems: Array<string | number> | undefined;
 
   private readonly itemClass = 'ngx-drag-list--item';

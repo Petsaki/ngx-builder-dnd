@@ -46,13 +46,13 @@ export class DragListComponent<T extends DndTreeItem> {
    * when a drag payload is dropped into the list.
    */
   @Input() createItem: (args: ElementDropTargetEventBasePayload) => T;
-  /** Allowed item types for this drop zone. */
+  /** Allowed item types for this drop zone. **Called repeatedly during drag** */
   @Input() allowedItems: Array<string | number> | undefined;
   /** Template reference used to render list content. */
   @Input() contentTemplate!: TemplateRef<DropListTemplateContext<T>>;
   /** Template to render when the list is empty. */
   @Input() emptyTemplate: TemplateRef<any>;
-  /** Allowed edges used to determine the closest drop position. */
+  /** Allowed edges used to determine the closest drop position. **Called repeatedly during drag** */
   @Input() allowedEdges: Edge[] = ['top', 'bottom'];
 
   @ContentChild(DropListTemplateDirective, { read: TemplateRef }) builderItemTemplate?: TemplateRef<DropListTemplateContext<T>>;

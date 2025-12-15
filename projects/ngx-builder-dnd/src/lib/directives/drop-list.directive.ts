@@ -49,11 +49,11 @@ export class DropListDirective<T extends TreeItem<any>> extends ClickOutsideDire
   @Input() list: T[] = [];
   /** Function to create a new item when a new element is dropped in. Required for external drops. */
   @Input() createItem: (args: ElementDropTargetEventBasePayload) => T;
-  /** List of allowed item types that can be dropped. */
+  /** List of allowed item types that can be dropped. **Called repeatedly during drag** */
   @Input() allowedItems: Array<string | number> | undefined;
   /** Optional DOM element used as the host for drop indicators. */
   @Input() dropIndicatorHostRef: HTMLElement;
-  /** Allowed edges used to determine the closest drop position. */
+  /** Allowed edges used to determine the closest drop position. **Called repeatedly during drag** */
   @Input() allowedEdges: Edge[] = ['top', 'bottom'];
 
   @HostListener('mouseover', ['$event'])
