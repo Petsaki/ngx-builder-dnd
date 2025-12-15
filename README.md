@@ -46,7 +46,7 @@ Check our [Getting started guide](https://petsaki.github.io/ngx-builder-dnd/docs
 
 | ngx-builder-dnd | Angular        |
 |-----------------|----------------|
-| 1.0.0           | 15.x - 18.x    |
+| 0.0.1           | 15.x - 17.x    |
 
 
 ---
