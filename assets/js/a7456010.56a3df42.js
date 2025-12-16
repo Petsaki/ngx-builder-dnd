@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkngx_builder_dnd_docs=self.webpackChunkngx_builder_dnd_docs||[]).push([[1235],{8552:e=>{e.exports=JSON.parse('{"name":"docusaurus-plugin-content-pages","id":"default"}')}}]);
